@@ -5,10 +5,7 @@ Here you will find the interviews done by the team, their respective insights an
 The podcast its a recopilation of the most important insights of each interviewee and can be find just below.
 
 ##Podcast
-
-!TODO: Post link
-
-## Summary
+[Podcast-G41.mp3](https://github.com/user-attachments/files/31093406/Podcast-G41.mp3)
 
 
 ## Interviews
@@ -21,9 +18,9 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 #### Insights
 
-1. The student's free time at university is mostly used for academic work. The interviewee usually spends his free time with friends, going to the gym, or working on class assignments, but he mainly tries to use the gaps between classes to finish pending work. He prefers doing assignments before or during class because, if he waits until afterward, he loses the opportunity to ask questions or clarify doubts.
+1. Zair's free time at university is mostly used for academic work. The interviewee usually spends his free time with friends, going to the gym, or working on class assignments, but he mainly tries to use the gaps between classes to finish pending work. He prefers doing assignments before or during class because, if he waits until afterward, he loses the opportunity to ask questions or clarify doubts.
 
-2. The student's schedule makes some everyday activities less convenient. He usually eats alone because his lunch time is later than most students, around 5 p.m., so he normally has to eat what he brings with him. He also mentioned inconveniences with the gym's attendance and reservation system, since he has to deal with different places and platforms.
+2. Zair's schedule makes some everyday activities less convenient. He usually eats alone because his lunch time is later than most students, around 5 p.m., so he normally has to eat what he brings with him. He also mentioned inconveniences with the gym's attendance and reservation system, since he has to deal with different places and platforms.
 
 3. The university's information is fragmented across different platforms, making it difficult for students to know where to find what they need. The interviewee mentioned that Teams, Coursera, institutional email, and other channels are used for different things, so he has to search through different platforms, emails, and old messages. When this does not work, he has to ask other people for help. One exmaple he gave was to not be able to find the link to an online class because it was inside a message from around two months earlier, which eventually forced him to ask someone else for the link and eventually caused him to miss a class.
 
