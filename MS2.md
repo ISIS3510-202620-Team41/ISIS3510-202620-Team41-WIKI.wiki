@@ -78,6 +78,8 @@ What? Pau reported concerns about alarms not sounding, congested evacuation rout
 What? On the day of the interview, Pau and a friend searched several parking lots around the university without finding an available space, even though her friend already had class. How? After checking multiple locations, Pau stayed behind with the car so her friend could attend class. Why? Students do not have reliable information about parking availability, which can make them waste time and fuel, arrive late, miss class, or resort to inconvenient alternatives. Who? Students who commute long distances to the university by car and depend on nearby parking.
 
 ### Interview done by Maria Alejandra Sanabria Salazar
+[Entrevista.mp3](https://github.com/user-attachments/files/31093744/Entrevista.mp3)
+
 
 
 
