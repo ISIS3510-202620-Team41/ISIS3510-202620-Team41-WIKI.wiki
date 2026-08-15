@@ -31,6 +31,33 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 ### Interview done by Tomas Hernandez
 
+#### Insights
+
+1.
+What? The student moves between different university buildings and wants to have a reliable Wi-Fi connection for his classes and academic assignments.
+How? He feels frustrated when the Wi-Fi does not work in some buildings, especially when mobile data coverage is also poor.
+Why? Differences in Wi-Fi availability across university buildings can interrupt academic activities and leave students without a reliable way to access online resources when they need them.
+Who? Undergraduate student who frequently moves between classrooms and depends on online resources for academic activities.
+
+2.
+What? The student uses his free time between classes to stay in places such as cafeterias before going to his next class in another building.
+How? He estimates the time needed to move between buildings, but often underestimates the effects of crowded entrances, barriers, elevators, and changes between floors in the travel time he needs to move between buildings.
+Why? Students lack information about the real time needed to move between different university locations, making it difficult to plan short breaks and increasing the risk of arriving late to class.
+Who? Undergraduate student with multiple classes in different university buildings and limited time between them.
+
+3.
+What? The student needs to find a place to eat between classes while considering available seating, waiting time, location, and food preferences.
+How? He becomes limited in his options when a restaurant has no available tables, a long queue, or is too far from his next class.
+Why? Students lack clear and updated information about food options on campus, making it difficult to choose an option that fits their available time and current needs.
+Who? Undergraduate student who eats on campus and has limited time between classes.
+
+4.
+What? During an earthquake, the student may need to evacuate the university while being uncertain about the correct procedure and where to go.
+How? He relies on general assumptions about staying calm and evacuating, while being uncertain about the meaning of alarms and the specific evacuation protocol.
+Why? Students may not have easy access to clear and familiar emergency protocols, causing uncertainty during a situation where quick and coordinated actions are important.
+Who? Undergraduate student who may need to respond to an earthquake without having recently reviewed the university's emergency procedures.
+
+
 ### Interview done by Martin Leschhorn
 
 https://github.com/user-attachments/assets/38ff3a75-b046-466d-b1e5-982340aba2ef
