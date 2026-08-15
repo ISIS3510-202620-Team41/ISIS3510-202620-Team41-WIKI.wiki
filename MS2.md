@@ -21,15 +21,21 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 #### Insights
 
+1. The student's free time at university is mostly used for academic work. The interviewee usually spends his free time with friends, going to the gym, or working on class assignments, but he mainly tries to use the gaps between classes to finish pending work. He prefers doing assignments before or during class because, if he waits until afterward, he loses the opportunity to ask questions or clarify doubts.
+
+2. The student's schedule makes some everyday activities less convenient. He usually eats alone because his lunch time is later than most students, around 5 p.m., so he normally has to eat what he brings with him. He also mentioned inconveniences with the gym's attendance and reservation system, since he has to deal with different places and platforms.
+
+3. The university's information is fragmented across different platforms, making it difficult for students to know where to find what they need. The interviewee mentioned that Teams, Coursera, institutional email, and other channels are used for different things, so he has to search through different platforms, emails, and old messages. When this does not work, he has to ask other people for help. One exmaple he gave was to not be able to find the link to an online class because it was inside a message from around two months earlier, which eventually forced him to ask someone else for the link and eventually caused him to miss a class.
+
+4. The lack of a unified system can be especially confusing for people who are not familiar with the university's platforms. The interviewee specifically mentioned that this can affect students coming from outside the university, such as people taking master's courses, because they may not have the same understanding of where information is normally shared. His own experience of struggling to find a class link illustrates how this lack of clarity can directly affect students' ability to participate in their classes.
+
 ### Interview done by Tomas Hernandez
 
 ### Interview done by Martin Leschhorn
 
 https://github.com/user-attachments/assets/38ff3a75-b046-466d-b1e5-982340aba2ef
 
-
-
-
+#### Insights
 
 1. Student cannot always depend on professors to guide them during an emergency. Pau’s previous eathwake experience showed that a professor was unsure whether the class should evacuate. This suggests students may need enough personal knowledge of emergency procedures to act correctly even when the authority figure does not provide clear leadership. 
 
