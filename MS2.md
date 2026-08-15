@@ -159,5 +159,5 @@ The main person involved is Santiago, a final-semester student. People close to 
 
 ## Brainstorming
 
-<img width="1510" height="1034" alt="BrainStorming - Frame 1 jpg" src="https://github.com/user-attachments/assets/e90606e3-46c3-4d41-bc23-cb83dbae446f" />
+<img width="1920" height="1080" alt="BrainStorming - Frame 1 jpg" src="https://github.com/user-attachments/assets/e90606e3-46c3-4d41-bc23-cb83dbae446f" />
 
