@@ -80,17 +80,17 @@ What? On the day of the interview, Pau and a friend searched several parking lot
 ### Interview done by Maria Alejandra Sanabria Salazar
 
 #### Insights
-1. 
-What?
+ 
+* **What?**
 Santiago is a Software Engineering student at Universidad de los Andes and is currently working on his thesis. His main difficulties are related to time management, handling assignments and deliverables, and staying focused when working from home, he also tries to maintain activities that support his well-being, such as exercising, playing video games, and spending time with his girlfriend.
-2. 
-How? 
+ 
+* **How?** 
 When he has many assignments and deliverables, he tends to prioritize his academic responsibilities over his personal activities. Sometimes, he skips exercising or other activities to keep up with his academic workload. Additionally, when he gets home, he can become distracted and have difficulty staying focused. Despite this, he tries to maintain a balance between his studies, well-being, and personal life.
-3. 
-Why? 
+ 
+* **Why?** 
 Santiago considers his degree and thesis to be fundamental to the future he is building for himself, so falling behind or failing a class represents a loss of time and progress for him. Academic pressure also affects his ability to relax and enjoy his free time. However, he recognizes that maintaining personal and well-being activities helps him perform better as a student.
-4.
-Who? 
+
+* **Who?** 
 The main person involved is Santiago, a final-semester student. People close to him are also involved, especially his girlfriend, with whom he spends a significant amount of his free time. Additionally, he mentions his university classmates, some of whom experience mental health issues, burnout, anxiety, or isolation related to academic pressure and a lack of a strong support network.
 
 ### Interview done by Sebastian Vargas Otero
