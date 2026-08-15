@@ -94,6 +94,7 @@ Santiago considers his degree and thesis to be fundamental to the future he is b
 The main person involved is Santiago, a final-semester student. People close to him are also involved, especially his girlfriend, with whom he spends a significant amount of his free time. Additionally, he mentions his university classmates, some of whom experience mental health issues, burnout, anxiety, or isolation related to academic pressure and a lack of a strong support network.
 
 ### Interview done by Sebastian Vargas Otero
+[Mateo Vargas Interview.mp3](https://github.com/user-attachments/files/31093643/Mateo.Vargas.Interview.mp3)
 
 #### Insights
 
