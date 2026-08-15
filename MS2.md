@@ -156,3 +156,8 @@ The main person involved is Santiago, a final-semester student. People close to 
 | 11 | Why does this problem mean so much to you? Why does it have a greater priority in comparison to other problems you might see/experience? | Understand why the problems we have discussed matters so much to them while some others don’t. |
 | 12 | Is there a problem that you think matters to other students even if it doesn't matter much to you personally? Why? | Find other possible problems that can be considered even if they aren’t the most important ones for the interviewee. |
 | 13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee. |
+
+## Brainstorming
+
+<img width="1510" height="1034" alt="BrainStorming - Frame 1 jpg" src="https://github.com/user-attachments/assets/e90606e3-46c3-4d41-bc23-cb83dbae446f" />
+
