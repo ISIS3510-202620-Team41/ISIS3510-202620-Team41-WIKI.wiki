@@ -58,6 +58,8 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 ### Interview done by Martin Leschhorn
 
+Paula is a friend of mine who is in her 8th semester of lenguas at los Andes.
+
 https://github.com/user-attachments/assets/38ff3a75-b046-466d-b1e5-982340aba2ef
 
 #### Insights
