@@ -117,17 +117,30 @@ https://github.com/user-attachments/assets/9c0e327e-0234-4790-bc98-d2de8eb3126b
 
 #### Insights
  
-* **What?**
-Santiago is a Software Engineering student at Universidad de los Andes and is currently working on his thesis. His main difficulties are related to time management, handling assignments and deliverables, and staying focused when working from home, he also tries to maintain activities that support his well-being, such as exercising, playing video games, and spending time with his girlfriend.
- 
-* **How?** 
-When he has many assignments and deliverables, he tends to prioritize his academic responsibilities over his personal activities. Sometimes, he skips exercising or other activities to keep up with his academic workload. Additionally, when he gets home, he can become distracted and have difficulty staying focused. Despite this, he tries to maintain a balance between his studies, well-being, and personal life.
- 
-* **Why?** 
-Santiago considers his degree and thesis to be fundamental to the future he is building for himself, so falling behind or failing a class represents a loss of time and progress for him. Academic pressure also affects his ability to relax and enjoy his free time. However, he recognizes that maintaining personal and well-being activities helps him perform better as a student.
+1.
+- **What?** Santiago struggles with time management, academic assignments, and staying focused when working from home, especially when several deliverables are approaching.
+- **How?** When he has a heavy workload, he tends to prioritize his academic responsibilities and can become distracted once he gets home, making it harder to stay productive.
+- **Why?** Santiago considers his degree and thesis fundamental to the future he is building, so falling behind represents a loss of time and progress that he cannot easily recover.
+- **Who?** Santiago, a final-semester student with a demanding academic workload who often works from home.
 
-* **Who?** 
-The main person involved is Santiago, a final-semester student. People close to him are also involved, especially his girlfriend, with whom he spends a significant amount of his free time. Additionally, he mentions his university classmates, some of whom experience mental health issues, burnout, anxiety, or isolation related to academic pressure and a lack of a strong support network.
+2.
+- **What?** Santiago tries to maintain activities that support his well-being, such as exercising, playing video games, and spending time with his girlfriend.
+- **How?** When he feels overwhelmed by assignments and deliverables, he sometimes stops doing these activities and uses that time to study instead.
+- **Why?** Academic pressure makes him prioritize his studies over personal activities, even though he recognizes that maintaining his personal life and well-being helps him become a better student.
+- **Who?** Santiago, a student trying to balance academic responsibilities with his personal life and well-being.
+
+3.
+- **What?** Santiago experiences academic stress that affects his ability to relax and enjoy his free time.
+- **How?** When he is stressed about upcoming deliverables, he has difficulty disconnecting from his academic responsibilities, which also affects his overall well-being.
+- **Why?** The pressure to stay on top of his workload extends beyond study time, making academic problems affect other areas of his daily life.
+- **Who?** Santiago, a final-semester student whose academic responsibilities strongly influence his daily routine and well-being.
+
+4.
+- **What?** Santiago's academic routine can be disrupted by unexpected problems with the technology he depends on to study and work.
+- **How?** When his computer stopped working, he had to change where and how he worked, returning home to use another computer and breaking his usual study routine.
+- **Why?** Small unexpected problems can break his momentum and force him to adapt his routine, making it harder to maintain his usual way of working.
+- **Who?** Santiago, a student who relies on personal technology and established routines to complete his academic work.
+
 
 ### Interview done by Sebastian Vargas Otero
 [Mateo Vargas Interview.mp3](https://github.com/user-attachments/files/31093643/Mateo.Vargas.Interview.mp3)
