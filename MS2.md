@@ -28,13 +28,29 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 #### Insights
 
-1. Zair's free time at university is mostly used for academic work. The interviewee usually spends his free time with friends, going to the gym, or working on class assignments, but he mainly tries to use the gaps between classes to finish pending work. He prefers doing assignments before or during class because, if he waits until afterward, he loses the opportunity to ask questions or clarify doubts.
+1.
+Who: A university student who has limited free time between classes and uses those gaps to balance academic work with his personal activities.
+What: Zair spends his free time with friends, going to the gym, or working on class assignments.
+How: He usually uses the gaps between classes to advance assignments or finish pending work, and prefers doing them before or during class so he can ask questions when needed.
+Why: His free time is limited, so he uses those spaces to stay academically up to date while still making some time for social activities and the gym.
 
-2. Zair's schedule makes some everyday activities less convenient. He usually eats alone because his lunch time is later than most students, around 5 p.m., so he normally has to eat what he brings with him. He also mentioned inconveniences with the gym's attendance and reservation system, since he has to deal with different places and platforms.
+2.
+Who: A university student whose schedule does not always match the normal routines of other students.
+What: Zair usually eats alone and often brings his own food to university.
+How: He normally eats around 5 p.m., when most people are no longer having lunch, so he ends up eating by himself and relying on the food he brings.
+Why: His university schedule pushes his meals to a less common time, making it harder to coordinate meals with other students and limiting his options that he has access at the time.
 
-3. The university's information is fragmented across different platforms, making it difficult for students to know where to find what they need. The interviewee mentioned that Teams, Coursera, institutional email, and other channels are used for different things, so he has to search through different platforms, emails, and old messages. When this does not work, he has to ask other people for help. One exmaple he gave was to not be able to find the link to an online class because it was inside a message from around two months earlier, which eventually forced him to ask someone else for the link and eventually caused him to miss a class.
+3.
+Who: A university student who regularly uses the gym as part of his routine and depends on the university's systems to access it.
+What: Zair finds the gym's attendance and reservation process inefficient.
+How: He has to make reservations and deal with attendance processes associated with different areas, sometimes requiring him to move between different machines or places.
+Why: The process adds unnecessary steps to an activity that is already part of his regular schedule, making the experience frustrating and inconvenient.
 
-4. The lack of a unified system can be especially confusing for people who are not familiar with the university's platforms. The interviewee specifically mentioned that this can affect students coming from outside the university, such as people taking master's courses, because they may not have the same understanding of where information is normally shared. His own experience of struggling to find a class link illustrates how this lack of clarity can directly affect students' ability to participate in their classes.
+4. 
+Who: A university student who depends on multiple platforms and communication channels to access academic information.
+What: Zair has difficulty finding university information because it is distributed across different platforms such as Teams, Coursera, and institutional email.
+How: When he needs something, he has to search through different platforms and old messages; when he cannot find it, he has to ask someone else. He gave the example of looking for an online class link that had been sent months earlier.
+Why: The lack of a single place where academic information is centralized creates confusion about where students should look, and in his case, this problem was serious enough to miss a class in the past.
 
 ### Interview done by Tomas Hernandez
 [Juan Jose Interview.mp3](https://github.com/user-attachments/files/31093582/Juan.Jose.Interview.mp3)
@@ -158,6 +174,8 @@ The main person involved is Santiago, a final-semester student. People close to 
 | 13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee. |
 
 ## Brainstorming
+
+For this brainstorming session, group members proposed solutions to problems they had identified during their interviews; subsequently, the most frequently mentioned ideas and issues were analyzed to arrive at a solution for how to make the most of the gaps in their university schedules.
 
 <img width="1920" height="1080" alt="BrainStorming - Frame 1 jpg" src="https://github.com/user-attachments/assets/e90606e3-46c3-4d41-bc23-cb83dbae446f" />
 
