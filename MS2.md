@@ -15,6 +15,12 @@ The podcast its a recopilation of the most important insights of each interviewe
 
 ### Interview done by Juan Sebastián Ávila Nivia
 
+Here is the audio of the interview, mind it's in Spanish, and also the interviewee is a friend of mine.
+
+https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
+
+#### Insights
+
 ### Interview done by Tomas Hernandez
 
 ### Interview done by Martin Leschhorn
