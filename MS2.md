@@ -143,7 +143,6 @@ The main person involved is Santiago, a final-semester student. People close to 
 
 
 # | Question | Purpose
--- | -- | --
 1 | Tell us a little about yourself and what a normal day at the university looks like for you. | Get to know the interviewee to create a profile of who we are talking to so we can understand their answers better.
 2 | Are there any recent problems in your university life that affect you? | Figure out what problems they have had that we possibly did not take into considerations in the padlet.
 3 | When you have a long gap between classes, what do you normally do? Can you tell us about the last time this happened? | Explore Free Time Matching at U through actual behavior rather than asking whether they like the idea.
@@ -156,4 +155,4 @@ The main person involved is Santiago, a final-semester student. People close to 
 10 | During that situation, was there any moment when you didn't know what was happening, what you were supposed to do, or where to get reliable information? | Identify communication, information, or guidance problems during emergencies.
 11 | Why does this problem mean so much to you? Why does it have a greater priority in comparison to other problems you might see/experience? | Understand why the problems we have discussed matters so much to them while some others don’t.
 12 | Is there a problem that you think matters to other students even if it doesn't matter much to you personally? Why? | Find other possible problems that can be considered even if they aren’t the most important ones for the interviewee.
-13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee.
+| 13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee.|
