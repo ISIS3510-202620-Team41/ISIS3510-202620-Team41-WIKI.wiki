@@ -28,6 +28,7 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 4. The lack of a unified system can be especially confusing for people who are not familiar with the university's platforms. The interviewee specifically mentioned that this can affect students coming from outside the university, such as people taking master's courses, because they may not have the same understanding of where information is normally shared. His own experience of struggling to find a class link illustrates how this lack of clarity can directly affect students' ability to participate in their classes.
 
 ### Interview done by Tomas Hernandez
+[Juan Jose Interview.mp3](https://github.com/user-attachments/files/31093582/Juan.Jose.Interview.mp3)
 
 #### Insights
 
