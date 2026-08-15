@@ -25,6 +25,10 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 ### Interview done by Martin Leschhorn
 
+https://github.com/user-attachments/assets/9e7c6a19-765d-4d53-8b0b-81870869bb71
+
+
+
 
 1. Student cannot always depend on professors to guide them during an emergency. Pau’s previous eathwake experience showed that a professor was unsure whether the class should evacuate. This suggests students may need enough personal knowledge of emergency procedures to act correctly even when the authority figure does not provide clear leadership. 
 
@@ -32,7 +36,7 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
 3. Pau feels a lot of uncerstainty about parking availability, which can directly affect the students attending the class. On the same day the interview was made Pau and her friend had to check for parking for over an hours and opted to leave the car in the streeth with Pau guarding the car, a situation in which she did not feel safe with, which affects her more since she lives so far from the university which makes that such a complicated situation since she lives very far from the university. 
 
-4. The uniiversities emergency infrastructure sucks, a lot of people mentioned how they did not hear and alarm or any sort of signal to get out, in a real emergency there was no signal at the appropriate time to follow the correct steps.  
+4. The universities emergency infrastructure sucks, a lot of people mentioned how they did not hear and alarm or any sort of signal to get out, in a real emergency there was no signal at the appropriate time to follow the correct steps.  
 
 ### Interview done by Maria Alejandra Sanabria Salazar
 
