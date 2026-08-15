@@ -29,28 +29,28 @@ https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 #### Insights
 
 1.
-- **Who?:** A university student who has limited free time between classes and uses those gaps to balance academic work with his personal activities.
-- **What?:** Zair spends his free time with friends, going to the gym, or working on class assignments.
-- **How?:** He usually uses the gaps between classes to advance assignments or finish pending work, and prefers doing them before or during class so he can ask questions when needed.
-- **Why?:** His free time is limited, so he uses those spaces to stay academically up to date while still making some time for social activities and the gym.
+- **Who?** A university student who has limited free time between classes and uses those gaps to balance academic work with his personal activities.
+- **What?** Zair spends his free time with friends, going to the gym, or working on class assignments.
+- **How?** He usually uses the gaps between classes to advance assignments or finish pending work, and prefers doing them before or during class so he can ask questions when needed.
+- **Why?** His free time is limited, so he uses those spaces to stay academically up to date while still making some time for social activities and the gym.
 
 2.
-- **Who?:** A university student whose schedule does not always match the normal routines of other students.
-- **What:** Zair usually eats alone and often brings his own food to university.
-- **How?:** He normally eats around 5 p.m., when most people are no longer having lunch, so he ends up eating by himself and relying on the food he brings.
-- **Why?:** His university schedule pushes his meals to a less common time, making it harder to coordinate meals with other students and limiting his options that he has access at the time.
+- **Who?** A university student whose schedule does not always match the normal routines of other students.
+- **What** Zair usually eats alone and often brings his own food to university.
+- **How?** He normally eats around 5 p.m., when most people are no longer having lunch, so he ends up eating by himself and relying on the food he brings.
+- **Why?** His university schedule pushes his meals to a less common time, making it harder to coordinate meals with other students and limiting his options that he has access at the time.
 
 3.
-- **Who?:** A university student who regularly uses the gym as part of his routine and depends on the university's systems to access it.
-- **What?:** Zair finds the gym's attendance and reservation process inefficient.
-- **How?:** He has to make reservations and deal with attendance processes associated with different areas, sometimes requiring him to move between different machines or places.
-- **Why?:** The process adds unnecessary steps to an activity that is already part of his regular schedule, making the experience frustrating and inconvenient.
+- **Who?** A university student who regularly uses the gym as part of his routine and depends on the university's systems to access it.
+- **What?** Zair finds the gym's attendance and reservation process inefficient.
+- **How?** He has to make reservations and deal with attendance processes associated with different areas, sometimes requiring him to move between different machines or places.
+- **Why?** The process adds unnecessary steps to an activity that is already part of his regular schedule, making the experience frustrating and inconvenient.
 
 4. 
-- **Who?:** A university student who depends on multiple platforms and communication channels to access academic information.
-- **What?:** Zair has difficulty finding university information because it is distributed across different platforms such as Teams, Coursera, and institutional email.
-- **How?:** When he needs something, he has to search through different platforms and old messages; when he cannot find it, he has to ask someone else. He gave the example of looking for an online class link that had been sent months earlier.
-- **Why?:** The lack of a single place where academic information is centralized creates confusion about where students should look, and in his case, this problem was serious enough to miss a class in the past.
+- **Who?** A university student who depends on multiple platforms and communication channels to access academic information.
+- **What?** Zair has difficulty finding university information because it is distributed across different platforms such as Teams, Coursera, and institutional email.
+- **How?** When he needs something, he has to search through different platforms and old messages; when he cannot find it, he has to ask someone else. He gave the example of looking for an online class link that had been sent months earlier.
+- **Why?** The lack of a single place where academic information is centralized creates confusion about where students should look, and in his case, this problem was serious enough to miss a class in the past.
 
 ### Interview done by Tomas Hernandez
 [Juan Jose Interview.mp3](https://github.com/user-attachments/files/31093582/Juan.Jose.Interview.mp3)
@@ -91,16 +91,28 @@ https://github.com/user-attachments/assets/38ff3a75-b046-466d-b1e5-982340aba2ef
 #### Insights
 
 1.
-What? During a previous earthquake, Pau was in class on the second floor of the W building and the professor asked the students whether they wanted to evacuate or continue the class. How? Pau felt the response was poorly handled because she expected the professor to immediately guide the class during an emergency. Why? When professors are unsure about emergency procedures, students cannot completely depend on them and may need enough personal knowledge to make the correct decision themselves. Who? Undergraduate student who has personally experienced an earthquake while attending class at the university.
+- **What?** During a previous earthquake, Pau was in class on the second floor of the W building and the professor asked the students whether they wanted to evacuate or continue the class. 
+- **How?** Pau felt the response was poorly handled because she expected the professor to immediately guide the class during an emergency. 
+- **Why?** When professors are unsure about emergency procedures, students cannot completely depend on them and may need enough personal knowledge to make the correct decision themselves. 
+- **Who?** Undergraduate student who has personally experienced an earthquake while attending class at the university.
 
 2.
-What? Pau learned from friends who were on campus during the recent earthquake that professors reacted differently, with some students reportedly being discouraged from evacuating. How? This reinforced her previous impression that emergency management can depend too much on the individual professor. Why? If emergency procedures are not followed consistently, students may receive different instructions depending on who is teaching them, creating uncertainty during situations that require fast decisions. Who? University students attending classes during emergencies and professors responsible for guiding them.
+- **What?** Pau learned from friends who were on campus during the recent earthquake that professors reacted differently, with some students reportedly being discouraged from evacuating. 
+- **How?** This reinforced her previous impression that emergency management can depend too much on the individual professor. 
+- **Why?** If emergency procedures are not followed consistently, students may receive different instructions depending on who is teaching them, creating uncertainty during situations that require fast decisions. 
+- **Who?** University students attending classes during emergencies and professors responsible for guiding them.
 
 3.
-What? Pau reported concerns about alarms not sounding, congested evacuation routes, and uncertainty about where students should go after leaving the buildings during the recent earthquake. How? She perceived the evacuation process as disorganized and felt the university was not sufficiently prepared for a more serious emergency. Why? Students need clear alerts, evacuation routes, and instructions about safe locations so they do not have to improvise during an emergency. Who? Students and staff who may need to evacuate university buildings during a natural disaster.
+- **What?** Pau reported concerns about alarms not sounding, congested evacuation routes, and uncertainty about where students should go after leaving the buildings during the recent earthquake. 
+- **How?** She perceived the evacuation process as disorganized and felt the university was not sufficiently prepared for a more serious emergency. 
+- **Why?** Students need clear alerts, evacuation routes, and instructions about safe locations so they do not have to improvise during an emergency.
+- **Who?** Students and staff who may need to evacuate university buildings during a natural disaster.
 
 4.
-What? On the day of the interview, Pau and a friend searched several parking lots around the university without finding an available space, even though her friend already had class. How? After checking multiple locations, Pau stayed behind with the car so her friend could attend class. Why? Students do not have reliable information about parking availability, which can make them waste time and fuel, arrive late, miss class, or resort to inconvenient alternatives. Who? Students who commute long distances to the university by car and depend on nearby parking.
+- **What?** On the day of the interview, Pau and a friend searched several parking lots around the university without finding an available space, even though her friend already had class. 
+- **How?** After checking multiple locations, Pau stayed behind with the car so her friend could attend class. 
+- **Why?** Students do not have reliable information about parking availability, which can make them waste time and fuel, arrive late, miss class, or resort to inconvenient alternatives. 
+- **Who?** Students who commute long distances to the university by car and depend on nearby parking.
 
 ### Interview done by Maria Alejandra Sanabria Salazar
 
