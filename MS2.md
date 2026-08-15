@@ -22,7 +22,7 @@ For the questions we used, they were more of a guide than a must ask, in some ca
 
 ### Interview done by Juan Sebastián Ávila Nivia
 
-Here is the audio of the interview, mind it's in Spanish, and also the interviewee is a friend of mine.
+Here is the audio of the interview, mind it's in Spanish, and also the interviewee is a friend of mine named Zair Montoya who is currently undergoing his 7th semester in Systems Engineering and Computer Science in the University 
 
 https://github.com/user-attachments/assets/11264733-72fb-4d37-afa6-5566980d6e5f
 
