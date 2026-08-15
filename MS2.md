@@ -141,20 +141,18 @@ The main person involved is Santiago, a final-semester student. People close to 
 
 ## Guiding Questions
 
-
-
-# | Question | Purpose
--- | -- | --
-1 | Tell us a little about yourself and what a normal day at the university looks like for you. | Get to know the interviewee to create a profile of who we are talking to so we can understand their answers better.
-2 | Are there any recent problems in your university life that affect you? | Figure out what problems they have had that we possibly did not take into considerations in the padlet.
-3 | When you have a long gap between classes, what do you normally do? Can you tell us about the last time this happened? | Explore Free Time Matching at U through actual behavior rather than asking whether they like the idea.
-4 | Have you ever wanted to do something during that free time—sports, studying, eating, spending time with others, etc.—but couldn't? What stopped you? | Understand what exactly about the gaps in there schedule is bothering them and why.
-5 | How do you normally decide where to eat or get something to drink around the university? Tell us about the last time you made that decision. | Explore the University Gastronomic Offer and understand the current decision process.
-6 | Have you ever had difficulty finding a food option that worked for you because of things such as time, price, distance, availability, or not knowing enough options? What happened? | Identify concrete problems with the gastronomic offer and discover which factors actually matter.
-7 | What do you currently do for your physical or mental well-being during a normal university week? | Establish current habits and context for Wellness Made Fun.
-8 | Can you remember a time when you wanted to do something for your well-being—exercise, relax, participate in an activity, etc.—but decided not to? Why? | Identify possible challenges to wellness activities and understand what causes students not to participate.
-9 | Think about the last emergency or unexpected safety situation you experienced at the university. What happened, and what did you do? | Explore Emergency React through a real experience and obtain a sequence that may later be useful for a Journey Map.
-10 | During that situation, was there any moment when you didn't know what was happening, what you were supposed to do, or where to get reliable information? | Identify communication, information, or guidance problems during emergencies.
-11 | Why does this problem mean so much to you? Why does it have a greater priority in comparison to other problems you might see/experience? | Understand why the problems we have discussed matters so much to them while some others don’t.
-12 | Is there a problem that you think matters to other students even if it doesn't matter much to you personally? Why? | Find other possible problems that can be considered even if they aren’t the most important ones for the interviewee.
-13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee.
+| # | Question | Purpose |
+|---|---|---|
+| 1 | Tell us a little about yourself and what a normal day at the university looks like for you. | Get to know the interviewee to create a profile of who we are talking to so we can understand their answers better. |
+| 2 | Are there any recent problems in your university life that affect you? | Figure out what problems they have had that we possibly did not take into considerations in the padlet. |
+| 3 | When you have a long gap between classes, what do you normally do? Can you tell us about the last time this happened? | Explore Free Time Matching at U through actual behavior rather than asking whether they like the idea. |
+| 4 | Have you ever wanted to do something during that free time—sports, studying, eating, spending time with others, etc.—but couldn't? What stopped you? | Understand what exactly about the gaps in there schedule is bothering them and why. |
+| 5 | How do you normally decide where to eat or get something to drink around the university? Tell us about the last time you made that decision. | Explore the University Gastronomic Offer and understand the current decision process. |
+| 6 | Have you ever had difficulty finding a food option that worked for you because of things such as time, price, distance, availability, or not knowing enough options? What happened? | Identify concrete problems with the gastronomic offer and discover which factors actually matter. |
+| 7 | What do you currently do for your physical or mental well-being during a normal university week? | Establish current habits and context for Wellness Made Fun. |
+| 8 | Can you remember a time when you wanted to do something for your well-being—exercise, relax, participate in an activity, etc.—but decided not to? Why? | Identify possible challenges to wellness activities and understand what causes students not to participate. |
+| 9 | Think about the last emergency or unexpected safety situation you experienced at the university. What happened, and what did you do? | Explore Emergency React through a real experience and obtain a sequence that may later be useful for a Journey Map. |
+| 10 | During that situation, was there any moment when you didn't know what was happening, what you were supposed to do, or where to get reliable information? | Identify communication, information, or guidance problems during emergencies. |
+| 11 | Why does this problem mean so much to you? Why does it have a greater priority in comparison to other problems you might see/experience? | Understand why the problems we have discussed matters so much to them while some others don’t. |
+| 12 | Is there a problem that you think matters to other students even if it doesn't matter much to you personally? Why? | Find other possible problems that can be considered even if they aren’t the most important ones for the interviewee. |
+| 13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee. |
