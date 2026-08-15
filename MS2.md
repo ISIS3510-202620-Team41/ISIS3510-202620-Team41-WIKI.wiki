@@ -4,12 +4,21 @@ Here you will find the interviews done by the team, their respective insights an
 
 The podcast its a recopilation of the most important insights of each interviewee and can be find just below.
 
+The problems that were selected are the following:
+
+- Wellness made fun 
+- Free time matching at U 
+- University gastronomic offer 
+- Emergency React 
+
 ## Podcast
 
 [Podcast-G41.mp3](https://github.com/user-attachments/files/31093406/Podcast-G41.mp3)
 
 
 ## Interviews
+
+For the questions we used, they were more of a guide than a must ask, in some cases dependant of what we could extract from each interview, in order to see them scroll to their respective section.
 
 ### Interview done by Juan Sebastián Ávila Nivia
 
@@ -129,3 +138,5 @@ The main person involved is Santiago, a final-semester student. People close to 
 * **What:** During the recent earthquake, Mateo was an hour from campus with his grandmother; as the shaking passed one minute, he didn't know whether to take cover, evacuate, or stay put.
 * **How:** He felt real uncertainty as the tremor extended longer than expected, worsened by responsibility for his grandmother and no clear guidance in the moment.
 * **Why:** Despite having done many campus drills, that training didn't translate into a clear decision under real pressure outside the controlled campus setting.
+
+## Guiding Questions
