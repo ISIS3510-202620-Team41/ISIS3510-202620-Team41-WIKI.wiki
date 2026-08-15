@@ -186,9 +186,15 @@ The main person involved is Santiago, a final-semester student. People close to 
 
 ## Customer journey maps
 
+<img width="9934" height="7017" alt="Journey Map Mateo" src="https://github.com/user-attachments/assets/85ac519f-f1b6-4025-a1bd-05a2a4ea900e" />
+<img width="1292" height="773" alt="Journey Map Eating" src="https://github.com/user-attachments/assets/d643684d-5f86-4484-bbef-0aaa76f14b52" />
+
 ## Brainstorming
 
 For this brainstorming session, group members proposed solutions to problems they had identified during their interviews; subsequently, the most frequently mentioned ideas and issues were analyzed to arrive at a solution for how to make the most of the gaps in their university schedules.
 
 <img width="1920" height="1080" alt="BrainStorming - Frame 1 jpg" src="https://github.com/user-attachments/assets/e90606e3-46c3-4d41-bc23-cb83dbae446f" />
 
+## Prototype
+
+https://github.com/user-attachments/assets/8d8df15c-90f3-4369-b236-5cd15434c95e
