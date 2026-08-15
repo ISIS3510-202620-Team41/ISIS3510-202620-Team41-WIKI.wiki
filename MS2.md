@@ -11,11 +11,6 @@ The problems that were selected are the following:
 - University gastronomic offer 
 - Emergency React 
 
-## Podcast
-
-[Podcast-G41.mp3](https://github.com/user-attachments/files/31093406/Podcast-G41.mp3)
-
-
 ## Interviews
 
 For the questions we used, they were more of a guide than a must ask, in some cases dependant of what we could extract from each interview, in order to see them scroll to their respective section.
@@ -184,6 +179,12 @@ The main person involved is Santiago, a final-semester student. People close to 
 | 11 | Why does this problem mean so much to you? Why does it have a greater priority in comparison to other problems you might see/experience? | Understand why the problems we have discussed matters so much to them while some others don’t. |
 | 12 | Is there a problem that you think matters to other students even if it doesn't matter much to you personally? Why? | Find other possible problems that can be considered even if they aren’t the most important ones for the interviewee. |
 | 13 | To finalize this interview I would like to ask you one final questions, could you tell me why you care about these/this problem/s? Would you like to see someone do something about said problem/s? And what did you think about this interview? | Closing statement for the interview to try to get some final opinions from the interviewee. |
+
+## Podcast
+
+[Podcast-G41.mp3](https://github.com/user-attachments/files/31093406/Podcast-G41.mp3)
+
+## Customer journey maps
 
 ## Brainstorming
 
