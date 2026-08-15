@@ -73,3 +73,27 @@ https://github.com/user-attachments/assets/38ff3a75-b046-466d-b1e5-982340aba2ef
 ### Interview done by Maria Alejandra Sanabria Salazar
 
 ### Interview done by Sebastian Vargas Otero
+
+Interview Situations — Who/What/How/Why
+Interviewee: Mateo Vargas — Interviewer: Sebastián Vargas
+
+1.
+**Who**: A student who depends on informal breaks between classes for recreation and socializing, with no control over shared campus space allocation.
+**What**: Mateo plays volleyball with friends between classes, but the university has reassigned sports courts to elective classes.
+**How**: This happens repeatedly and without warning, on top of rain already limiting his access.
+**Why**: He relies on this window to decompress and socialize, so losing the space removes a key outlet from his routine.
+2.
+**Who**: A university student with a low budget and no prior knowledge of cheap food options near campus.
+**What**: A cheap, good lunch spot existed half a block from campus, but Mateo walked past it for a long time without noticing it.
+**How**: He only found out last semester, and only because a friend pointed it out to him.
+**Why**: His food choices are driven by budget, so poor visibility of nearby cheap options cost him time and money out of pure unawareness.
+3.
+**Who**: A student-athlete with a tight schedule who depends on external facilities because the university has no sports infrastructure of its own.
+**What**: Mateo plays on the university's official soccer team, but since it has no field of its own, the team must travel to outside facilities.
+**How**: Two hours of actual training require a four-hour time block once travel both ways is included.
+**Why**: He values sports for his wellbeing, but the lack of on-campus infrastructure turns a simple activity into a major scheduling burden.
+4.
+**Who**: A person who does not know how to act in an emergency, despite having gone through prior safety drills.
+**What**: During the recent earthquake, Mateo was an hour from campus with his grandmother; as the shaking passed one minute, he didn't know whether to take cover, evacuate, or stay put.
+**How**: He felt real uncertainty as the tremor extended longer than expected, worsened by responsibility for his grandmother and no clear guidance in the moment.
+**Why**: Despite having done many campus drills, that training didn't translate into a clear decision under real pressure outside the controlled campus setting.
