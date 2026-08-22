@@ -64,7 +64,7 @@ After organizing and comparing the alternatives, the team continued refining the
 
 ## Personas
 
-During the proccess of analyzing the empathy maps, we found two personas who are similar but with different objetive's and different ways of acting when they have free time between classes, which can be found below.
+After analyzing the empathy maps, we found two personas who are similar but with different objetive's and different ways of acting when they have free time between classes, as shown below.
 
 ### Persona 1:
 
