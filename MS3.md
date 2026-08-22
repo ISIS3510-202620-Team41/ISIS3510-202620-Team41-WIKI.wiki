@@ -22,7 +22,8 @@
 
 ### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
 
-<img width=900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/a3f0f2eb-4a8b-48d2-98c8-6d4fa6eaf8d3" />
+<img width="900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/985ba4b1-08d1-4613-8c2d-6c564e68ba9c" />
+
 
 ### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
 
