@@ -8,9 +8,9 @@ As part of the convergence process, each team member received five votes, repres
 <img width="1475" height="750" alt="BrainStorming" src="https://github.com/user-attachments/assets/70343820-3e42-4c90-92ab-373c622dfbb1" />
 
 
-After organizing and comparing the alternatives, the team continued refining the ideas from the different categories. Although the ideas in The Darling had strong support during the voting process, we also decided to focus especially on The Rational Choice, since many of the features in this category represent essential parts of the application and removing them would leave out an important part of the proposed experience. As a conclusion of the process, we selected Free Time Matching at U and University Gastronomic Offer as the two main themes of our solution. These themes were combined to create a proposal focused on helping students make better use of their gaps between classes, both by finding activities and people to spend time with and by discovering food options around the univ
-<img width="1419" height="1100" alt="BrainStorming (1)" src="https://github.com/user-attachments/assets/537560f4-a7da-4f79-9ec0-5f1910fd0941" />
-ersity.
+After organizing and comparing the alternatives, the team continued refining the ideas from the different categories. Although the ideas in The Darling had strong support during the voting process, we also decided to focus especially on The Rational Choice, since many of the features in this category represent essential parts of the application and removing them would leave out an important part of the proposed experience. As a conclusion of the process, we selected Free Time Matching at U and University Gastronomic Offer as the two main themes of our solution. These themes were combined to create a proposal focused on helping students make better use of their gaps between classes, both by finding activities and people to spend time with and by discovering food options around the university.
+<img width="1419" height="750" alt="BrainStorming (1)" src="https://github.com/user-attachments/assets/537560f4-a7da-4f79-9ec0-5f1910fd0941" />
+
 
 
 ## Problem descriptions and the decision
