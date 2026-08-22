@@ -33,7 +33,7 @@
 
 ### Persona 1:
 
-<img width="900" height="1200" alt="Persona 1 group 41 drawio (1)" src="https://github.com/user-attachments/assets/49242454-b3ae-4d29-90e2-d7a35bae72b8" />
+<img width="1522" height="1650" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
 
 ### Persona 2:
 
