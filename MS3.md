@@ -2,6 +2,28 @@
 
 ## Brainstorming process
 
+To generate a wide set of solutions, we started with open brainstorming session covering the four main problems identified in MS2: Wellness Made Fun, Free Time Matching at U, University Gastronomic Offer, and Emergency React. This process was inspired by the information gathered from user journey maps, student interviews, and our personal experiences as 4th year undergraduate students.
+
+We focused on solving key pain points such as friction during gap hours, difficulty coordinating schedules with friends, lack of affordable nearby food options, and campus safety concerns.
+
+<img width="1751" height="999" alt="image" src="https://github.com/user-attachments/assets/06db6073-7956-4490-b98a-4a38dd949359" />
+
+
+The generated ideas addressed each problem area mainly consisted of:
+
+Wellness Made Fun focused on gamifying healthy habits on campus through healthy habit tracking, posture check reminders, water intake tracking, and meditation sessions for exam stress relief.
+
+Free Time Matching at U centered on social connectivity and free time coordination using shared availability calendars, central meetup point generators, and live campus friend maps.
+
+University Gastronomic Offer aimed at improving food discovery and saving students money through filtered restaurant search, cafeteria queue trackers, student meal deals, and food bingo.
+
+Emergency React focused on student safety and quick assistance with one tap SOS alerts, real time campus hazard reporting, quick first-aid maps, and trusted emergency contacts pings.
+
+During our review, we identified strong relations between Free Time Matching at U and University Gastronomic Offer as both areas directly address student behavior during their free time between classes, where students struggle to coordinate free time and decide where to eat according to their necessities. Because of this, we merged these two categories into a single problem and deleted less relevant sticky notes. This final list formed our main selection of ideas for the next convergence phase.
+
+<img width="1011" height="816" alt="image" src="https://github.com/user-attachments/assets/572ecc75-da79-4895-8380-1cbdda639dd9" />
+
+
 ## Decision process
 After brainstorming solutions for the four original problems, Wellness Made Fun, Free Time Matching at U, University Gastronomic Offer, and Emergency React, the team reviewed the ideas generated for each problem. We decided that Free Time Matching at U and University Gastronomic Offer were the two areas that interested us the most and that could work well together. Both are related to how students use the gaps between classes students may have free time but not know what to do, who is available, or where they could go to eat. For this reason, we combined these two problems into one general direction focused on helping students make better use of their free periods. This combination marked the beginning of the convergence process, as we reduced the original problem space and focused on a single shared direction.
 
