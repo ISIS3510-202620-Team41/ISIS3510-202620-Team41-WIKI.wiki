@@ -2,7 +2,7 @@
 
 ## 1. Brainstorming process
 
-## 2. Decision Process
+## 2. Problem descriptions and the decision
 ## 3. Empathy maps
 
 ### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
