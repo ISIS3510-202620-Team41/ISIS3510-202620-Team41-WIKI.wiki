@@ -17,11 +17,12 @@
 
 ### Empathy Map 3 -  Paula (By Martín Leschhorn)
 
-<img width="900" height="1200" alt="Empathy map_2026-08-19_02-53-51" src="https://github.com/user-attachments/assets/35f2927d-e017-47e0-82e1-6957cc1b4df9" />
+<img width="900" height="1200" alt="Empathy map_Paula_2026-08-21_22-55-39" src="https://github.com/user-attachments/assets/79fb8b00-3b7f-4e75-ae63-c4b5477e872d" />
+
 
 ### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
 
-<img width="900" height="1200" alt="Empathy map_2026-08-19_02-53-51" src="https://github.com/user-attachments/assets/04ce42b7-c242-48dd-87d4-d96c07bde722" />
+<img width=900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/a3f0f2eb-4a8b-48d2-98c8-6d4fa6eaf8d3" />
 
 ### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
 
