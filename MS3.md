@@ -37,4 +37,6 @@
 
 ### Persona 2:
 
+<img width="900" height="1000" alt="Persona2 _Finalhtml drawio" src="https://github.com/user-attachments/assets/eb3cce1b-9816-4dcf-b18a-d37e0e746d7b" />
+
 ## Solution description
