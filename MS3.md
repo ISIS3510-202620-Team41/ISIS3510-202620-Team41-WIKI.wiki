@@ -8,7 +8,8 @@
 
 ### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
 
-[Empathy map Zair_2026-08-22_00-41-07.pdf](https://github.com/user-attachments/files/31325034/Empathy.map.Zair_2026-08-22_00-41-07.pdf)
+<img width="900" height="1200" alt="Empathy map Zair_2026-08-22_00-41-07" src="https://github.com/user-attachments/assets/463f370a-27ef-4196-b9d6-df8dc18a2a82" />
+
 
 ### Empathy Map 2 - Juan Jose (By Tomas Hernandez)
 
