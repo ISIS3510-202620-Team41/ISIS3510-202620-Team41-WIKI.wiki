@@ -6,7 +6,7 @@ To generate a wide set of solutions, we started with open brainstorming session 
 
 We focused on solving key pain points such as friction during gap hours, difficulty coordinating schedules with friends, lack of affordable nearby food options, and campus safety concerns.
 
-<img width="1751" height="999" alt="image" src="https://github.com/user-attachments/assets/06db6073-7956-4490-b98a-4a38dd949359" />
+<img width="1751" height="800" alt="image" src="https://github.com/user-attachments/assets/06db6073-7956-4490-b98a-4a38dd949359" />
 
 
 The generated ideas addressed each problem area mainly consisted of:
