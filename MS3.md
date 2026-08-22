@@ -28,7 +28,10 @@
 <img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
 
 ## Personas
+
 ### Persona 1:
+
+<img width="900" height="1200" alt="Persona 1 group 41 drawio (1)" src="https://github.com/user-attachments/assets/49242454-b3ae-4d29-90e2-d7a35bae72b8" />
 
 ### Persona 2:
 
