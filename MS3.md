@@ -2,6 +2,7 @@
 
 ## Brainstorming process
 
+## Decision process
 After brainstorming solutions for the four original problems, Wellness Made Fun, Free Time Matching at U, University Gastronomic Offer, and Emergency React, the team reviewed the ideas generated for each problem. We decided that Free Time Matching at U and University Gastronomic Offer were the two areas that interested us the most and that could work well together. Both are related to how students use the gaps between classes students may have free time but not know what to do, who is available, or where they could go to eat. For this reason, we combined these two problems into one general direction focused on helping students make better use of their free periods. This combination marked the beginning of the convergence process, as we reduced the original problem space and focused on a single shared direction.
 
 As part of the convergence process, each team member received five votes, represented by a different colored star, and used them to vote for the ideas they considered most valuable. We then analyzed all the proposed ideas using the four categories presented in class: The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot. The ideas that received at least two votes were placed in The Darling, since they showed the strongest support among the team. The remaining ideas were placed in the other categories after discussing what each idea proposed, its possible value, and what its implementation would involve.
