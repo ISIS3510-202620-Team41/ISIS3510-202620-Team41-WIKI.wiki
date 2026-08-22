@@ -64,13 +64,17 @@ After organizing and comparing the alternatives, the team continued refining the
 
 ## Personas
 
+During the proccess of analyzing the empathy maps, we found two personas who are similar but with different objetive's and different ways of acting when they have free time between classes, which can be found below.
+
 ### Persona 1:
+
+Juan Hernschhorn is a 20–21-year-old Engineering student at Universidad de los Andes. He has a fragmented and constantly changing academic schedule, which means he often has to decide what to do with the limited time between classes. His smartphone is his main way of communication, organization and search of information. He wants to make better use of his time on campus but lacks clear information abaout his available time, activities, and food options, which often leads to last minute decisions.
 
 <img width="900" height="1000" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
 
 ### Persona 2:
 
-Jhayzon is a 20–23-year-old university student at Universidad de los Andes, he cares a lot about his studies and likes staying organized, but sometimes his workload takes up his free time.
+Jhayzon is a 20–23-year-old university student, he cares a lot on his academic responsabilities and often uses the time between clases to complete assignments or study. Even though he values excercise, rest and his personal well being, when the workload increases, this are usually the first to be sacrificed. He relies upon his smartphone, laptop and other university platforms to stay organized and manage his academic experience, thus making a challenge finding a balance between keeping up with his studies and making time for his other activites, like spending time with Friends.
 
 <img width="900" height="1000" alt="Persona2 _Finalhtml drawio" src="https://github.com/user-attachments/assets/eb3cce1b-9816-4dcf-b18a-d37e0e746d7b" />
 
