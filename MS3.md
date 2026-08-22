@@ -3,8 +3,8 @@
 ## 1. Brainstorming process
 
 ## 2. Problem descriptions and the decision
-## 3. Solution description
-## 4. Empathy maps
+
+## 3. Empathy maps
 
 ### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
 
@@ -27,8 +27,10 @@
 
 <img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
 
-## 5. Personas
+## 4. Personas
 ### Persona 1:
 
 ### Persona 2:
 ### Persona 3:
+
+## 5. Solution description
