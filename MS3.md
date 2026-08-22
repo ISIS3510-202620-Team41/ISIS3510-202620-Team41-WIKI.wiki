@@ -6,7 +6,7 @@ To generate a wide set of solutions, we started with open brainstorming session 
 
 We focused on solving key pain points such as friction during gap hours, difficulty coordinating schedules with friends, lack of affordable nearby food options, and campus safety concerns.
 
-<img width="1751" height="700" alt="image" src="https://github.com/user-attachments/assets/06db6073-7956-4490-b98a-4a38dd949359" />
+<img width="1750" height="700" alt="image" src="https://github.com/user-attachments/assets/06db6073-7956-4490-b98a-4a38dd949359" />
 
 
 The generated ideas addressed each problem area mainly consisted of:
@@ -69,6 +69,8 @@ After organizing and comparing the alternatives, the team continued refining the
 <img width="900" height="1000" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
 
 ### Persona 2:
+
+Jhayzon is a 20–23-year-old university student at Universidad de los Andes, he cares a lot about his studies and likes staying organized, but sometimes his workload takes up his free time.
 
 <img width="900" height="1000" alt="Persona2 _Finalhtml drawio" src="https://github.com/user-attachments/assets/eb3cce1b-9816-4dcf-b18a-d37e0e746d7b" />
 
