@@ -27,6 +27,8 @@
 
 ## 4. Personas
 ### Persona 1:
+<img width="900" height="1200" alt="Persona 1 group 41 drawio (1)" src="https://github.com/user-attachments/assets/32000897-eb9a-4170-b2fe-20f34c476ea3" />
+
 ### Persona 2:
 ### Persona 3:
 ## 5. Solution description
