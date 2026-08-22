@@ -1,4 +1,4 @@
-# Micro Sprint 3 – Defining a solution: problem, solution, empathy maps, and personas
+# Microsprint 3 – Week 16/08/2026 - 22/08/2026
 
 ## 1. Brainstorming process
 
@@ -8,7 +8,7 @@
 
 ### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
 
-<img width="900" height="1200" alt="WhatsApp Image 2026-08-20 at 9 46 09 PM" src="https://github.com/user-attachments/assets/877295ae-b668-4ae6-a939-80ec2f9cf2a8" />
+[Empathy map Zair_2026-08-22_00-41-07.pdf](https://github.com/user-attachments/files/31325034/Empathy.map.Zair_2026-08-22_00-41-07.pdf)
 
 ### Empathy Map 2 - Juan Jose (By Tomas Hernandez)
 
