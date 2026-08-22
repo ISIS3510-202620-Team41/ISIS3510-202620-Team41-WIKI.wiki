@@ -15,10 +15,6 @@ We then analyzed all the proposed ideas using the four categories presented in c
 
 After organizing and comparing the alternatives, the team continued refining the ideas from the different categories. Although the ideas in The Darling had strong support during the voting process, we also decided to focus especially on The Rational Choice, since many of the features in this category represent essential parts of the application and removing them would leave out an important part of the proposed experience. As a conclusion of the process, we selected Free Time Matching at U and University Gastronomic Offer as the two main themes of our solution. These themes were combined to create a proposal focused on helping students make better use of their gaps between classes, both by finding activities and people to spend time with and by discovering food options around the university.
 
-
-
-## Problem descriptions and the decision
-
 ## Empathy maps
 
 ### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
