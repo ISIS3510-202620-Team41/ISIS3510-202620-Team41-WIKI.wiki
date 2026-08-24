@@ -32,6 +32,7 @@
 
 ### PAS 6 - Finding campus activities
 **Problem:** Students may want to exercise, play sports, or participate in another campus activity during their gaps but do not know what is available at that moment. 
+
 **Alternative:** They use what they already know, check different university platforms, or simply the activity.
 **Solution:** A centralized activity catalog showing available activities, facilities, schedules, and reservation links.
 
