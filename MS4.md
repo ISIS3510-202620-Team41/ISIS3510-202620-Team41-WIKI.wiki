@@ -5,7 +5,7 @@
 
 ### PAS 1 — Knowing what to do during a gap
 
-Problem: Students have gaps between classes and sometimes do not know how to use that time in a useful or enjoyable way.
+**Problem:** Students have gaps between classes and sometimes do not know how to use that time in a useful or enjoyable way.
 Alternative: They normally improvise by studying, sitting somewhere, eating, or messaging friends to see if anyone is free.
 Solution: An app that detects the length of the gap and recommends activities that can realistically be completed before the next class.
 
