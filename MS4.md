@@ -2,3 +2,54 @@
 
 
 ## PA's
+
+####PAS 1 — Knowing what to do during a gap
+
+Problem: Students have gaps between classes and sometimes do not know how to use that time in a useful or enjoyable way.
+Alternative: They normally improvise by studying, sitting somewhere, eating, or messaging friends to see if anyone is free.
+Solution: An app that detects the length of the gap and recommends activities that can realistically be completed before the next class.
+
+####PAS 2 - Coordinating with friends
+
+Problem: Students want to spend their free periods with friends, but their schedules often do not match.
+Alternative: They message friends individually or ask in group chats until they find someone available.
+Solution: A shared availability system that automatically shows which friends have overlapping free time.
+
+####PAS 3 - Finding food that fits the available time.
+Problem: Students may want to eat during a gap but do not know which option fits their remaining time, location, and budget.
+Alternative: They go to familiar restaurants or walk around until they find something sutiable.
+Solution: Recommend food options based on the student's available time, distance, price, and preferences.
+
+####PAS 4 - Discovering new food options
+Problem: Students do not know all the restaurants and affordable food options available around campus.
+Alternative: They discover new places through friends, by walking past them, or simply by chance.
+Solution: A centralized food catalog with nearby restaurants, prices, location, food type and student information/reviews.
+
+####PAS 5 - Arriving at a full restaurant.
+Problem: Students can spend part of a short gap walking to a restaurant only to find that there are no tables or the waiting time is too long.
+Alternative: They search for another restaurant or return to a familiar cafeteria after already losing time.
+
+####PAS 6 - Finding campus activities
+Problem: Students may want to exercise, play sports, or participate in another campus activity during their gaps but do not know what is available at that moment. 
+Alternative: They use what they already know, check different university platforms, or simply the activity.
+Solution: A centralized activity catalog showing available activities, facilities, schedules, and reservation links.
+
+####PAS 7 - Academic work unexpectedly consumes the gap.
+Problem: Students cannot always plan their free time because assignments and academic responsibilities can suddenly become more important.
+Alternative: They cancel their original plan and use the entire gap for academic work.
+Solution: Provide flexible recommendations that can quickly adapt to a shorter or changed free-time window.
+
+####PAS 8 - Organizing a spontaneous plan
+Problem: Even when students know what they want to do and who is free, coordinating the plan takes time.
+Alternative: They create several WhatsApp messages to decide the activity, place, time, and participants.
+Solution: Let a user create a plan inside the app and send one invitation containing the activity, location and time.
+
+####PAS 9 - Having nobody familiar available
+Problem: A student may have a long gap and want to socialize or do an activity, but none of their usual friends are free.
+Alternative: They spend the gap alone, study, or abandon the activity, they wanted to do.
+Solution: Suggest other university students with compatible schedules and shared interests who are interested in the same activity.
+
+####PAS 10 - Information is fragmented
+Problem: Students need to check several places to find schedules, activities, food, events, reservations, and friends' availability.
+Alternative: They switch between university platforms, calendars, maps, social media, WhatsApp, and websites until they find what they need. 
+Solution: A single app that combines that student's available time with relevant activities, food options, events, and social plans.
