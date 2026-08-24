@@ -12,7 +12,9 @@
 ### PAS 2 - Coordinating with friends
 
 **Problem:** Students want to spend their free periods with friends, but their schedules often do not match.
+
 **Alternative:** They message friends individually or ask in group chats until they find someone available.
+
 **Solution:** A shared availability system that automatically shows which friends have overlapping free time.
 
 ### PAS 3 - Finding food that fits the available time.
