@@ -1,5 +1,12 @@
 # Microsprint 4 - Week 23/08/2026 - 29/08/2026
 
+## Analitycs persona
+
+<img width="1522" height="1636" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
+
+## Context Canvas
+
+<img width="2398" height="1279" alt="ContextCanva" src="https://github.com/user-attachments/assets/aabd1b8b-3abb-45f0-8493-645e7d154730" />
 
 ## PA's
 
@@ -82,4 +89,6 @@
 **Alternative:** They switch between university platforms, calendars, maps, social media, WhatsApp, and websites until they find what they need. 
 
 **Solution:** A single app that combines that student's available time with relevant activities, food options, events, and social plans.
+
+## Bussiness questions
 
