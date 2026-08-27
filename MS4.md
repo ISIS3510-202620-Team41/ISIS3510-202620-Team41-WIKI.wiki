@@ -90,5 +90,33 @@
 
 **Solution:** A single app that combines that student's available time with relevant activities, food options, events, and social plans.
 
-## Bussiness questions
+## Business questions
 
+### Type 1 questions
+
+- Is the average loading time of the app less than 1 second?
+- Which screen or app component has the highest crash rate?
+
+### Type 2 questions
+
+- How much time do students spend from opening the app to selecting an activity for their free period?
+- What is the proportion of recommended activities that are selected by the students during their available free time windows?
+- How often do recommended activities match the duration of the students available free time?
+- Which of the recomended categories is most frequently selected during the different free time durations?
+
+### Type 3 questions
+
+- Which feature is used by less than 40% of the active users?
+- What percentage of active users use the Friend Availability feature to create or join a plan?
+- How does the use of the Friend Availability feature affect the number of plans created with other students?
+- How does removing the Friend Availability feature affect the number of social plans created by users?
+
+### Type 4 questions
+
+- Which restaurants and activity providers receive the highest number of recommendation views and selections during students' free periods?
+- Which types of activities or restaurants are most frequently searched for by students during specific time periods?
+
+### Type 5 questions
+
+- How does network quality affect the loading time of recommendations and the rate at which students select an activity?
+- Which combination of student preferences, free-time duration, location, and friend availability produces the highest rate of successful plan creation?
