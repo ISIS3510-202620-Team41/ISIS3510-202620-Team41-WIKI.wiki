@@ -6,7 +6,7 @@
 
 ## Context Canvas
 
-<img width="2398" height="1279" alt="ContextCanva" src="https://github.com/user-attachments/assets/aabd1b8b-3abb-45f0-8493-645e7d154730" />
+<img width="1500" height="1000" alt="ContextCanva" src="https://github.com/user-attachments/assets/aabd1b8b-3abb-45f0-8493-645e7d154730" />
 
 ## PA's
 
