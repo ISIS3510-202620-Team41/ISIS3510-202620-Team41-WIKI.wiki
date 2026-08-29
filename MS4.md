@@ -1,4 +1,4 @@
-[text](url)# Microsprint 4 - Week 23/08/2026 - 29/08/2026
+# Microsprint 4 - Week 23/08/2026 - 29/08/2026
 
 ## Analitycs persona
 
@@ -123,4 +123,6 @@
 
 ## VD MAP
 <img width="2150" height="1050" alt="VD MAP drawio" src="https://github.com/user-attachments/assets/c587fdbd-08d4-428b-8664-c27696519f35" />
-Para mejor visualización: [VD MAP](https://drive.google.com/file/d/1FubgWS_xaxOqOJ_U9FFiWEyEJ_ciMdGs/view?usp=sharing) 
+<a href="https://drive.google.com/file/d/1FubgWS_xaxOqOJ_U9FFiWEyEJ_ciMdGs/view?usp=sharing">
+Ver archivo en Google Drive
+</a>
