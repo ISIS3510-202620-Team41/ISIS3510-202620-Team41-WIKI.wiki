@@ -14,8 +14,7 @@ Our proposed solution enables users to view the schedule availability of select 
 
 ## Context Canvas
 
-<img width="2439" height="1287" alt="ContextCanva drawio" src="https://github.com/user-attachments/assets/0116d443-2b1b-4cd7-96c9-1ab3c122a276" />
-
+<img width="2439" height="1287" alt="ContextCanva drawio" src="https://github.com/user-attachments/assets/f971aef5-a01a-49be-acb3-98e82bd02cd5" />
 
 ## PA's
 
