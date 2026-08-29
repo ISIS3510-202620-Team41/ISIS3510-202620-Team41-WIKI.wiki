@@ -5,7 +5,7 @@
 Problem: 
 During this first sprint, we identified that a big problem for university students is that they frequently waste time determining how to use their free periods—specifically deciding who to socialize with and where to eat on campus. Ultimately, the core challenge lies in effectively managing these schedule gaps to maximize their time.
 
-Solicion:
+Solution:
 Our proposed solution enables users to view the schedule availability of select friends or colleagues, making it easy to coordinate shared free time. It also features a curated activity catalog tailored to the group's preferences, alongside a discovery tool for nearby restaurants that offers perks such as takeout ordering and exclusive discount vouchers.
 
 ## Analitycs persona
