@@ -122,4 +122,4 @@
 - Which combination of student preferences, free-time duration, location, and friend availability produces the highest rate of successful plan creation?
 
 ## VD MAP
-<img width="2100" height="1000" alt="VD MAP drawio" src="https://github.com/user-attachments/assets/c587fdbd-08d4-428b-8664-c27696519f35" />
+<img width="2100" height="1050" alt="VD MAP drawio" src="https://github.com/user-attachments/assets/c587fdbd-08d4-428b-8664-c27696519f35" />
