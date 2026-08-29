@@ -1,5 +1,7 @@
 # Microsprint 4 - Week 23/08/2026 - 29/08/2026
 
+## Description of the problem and the solution
+
 ## Analitycs persona
 
 <img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
