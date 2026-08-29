@@ -120,3 +120,6 @@
 
 - How does network quality affect the loading time of recommendations and the rate at which students select an activity?
 - Which combination of student preferences, free-time duration, location, and friend availability produces the highest rate of successful plan creation?
+
+## VD MAP
+<img width="2100" height="1000" alt="VD MAP drawio" src="https://github.com/user-attachments/assets/c587fdbd-08d4-428b-8664-c27696519f35" />
