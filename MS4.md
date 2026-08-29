@@ -12,9 +12,9 @@ Our proposed solution enables users to view the schedule availability of select 
 
 <img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
 
-## Context Canvas
+## Context Canva
 
-<img width="2439" height="1287" alt="ContextCanva drawio" src="https://github.com/user-attachments/assets/f971aef5-a01a-49be-acb3-98e82bd02cd5" />
+[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
 
 ## PA's
 
