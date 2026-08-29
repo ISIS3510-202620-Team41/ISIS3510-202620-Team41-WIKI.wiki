@@ -10,6 +10,10 @@ Our proposed solution enables users to view the schedule availability of select 
 
 ## Analitycs persona
 
+Description: Daniel Duplat is a 20–25-year-old single Data Analyst and Engineering student at Universidad de los Andes. High tech-savvy and quick to adapt to new applications, he relies primarily on his Android 16 smartphone and work laptop to perform his daily work.
+In his role, Daniel wants to analyze what students do in their free time and understand their usage patterns across different time gaps. He seeks to identify student location and activity preferences to develop features tailored to their actual routines and available time, making personalized offerings possible.
+However, he faces significant obstacles: student data is disorganized and outdated, making manual collection slow, hard to scale, and ineffective for tracking behavior changes. Furthermore, comparing activities across varying schedule gaps makes identifying common free-time patterns particularly difficult.
+
 <img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
 
 ## Context Canva
