@@ -2,6 +2,10 @@
 
 ## Description of the problem and the solution
 
+Problem: 
+During this first sprint, we identified that a big problem for university students is that they frequently waste time determining how to use their free periods—specifically deciding who to socialize with and where to eat on campus. Ultimately, the core challenge lies in effectively managing these schedule gaps to maximize their time.
+
+
 ## Analitycs persona
 
 <img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
