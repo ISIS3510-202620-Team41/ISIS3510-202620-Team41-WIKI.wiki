@@ -1,6 +1,6 @@
-# Microsprint 4 - Week 23/08/2026 - 29/08/2026
+# Sprint 1 - Week 02/08/2026 - 05/09/2026
 
-## Description of the problem and the solution
+## Description of the problem,the proposed solution, the revenue model and the value proposal
 
 Problem: 
 During this first sprint, we identified that a big problem for university students is that they frequently waste time determining how to use their free periods—specifically deciding who to socialize with and where to eat on campus. Ultimately, the core challenge lies in effectively managing these schedule gaps to maximize their time.
