@@ -147,6 +147,8 @@ Paula's empathy map represents a student who tries to use her gaps productively 
 
 ### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
 
+Paula's empathy map represents a student who tries to use her gaps productively while keeping her plans flexible. Academic work is usually a priority, so she often uses free periods to complete assignments, although she may also eat, meet friends, or do sports when enough time is available. Her workload can change unexpectefly, which makes planning activities difficult. She feels satisfied when she manages to use a gap efficiently instead of wasting it.
+
 <img width="900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/985ba4b1-08d1-4613-8c2d-6c564e68ba9c" />
 
 
