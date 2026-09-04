@@ -8,19 +8,9 @@ During this first sprint, we identified that a big problem for university studen
 Solution:
 Our proposed solution enables users to view the schedule availability of select friends or colleagues, making it easy to coordinate shared free time. It also features a curated activity catalog tailored to the group's preferences, alongside a discovery tool for nearby restaurants that offers perks such as takeout ordering and exclusive discount vouchers.
 
-## Analitycs persona
+Renvenue model:
 
-Description: Daniel Duplat is a 20–25-year-old single Data Analyst and Engineering student at Universidad de los Andes. High tech-savvy and quick to adapt to new applications, he relies primarily on his Android 16 smartphone and work laptop to perform his daily work.
-In his role, Daniel wants to analyze what students do in their free time and understand their usage patterns across different time gaps. He seeks to identify student location and activity preferences to develop features tailored to their actual routines and available time, making personalized offerings possible.
-However, he faces significant obstacles: student data is disorganized and outdated, making manual collection slow, hard to scale, and ineffective for tracking behavior changes. Furthermore, comparing activities across varying schedule gaps makes identifying common free-time patterns particularly difficult.
-
-<img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
-
-## Context Canva
-
-<img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
-
-[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
+Value proposal:
 
 ## PA's
 
@@ -103,6 +93,22 @@ However, he faces significant obstacles: student data is disorganized and outdat
 **Alternative:** They switch between university platforms, calendars, maps, social media, WhatsApp, and websites until they find what they need. 
 
 **Solution:** A single app that combines that student's available time with relevant activities, food options, events, and social plans.
+
+
+## Analitycs persona
+
+Description: Daniel Duplat is a 20–25-year-old single Data Analyst and Engineering student at Universidad de los Andes. High tech-savvy and quick to adapt to new applications, he relies primarily on his Android 16 smartphone and work laptop to perform his daily work.
+In his role, Daniel wants to analyze what students do in their free time and understand their usage patterns across different time gaps. He seeks to identify student location and activity preferences to develop features tailored to their actual routines and available time, making personalized offerings possible.
+However, he faces significant obstacles: student data is disorganized and outdated, making manual collection slow, hard to scale, and ineffective for tracking behavior changes. Furthermore, comparing activities across varying schedule gaps makes identifying common free-time patterns particularly difficult.
+
+<img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
+
+## Context Canva
+
+<img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
+
+[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
+
 
 ## Business questions
 
