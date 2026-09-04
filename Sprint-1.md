@@ -94,6 +94,12 @@ Our proposed solution enables users to view the schedule availability of select 
 
 **Solution:** A single app that combines that student's available time with relevant activities, food options, events, and social plans.
 
+## Context Canva
+
+<img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
+
+[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
+
 
 ## Analitycs persona
 
@@ -103,11 +109,6 @@ However, he faces significant obstacles: student data is disorganized and outdat
 
 <img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
 
-## Context Canva
-
-<img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
-
-[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
 
 
 ## Business questions
