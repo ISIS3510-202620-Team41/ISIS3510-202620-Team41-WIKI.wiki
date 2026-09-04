@@ -185,3 +185,8 @@ However, he faces significant obstacles: student data is disorganized and outdat
 <a href="https://github.com/user-attachments/files/31580193/VD.MAP.drawio.html"> Mejor visualización del VD MAP
 </a>
 
+## Scenarios
+
+### Functional scenarios
+
+### Quality scenarios
