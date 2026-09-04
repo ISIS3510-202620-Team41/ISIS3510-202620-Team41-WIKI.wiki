@@ -104,6 +104,8 @@ Our proposed solution enables users to view the schedule availability of select 
 
 ### Persona 1:
 
+Zair's empathy map represents a student with short and changing gaps between classes who wants to make the most of his limited free time. He tries to balance academic, work, going to the gym, and spending time with friends, but coordinating with others is difficult because their schedules do not always match. This makes him feel pressure and sometimes unsure about what activity is worth doing during each gap. His behavior changes depending on how much time he has available.
+
 Juan Hernschhorn is a 20–21-year-old Engineering student at Universidad de los Andes. He has a fragmented and constantly changing academic schedule, which means he often has to decide what to do with the limited time between classes. His smartphone is his main way of communication, organization and search of information. He wants to make better use of his time on campus but lacks clear information abaout his available time, activities, and food options, which often leads to last minute decisions.
 
 <img width="900" height="1000" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
