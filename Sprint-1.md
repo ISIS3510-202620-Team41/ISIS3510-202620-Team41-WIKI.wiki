@@ -154,6 +154,8 @@ Paula's empathy map represents a student who tries to use her gaps productively 
 
 ### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
 
+Mateo's empathy map shows a student who is especially interested in social activities, sports, and affordable food options during his free periods. He feels that the university has limited food variety and often considers options outside campus, although distance and price can make them incovenient. He also values spending his gaps with friends and would benefit from knowing when they are available. His free time is generally used for socializing or sports rather than academic work.
+
 <img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
 
 ## Business questions
