@@ -140,6 +140,8 @@ Juan Jose's empathy map focuses mainly on the difficult of deciding where to eat
 
 ### Empathy Map 3 -  Paula (By Martín Leschhorn)
 
+Paula's empathy map represents a student who tries to use her gaps productively while keeping her plans flexible. Academic work is usually a priority, so she often uses free periods to complete assignments, although she may also eat, meet friends, or do sports when enough time is available. Her workload can change unexpectedly, which makes planning activities difficult. She feels satisfied when she manages to use a gap efficiently instead of wasting it.
+
 <img width="900" height="1200" alt="Empathy map_Paula_2026-08-21_22-55-39" src="https://github.com/user-attachments/assets/79fb8b00-3b7f-4e75-ae63-c4b5477e872d" />
 
 
