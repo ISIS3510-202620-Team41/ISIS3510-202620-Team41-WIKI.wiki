@@ -134,6 +134,8 @@ Zair's empathy map represents a student with short and changing gaps between cla
 
 ### Empathy Map 2 - Juan Jose (By Tomas Hernandez)
 
+Juan Jose's empathy map focuses mainly on the difficult of deciding where to eat during gaps between classes. He wants to discover more food options, but considers factors such as available tables, distance, price, and the amount of free tim he has. He often discovers restaurants through experience, recommendations, or luck and prefers not to leave the university when his gap is short. This can make eating between classes frustrating and uncertain.
+
 <img width="900" height="1200" alt="Empathy map_2026-08-19_02-53-51" src="https://github.com/user-attachments/assets/6684b271-1790-4a23-9485-b02a046ee1a3" />
 
 ### Empathy Map 3 -  Paula (By Martín Leschhorn)
