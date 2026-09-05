@@ -185,8 +185,8 @@ However, he faces significant obstacles: student data is disorganized and outdat
 
 ### Type 4 questions
 
-- Which restaurants and activity providers receive the highest number of recommendation views and selections during students' free periods?
-- Which types of activities or restaurants are most frequently searched for by students during specific time periods?
+- Which restaurants and activity providers represent the strongest partnership opportunities based and students' recommendation views and selections during their free periods?
+- Which activities or restaurants have the highest demand during specific time periods, and which of these patterns could be monetized through partnerships or targeted promotions?
 
 ### Type 5 questions
 
