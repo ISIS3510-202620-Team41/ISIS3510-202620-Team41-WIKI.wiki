@@ -191,9 +191,9 @@ Mateo's empathy map shows a student who is especially interested in social activ
 - Which combination of student preferences, free-time duration, location, and friend availability produces the highest rate of successful plan creation?
 
 ## VD MAP
-<img width="2000" height="1000" alt="VD MAP drawio" src="https://github.com/user-attachments/assets/e63067d5-8adf-4faf-8dff-27f1233e3d2d" />
+<img width="2100" height="1200" alt="VDMAP1 drawio" src="https://github.com/user-attachments/assets/79510db0-105e-4277-b33d-45ccc67f0d26" />
 
-<a href="https://github.com/user-attachments/files/31580193/VD.MAP.drawio.html"> Mejor visualización del VD MAP
+<a href="https://github.com/user-attachments/files/31855836/VDMAP1.drawio.html"> Mejor visualización del VD MAP
 </a>
 
 ## Scenarios
