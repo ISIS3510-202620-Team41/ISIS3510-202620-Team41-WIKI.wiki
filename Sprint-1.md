@@ -979,7 +979,7 @@ div.WordSection1
 </html>
 
 ## Ethics Video
-As GitHub has a strict policy when uploading files larger than 10mb to a wiki page, we decided to upload the video to YouTube to allow the examinators to review the video easier. However, we will also provide a download link to prove this video wasn't modified after the deadline of the Sprint 1 deliverable.
+As GitHub has a strict policy when uploading files larger than 10mb to a wiki page, we decided to upload the video to YouTube to allow the examinators to review the video easily. However, we will also provide a download link to prove this video wasn't modified after the deadline of the Sprint 1 deliverable.
 
 - [See Ethics Video in YouTube](https://youtu.be/KFUl64UrMik)
 - [Download Video](https://raw.githubusercontent.com/ISIS3510-202620-Team41/ISIS3510-202620-Team41-WIKI/main/EthicsVideo-Team41%20Compressed.mp4)
