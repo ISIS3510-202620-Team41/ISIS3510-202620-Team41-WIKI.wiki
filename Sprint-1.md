@@ -14,6 +14,66 @@ Our app’s primary revenue stream would come from a commission (approximately 5
 - Value proposal:
 University students using our app want to make the most of gaps in their schedules whether to grab a bite, hang out with friends, or engage in an activity. Currently, this goal is often thwarted: they lack information on nearby options and the time required for each; coordinating schedules via WhatsApp with multiple people is slow and wastes precious free time; and waiting in line for food eats up even more of their limited break. What they want is simply to use that time effectively, discover new activities and dining spots including deals and promotions tailored to their preferences and coordinate more easily with their friends. We solve this with a shared calendar that automatically cross-references the user's schedule with their friends'; a catalog of activities and restaurants filterable by key criteria, with relevant ads and offers from local businesses seamlessly woven in; and to-go orders that can be placed in advance for ready-to-pickup service. This eliminates the uncertainty of not knowing what to do, replaces manual coordination with automatic schedule matching, and resolves dining hassles while adding value through curated recommendations and exclusive promotions. Ultimately, it helps students make the most of every schedule gap by showing them in seconds what to do, where to eat, and who to join, all without wasting time on coordination or waiting in lines while local businesses gain a direct channel to reach students exactly when they're most receptive.
 
+## Empathy maps
+
+### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
+
+Zair's empathy map represents a student with short and changing gaps between classes who wants to make the most of his limited free time. He tries to balance academic, work, going to the gym, and spending time with friends, but coordinating with others is difficult because their schedules do not always match. This makes him feel pressure and sometimes unsure about what activity is worth doing during each gap. His behavior changes depending on how much time he has available.
+
+<img width="900" height="1200" alt="Empathy map Zair_2026-08-22_00-41-07" src="https://github.com/user-attachments/assets/463f370a-27ef-4196-b9d6-df8dc18a2a82" />
+
+
+### Empathy Map 2 - Juan Jose (By Tomas Hernandez)
+
+Juan Jose's empathy map focuses mainly on the difficult of deciding where to eat during gaps between classes. He wants to discover more food options, but considers factors such as available tables, distance, price, and the amount of free tim he has. He often discovers restaurants through experience, recommendations, or luck and prefers not to leave the university when his gap is short. This can make eating between classes frustrating and uncertain.
+
+<img width="900" height="1200" alt="Empathy map_2026-08-19_02-53-51" src="https://github.com/user-attachments/assets/6684b271-1790-4a23-9485-b02a046ee1a3" />
+
+### Empathy Map 3 -  Paula (By Martín Leschhorn)
+
+Paula's empathy map represents a student who tries to use her gaps productively while keeping her plans flexible. Academic work is usually a priority, so she often uses free periods to complete assignments, although she may also eat, meet friends, or do sports when enough time is available. Her workload can change unexpectedly, which makes planning activities difficult. She feels satisfied when she manages to use a gap efficiently instead of wasting it.
+
+<img width="900" height="1200" alt="Empathy map_Paula_2026-08-21_22-55-39" src="https://github.com/user-attachments/assets/79fb8b00-3b7f-4e75-ae63-c4b5477e872d" />
+
+
+### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
+
+Mateo's empathy map shows a student who is especially interested in social activities, sports, and affordable food options during his free periods. He feels that the university has limited food variety and often considers options outside campus, although distance and price can make them incovenient. He also values spending his gaps with friends and would benefit from knowing when they are available. His free time is generally used for socializing or sports rather than academic work.
+
+<img width="900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/985ba4b1-08d1-4613-8c2d-6c564e68ba9c" />
+
+
+### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
+
+Santiago's empathy map shows a student who is a student focused on his degree and thesis, while trying to better manage his time and workload.
+He feels academic pressure, frustration, and isolation, but finds balance through exercise, video games, and time with his girlfriend.
+His routine revolves around classes, thesis work, and occasionally studying in the library before going home.
+
+<img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
+
+## Personas 
+
+### Persona 1:
+
+Juan Hernschhorn is a 20–21-year-old Engineering student at Universidad de los Andes. He has a fragmented and constantly changing academic schedule, which means he often has to decide what to do with the limited time between classes. His smartphone is his main way of communication, organization and search of information. He wants to make better use of his time on campus but lacks clear information abaout his available time, activities, and food options, which often leads to last minute decisions.
+
+<img width="900" height="1000" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
+
+### Persona 2:
+
+Jhayzon is a 20–23-year-old university student, he cares a lot on his academic responsabilities and often uses the time between clases to complete assignments or study. Even though he values excercise, rest and his personal well being, when the workload increases, this are usually the first to be sacrificed. He relies upon his smartphone, laptop and other university platforms to stay organized and manage his academic experience, thus making a challenge finding a balance between keeping up with his studies and making time for his other activites, like spending time with Friends.
+
+<img width="900" height="1000" alt="Persona2 _Finalhtml drawio" src="https://github.com/user-attachments/assets/eb3cce1b-9816-4dcf-b18a-d37e0e746d7b" />
+
+
+### Analitycs persona
+
+Description: Daniel Duplat is a 20–25-year-old single Data Analyst and Engineering student at Universidad de los Andes. High tech-savvy and quick to adapt to new applications, he relies primarily on his Android 16 smartphone and work laptop to perform his daily work.
+In his role, Daniel wants to analyze what students do in their free time and understand their usage patterns across different time gaps. He seeks to identify student location and activity preferences to develop features tailored to their actual routines and available time, making personalized offerings possible.
+However, he faces significant obstacles: student data is disorganized and outdated, making manual collection slow, hard to scale, and ineffective for tracking behavior changes. Furthermore, comparing activities across varying schedule gaps makes identifying common free-time patterns particularly difficult.
+
+<img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
+
 ## PA's
 
 ### PAS 1 — Knowing what to do during a gap
@@ -101,66 +161,6 @@ University students using our app want to make the most of gaps in their schedul
 <img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
 
 [ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
-
-## Personas 
-
-### Persona 1:
-
-Juan Hernschhorn is a 20–21-year-old Engineering student at Universidad de los Andes. He has a fragmented and constantly changing academic schedule, which means he often has to decide what to do with the limited time between classes. His smartphone is his main way of communication, organization and search of information. He wants to make better use of his time on campus but lacks clear information abaout his available time, activities, and food options, which often leads to last minute decisions.
-
-<img width="900" height="1000" alt="Persona 1 group 41 drawio" src="https://github.com/user-attachments/assets/2cbb776d-2d73-44a8-84f8-48d29fdc9b82" />
-
-### Persona 2:
-
-Jhayzon is a 20–23-year-old university student, he cares a lot on his academic responsabilities and often uses the time between clases to complete assignments or study. Even though he values excercise, rest and his personal well being, when the workload increases, this are usually the first to be sacrificed. He relies upon his smartphone, laptop and other university platforms to stay organized and manage his academic experience, thus making a challenge finding a balance between keeping up with his studies and making time for his other activites, like spending time with Friends.
-
-<img width="900" height="1000" alt="Persona2 _Finalhtml drawio" src="https://github.com/user-attachments/assets/eb3cce1b-9816-4dcf-b18a-d37e0e746d7b" />
-
-
-### Analitycs persona
-
-Description: Daniel Duplat is a 20–25-year-old single Data Analyst and Engineering student at Universidad de los Andes. High tech-savvy and quick to adapt to new applications, he relies primarily on his Android 16 smartphone and work laptop to perform his daily work.
-In his role, Daniel wants to analyze what students do in their free time and understand their usage patterns across different time gaps. He seeks to identify student location and activity preferences to develop features tailored to their actual routines and available time, making personalized offerings possible.
-However, he faces significant obstacles: student data is disorganized and outdated, making manual collection slow, hard to scale, and ineffective for tracking behavior changes. Furthermore, comparing activities across varying schedule gaps makes identifying common free-time patterns particularly difficult.
-
-<img width="1522" height="1000" alt="DanielDuplatPersona" src="https://github.com/user-attachments/assets/1f155665-5607-4b6d-89d4-17e9d4324abd" />
-
-## Empathy maps
-
-### Empathy Map 1 - Zair (By Juan Sebastián Ávila Nivia)
-
-Zair's empathy map represents a student with short and changing gaps between classes who wants to make the most of his limited free time. He tries to balance academic, work, going to the gym, and spending time with friends, but coordinating with others is difficult because their schedules do not always match. This makes him feel pressure and sometimes unsure about what activity is worth doing during each gap. His behavior changes depending on how much time he has available.
-
-<img width="900" height="1200" alt="Empathy map Zair_2026-08-22_00-41-07" src="https://github.com/user-attachments/assets/463f370a-27ef-4196-b9d6-df8dc18a2a82" />
-
-
-### Empathy Map 2 - Juan Jose (By Tomas Hernandez)
-
-Juan Jose's empathy map focuses mainly on the difficult of deciding where to eat during gaps between classes. He wants to discover more food options, but considers factors such as available tables, distance, price, and the amount of free tim he has. He often discovers restaurants through experience, recommendations, or luck and prefers not to leave the university when his gap is short. This can make eating between classes frustrating and uncertain.
-
-<img width="900" height="1200" alt="Empathy map_2026-08-19_02-53-51" src="https://github.com/user-attachments/assets/6684b271-1790-4a23-9485-b02a046ee1a3" />
-
-### Empathy Map 3 -  Paula (By Martín Leschhorn)
-
-Paula's empathy map represents a student who tries to use her gaps productively while keeping her plans flexible. Academic work is usually a priority, so she often uses free periods to complete assignments, although she may also eat, meet friends, or do sports when enough time is available. Her workload can change unexpectedly, which makes planning activities difficult. She feels satisfied when she manages to use a gap efficiently instead of wasting it.
-
-<img width="900" height="1200" alt="Empathy map_Paula_2026-08-21_22-55-39" src="https://github.com/user-attachments/assets/79fb8b00-3b7f-4e75-ae63-c4b5477e872d" />
-
-
-### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
-
-Mateo's empathy map shows a student who is especially interested in social activities, sports, and affordable food options during his free periods. He feels that the university has limited food variety and often considers options outside campus, although distance and price can make them incovenient. He also values spending his gaps with friends and would benefit from knowing when they are available. His free time is generally used for socializing or sports rather than academic work.
-
-<img width="900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/985ba4b1-08d1-4613-8c2d-6c564e68ba9c" />
-
-
-### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
-
-Santiago's empathy map shows a student who is a student focused on his degree and thesis, while trying to better manage his time and workload.
-He feels academic pressure, frustration, and isolation, but finds balance through exercise, video games, and time with his girlfriend.
-His routine revolves around classes, thesis work, and occasionally studying in the library before going home.
-
-<img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
 
 ## Business questions
 
