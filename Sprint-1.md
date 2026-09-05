@@ -194,7 +194,7 @@ However, he faces significant obstacles: student data is disorganized and outdat
 - Which combination of student preferences, free-time duration, location, and friend availability produces the highest rate of successful plan creation?
 
 ## VD MAP
-<img width="3000" height="1200" alt="VDMAP1 drawio" src="https://github.com/user-attachments/assets/79510db0-105e-4277-b33d-45ccc67f0d26" />
+<img width="1800" height="1200" alt="VDMAP1 drawio" src="https://github.com/user-attachments/assets/79510db0-105e-4277-b33d-45ccc67f0d26" />
 
 <a href="https://github.com/user-attachments/files/31855836/VDMAP1.drawio.html"> Mejor visualización del VD MAP
 </a>
