@@ -148,14 +148,16 @@ Paula's empathy map represents a student who tries to use her gaps productively 
 
 ### Empathy Map 4 - Mateo Vargas (By Sebastian Vargas )
 
-Paula's empathy map represents a student who tries to use her gaps productively while keeping her plans flexible. Academic work is usually a priority, so she often uses free periods to complete assignments, although she may also eat, meet friends, or do sports when enough time is available. Her workload can change unexpectefly, which makes planning activities difficult. She feels satisfied when she manages to use a gap efficiently instead of wasting it.
+Mateo's empathy map shows a student who is especially interested in social activities, sports, and affordable food options during his free periods. He feels that the university has limited food variety and often considers options outside campus, although distance and price can make them incovenient. He also values spending his gaps with friends and would benefit from knowing when they are available. His free time is generally used for socializing or sports rather than academic work.
 
 <img width="900" height="1200" alt="Empathy map Mateo Vargas" src="https://github.com/user-attachments/assets/985ba4b1-08d1-4613-8c2d-6c564e68ba9c" />
 
 
 ### Empathy Map 5 - Santiago Bernal (By Alejandra Sanabria)
 
-Mateo's empathy map shows a student who is especially interested in social activities, sports, and affordable food options during his free periods. He feels that the university has limited food variety and often considers options outside campus, although distance and price can make them incovenient. He also values spending his gaps with friends and would benefit from knowing when they are available. His free time is generally used for socializing or sports rather than academic work.
+Santiago's empathy map shows a student who is a student focused on his degree and thesis, while trying to better manage his time and workload.
+He feels academic pressure, frustration, and isolation, but finds balance through exercise, video games, and time with his girlfriend.
+His routine revolves around classes, thesis work, and occasionally studying in the library before going home.
 
 <img width="900" height="1200" alt="Empathy map_2026-08-21_23-01-28" src="https://github.com/user-attachments/assets/d4d0ef54-8ca1-4b09-8d80-b5f8bee4b4cd" />
 
