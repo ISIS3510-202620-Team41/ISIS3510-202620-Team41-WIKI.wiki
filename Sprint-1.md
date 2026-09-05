@@ -978,3 +978,7 @@ div.WordSection1
 
 </html>
 
+## Ethics Video
+<video controls width="800">
+  <source src="https://raw.githubusercontent.com/ISIS3510-202620-Team41/ISIS3510-202620-Team41-WIKI/main/EthicsVideo-Team41%20Compressed.mp4" type="video/mp4">
+</video>
