@@ -158,7 +158,7 @@ However, he faces significant obstacles: student data is disorganized and outdat
 
 ## Context Canva
 
-<img width="1220" height="644" alt="ContextCanva drawio (1)" src="https://github.com/user-attachments/assets/a2321556-de98-405b-9492-c8d682ff3b1a" />
+<img width="2504" height="1277" alt="ContextCanva drawio" src="https://github.com/user-attachments/assets/53450d80-585b-45c4-8cfe-c0d339b9fc3f" />
 
 [ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
 
