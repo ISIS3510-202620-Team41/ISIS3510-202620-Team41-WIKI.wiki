@@ -160,9 +160,8 @@ However, he faces significant obstacles: student data is disorganized and outdat
 
 <img width="800" height="500" alt="ContextCanva drawio" src="https://github.com/user-attachments/assets/c2dc054e-220c-4ba7-ab9b-d79187a99b9b" />
 
+[ContextCanva.drawio.html](https://github.com/user-attachments/files/31858272/ContextCanva.drawio.html)
 
-
-[ContextCanva.drawio.html](https://github.com/user-attachments/files/31580448/ContextCanva.drawio.html)
 
 ## Business questions
 
