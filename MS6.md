@@ -70,6 +70,12 @@ Everything is designed so users can decide quickly, because their free time is s
 
 ## 2.4 UI Prototype
 
+The interface takes inspiration from a Flat Design approach with influences from Material Desing, in which we proritize simplicity and usability while giving subtle Depth to distinguish interactive elements and content sections. The design uses cards to separate sections in order to scan more easily the information while using spacing and negative space to prevent the interface from feeling crowded.
+
+In the next link you can interact with the prototype
+
+https://crane-denim-13303364.figma.site
+
 ## 2.5 Navigational Patterns
 
 ### 2.5.1 Flat navigation for the main sections
