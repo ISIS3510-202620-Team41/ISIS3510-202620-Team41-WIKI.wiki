@@ -27,38 +27,38 @@ The app uses simple line icons with thin strokes and rounded corners. All icons 
 
 ### Navigation
 
-<img width="545" height="99" alt="image" src="https://github.com/user-attachments/assets/fe57c8e2-be81-4d6a-a7f3-6d2615635e28" />
+<img width="459" height="77" alt="image" src="https://github.com/user-attachments/assets/6b7be603-2123-4a47-93c6-51188e33c3ea" />
 
 The bottom bar has four icons with labels underneath, a house for the main screen, a group of people for friends, a clock for activities, and a silhouette for the profile. Even though the symbols are familiar, labels were added so there's no doubt about their function. The active section is marked in magenta, so users always know where they are. A clock was chosen for activities because available time is the core theme of the app.
 
 
 ### Action Icons
 
-<img width="489" height="179" alt="image" src="https://github.com/user-attachments/assets/54d7ec13-e470-4986-80fa-de0c7d6fb93c" />
+<img width="480" height="174" alt="image" src="https://github.com/user-attachments/assets/495ede33-553b-416f-a1a3-4d58b4959887" />
 
 The magnifying glass sits inside the search field, and the filter icon is kept separate so the two functions don't get mixed up. The floating magenta "+" button creates a new activity, it's one of the app's main action, so it gets the boldest color and a fixed position. There's also a back arrow, a paper plane to invite friends, a pencil to edit, and a share icon to send the plan to others.
 
 ### Category Icons
 
-<img width="360" height="498" alt="image" src="https://github.com/user-attachments/assets/652e27e6-f198-4366-8839-85f1abcd591b" />
+<img width="340" height="443" alt="image" src="https://github.com/user-attachments/assets/eaa559d6-dbb9-4f83-9dce-a63d2bef72c3" />
 
 When choosing an activity type, icons are used for food, games, music, study, crafts, sports, cultural, and rest. This are used here because users need to tell them apart quickly within the grid. The selected category fills with magenta to confirm the choice.
 
 ### Informational Icons
 
-<img width="438" height="293" alt="image" src="https://github.com/user-attachments/assets/1d1a53e8-9e7e-4d85-adf9-79abb3ae2247" />
+<img width="300" height="124" alt="image" src="https://github.com/user-attachments/assets/031cc5b0-0506-4ec4-a2cc-161ce9b71528" />
 
 Cards include small icons alongside key data like a pin for distance, a clock for duration, a price symbol for budget, and a person for the number of participants. This packs a lot of information into a small space and lets users compare options at a glance.
 
 ### States & Confirmations
 
-<img width="486" height="485" alt="image" src="https://github.com/user-attachments/assets/e80d52f6-cdbf-474b-8c6f-5f8acf7b7b4c" />
+<img width="328" height="304" alt="image" src="https://github.com/user-attachments/assets/b2ae5339-904a-42d6-81b6-01ea38a46f10" />
 
 A green dot on an avatar indicates that a friend is available. The green tag signals that the activity fits within the user's free time one of the most important elements in the interface, since it answers the app's central question. When a plan is created, a green check confirms everything went through. Green always means something positive, available, or confirmed.
 
 ### Photography
 
-<img width="436" height="164" alt="image" src="https://github.com/user-attachments/assets/37b87ae9-4688-48ad-96a7-f7b0b151d702" />
+<img width="317" height="130" alt="image" src="https://github.com/user-attachments/assets/a13b2352-bc80-4f51-8d54-d14f4da5a35e" />
 
 Photos are real, clear, and well lit. Photography was chosen over illustration to build trust and for deliver a better experiencie to the users will physically go to these places, so the image needs to show what they'll actually find.
 Photos sit at the top of each card, with tags in the corners so they don't cover the image. The final screen uses a large photo with a dark gradient at the bottom so the venue name stays readable.
