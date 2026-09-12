@@ -1,7 +1,7 @@
 # Microsprint 6 - Week 06/09/2026 - 12/09/2026
 
 
-
+## 2. Color Palette and Fonts
 ### 2.1 Colour palette
 <img width="1200" height="800" alt="PALETTE" src="https://github.com/user-attachments/assets/98a1d628-531c-4f3f-8005-c7e15527ba62" />
 
@@ -19,7 +19,7 @@ We chose these colors for our app because each one represents something we want 
 
 The main font used in the application is ABeeZee, because it's rounded and friendly style fits the social and casual nature of the app. It makes the interface feel approachable and fun, while remaining easy to read on a mobile screen. This is especially important for students who need to quickly check activities and places during short breaks between classes.
 
-## 3 Iconography & Imagery
+## 3. Iconography & Imagery
 
 ### Icon Style
 
