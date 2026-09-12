@@ -2,8 +2,7 @@
 ## 1. Value Proposal
 University students using our app want to make the most of gaps in their schedules whether to grab a bite, hang out with friends, or engage in an activity. Currently, this goal is often thwarted: they lack information on nearby options and the time required for each; coordinating schedules via WhatsApp with multiple people is slow and wastes precious free time; and waiting in line for food eats up even more of their limited break. What they want is simply to use that time effectively, discover new activities and dining spots including deals and promotions tailored to their preferences and coordinate more easily with their friends. We solve this with a shared calendar that automatically cross-references the user's schedule with their friends'; a catalog of activities and restaurants filterable by key criteria, with relevant ads and offers from local businesses seamlessly woven in; and to-go orders that can be placed in advance for ready-to-pickup service. This eliminates the uncertainty of not knowing what to do, replaces manual coordination with automatic schedule matching, and resolves dining hassles while adding value through curated recommendations and exclusive promotions. Ultimately, it helps students make the most of every schedule gap by showing them in seconds what to do, where to eat, and who to join, all without wasting time on coordination or waiting in lines while local businesses gain a direct channel to reach students exactly when they're most receptive.
 
-## 2. Color Palette and Fonts
-### 2.1 Colour palette
+## 2.1 Colour palette
 <img width="1200" height="800" alt="PALETTE" src="https://github.com/user-attachments/assets/98a1d628-531c-4f3f-8005-c7e15527ba62" />
 
 We chose these colors for our app because each one represents something we want to communicate while also having a specific purpose within the interface:
@@ -15,12 +14,12 @@ We chose these colors for our app because each one represents something we want 
 * **White (#FFFFFF):** We use it mainly for the background, as it helps keep the interface clean, simple, and easy to read.
 * **Black (#000000):** We mainly use it for text, since it provides good contrast with the white background and makes the content easier to read.
 
-### 2.2 Fonts
+## 2.2 Fonts
 <img width="438" height="150" alt="Captura de pantalla 2026-09-11 214050" src="https://github.com/user-attachments/assets/c04858ba-0e8a-49c2-a6d2-4b8f334a19b4" />
 
 The main font used in the application is ABeeZee, because it's rounded and friendly style fits the social and casual nature of the app. It makes the interface feel approachable and fun, while remaining easy to read on a mobile screen. This is especially important for students who need to quickly check activities and places during short breaks between classes.
 
-## 3 Iconography & Imagery
+## 2.3 Iconography & Imagery
 
 ### Icon Style
 
@@ -68,3 +67,5 @@ Photos sit at the top of each card, with tags in the corners so they don't cover
 ### What We Want to Communicate
 
 Everything is designed so users can decide quickly, because their free time is short. Real photos and a consistent design make the app feel reliable. And the rounded shapes combined with magenta give it a young, energetic ident that connect with all the young students that will use the app.
+
+## 2.4 UI prototype
