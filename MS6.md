@@ -88,13 +88,13 @@ The app uses a flat/lateral navigation for its primary destinations (Home, Amigo
 
 Once the user is in of the main areas of the app, the app becomes hierarchical, for example it goes from Actividades to Activity card to Activity details
 
-<img width="966" height="944" alt="image" src="https://github.com/user-attachments/assets/45ba4f82-72c0-4803-b591-7b794f8684a4" />
+<img width="966" height="844" alt="image" src="https://github.com/user-attachments/assets/45ba4f82-72c0-4803-b591-7b794f8684a4" />
 
 ### 2.5.3 Forward navigation for creating an activity
 
 The app has a forward navigation for creating an activity with clear and intuitive sequential instructions as shown with the example of the flow in creating an activity.
 
-<img width="2863" height="500" alt="Hoja de Trabajo 1 - Page 1 (1)" src="https://github.com/user-attachments/assets/ce6cb8c0-be94-46a6-a82d-befad7b7e149" />
+<img width="2863" height="400" alt="Hoja de Trabajo 1 - Page 1 (1)" src="https://github.com/user-attachments/assets/ce6cb8c0-be94-46a6-a82d-befad7b7e149" />
 
 ### 2.5.4 Reverse/upward navigation
 
