@@ -25,15 +25,15 @@ The app uses simple line icons with thin strokes and rounded corners. All icons 
 
 ### Navigation
 
-The bottom bar has four icons with labels underneath: a house for the main screen, a group of people for friends, a clock for activities, and a silhouette for the profile. Even though the symbols are familiar, labels were added so there's no doubt about their function. The active section is marked in magenta, so users always know where they are. A clock was chosen for activities because available time is the core theme of the app.
+The bottom bar has four icons with labels underneath, a house for the main screen, a group of people for friends, a clock for activities, and a silhouette for the profile. Even though the symbols are familiar, labels were added so there's no doubt about their function. The active section is marked in magenta, so users always know where they are. A clock was chosen for activities because available time is the core theme of the app.
 
 ### Action Icons
 
-The magnifying glass sits inside the search field, and the filter icon is kept separate so the two functions don't get mixed up. The floating magenta "+" button creates a new activity: it's the app's main action, so it gets the boldest color and a fixed position. There's also a back arrow, a paper plane to invite friends, a pencil to edit, and a share icon to send the plan to others.
+The magnifying glass sits inside the search field, and the filter icon is kept separate so the two functions don't get mixed up. The floating magenta "+" button creates a new activity, it's one of the app's main action, so it gets the boldest color and a fixed position. There's also a back arrow, a paper plane to invite friends, a pencil to edit, and a share icon to send the plan to others.
 
 ### Category Icons
 
-When choosing an activity type, colored icons are used: food, games, music, study, crafts, sports, cultural, and rest. Color is used here because users need to tell them apart quickly within the grid. The selected category fills with magenta to confirm the choice.
+When choosing an activity type, colored icons are used for food, games, music, study, crafts, sports, cultural, and rest. Color is used here because users need to tell them apart quickly within the grid. The selected category fills with magenta to confirm the choice.
 
 ### Informational Icons
 
@@ -45,18 +45,10 @@ A green dot on an avatar indicates that a friend is available. The green "Cabe" 
 
 ### Photography
 
-Photos are real, clear, and well lit. Photography was chosen over illustration to build trust: users will physically go to these places, so the image needs to show what they'll actually find.
-
+Photos are real, clear, and well lit. Photography was chosen over illustration to build trust and for deliver a better experiencie to the users will physically go to these places, so the image needs to show what they'll actually find.
 Photos sit at the top of each card, with tags in the corners so they don't cover the image. The final screen uses a large photo with a dark gradient at the bottom so the venue name stays readable.
 
-### Maps
-
-The map is simplified, using light blue tones. The magenta pin marks the activity location and the yellow pin marks nearby reference points, such as the campus. It was simplified so users can orient themselves quickly without getting distracted by details they don't need.
-
-### Avatars
-
-When there's no photo, initials are shown over a solid color. Each person keeps the same color, which makes them easier to recognize in long lists. In groups, avatars overlap slightly to save space.
 
 ### What We Want to Communicate
 
-Everything is designed so users can decide quickly, because their free time is short. Real photos and a consistent design make the app feel trustworthy. And the rounded shapes combined with magenta give it a young, energetic ident
+Everything is designed so users can decide quickly, because their free time is short. Real photos and a consistent design make the app feel reliable. And the rounded shapes combined with magenta give it a young, energetic ident that connect with all the young students that will use the app.
