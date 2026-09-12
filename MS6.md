@@ -88,7 +88,7 @@ Once the user is in of the main areas of the app, the app becomes hierarchical, 
 
 The app has a forward navigation for creating an activity with clear and intuitive sequential instructions as shown with the example of the flow in creating an activity.
 
-<img width="2863" height="600" alt="Hoja de Trabajo 1 - Page 1 (1)" src="https://github.com/user-attachments/assets/ce6cb8c0-be94-46a6-a82d-befad7b7e149" />
+<img width="2863" height="500" alt="Hoja de Trabajo 1 - Page 1 (1)" src="https://github.com/user-attachments/assets/ce6cb8c0-be94-46a6-a82d-befad7b7e149" />
 
 
 
