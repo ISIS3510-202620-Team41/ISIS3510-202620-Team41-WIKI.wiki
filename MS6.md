@@ -71,3 +71,13 @@ Everything is designed so users can decide quickly, because their free time is s
 ## 2.4 UI Prototype
 
 ## 2.5 Navigational Patterns
+
+### 2.5.1 Flat navigation for the main sections
+
+The app uses a flat/lateral navigation for its primary destinations (Home, Amigos, Actividades and Perfil) since they are peer sections that the user will need to  access more frequently. 
+
+<img width="426" height="110" alt="image" src="https://github.com/user-attachments/assets/dbf2b8ac-9bf0-4512-86dc-460e5883f717" />
+
+### 2.5.2 Flat Hierarchical navigation inside each section
+
+Once the user is in of the main areas of the app, the app becomes hierarchical, for example it goes from Actividades to Activity card to Activity details
