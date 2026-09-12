@@ -3,7 +3,7 @@
 
 
 ### 2.1 Colour palette
-<img width="1400" height="1100" alt="PALETTE" src="https://github.com/user-attachments/assets/98a1d628-531c-4f3f-8005-c7e15527ba62" />
+<img width="1200" height="800" alt="PALETTE" src="https://github.com/user-attachments/assets/98a1d628-531c-4f3f-8005-c7e15527ba62" />
 
 We chose these colors for our app because each one represents something we want to communicate while also having a specific purpose within the interface:
 
