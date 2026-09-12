@@ -102,3 +102,4 @@ The app has a forward navigation for creating an activity with clear and intuiti
 
 The app contains reverse/upward navigation, it allowed the user to the previous level or previous step without forcing them to restart the task.
 
+<img width="295" height="59" alt="image" src="https://github.com/user-attachments/assets/0d0d356a-0059-4463-8020-899b2866aa0c" />
