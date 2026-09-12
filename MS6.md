@@ -76,6 +76,8 @@ In the next link you can interact with the prototype
 
 https://crane-denim-13303364.figma.site
 
+AI tools were used during the prototyping process to transform our initial low-fidelity wireframes into a higher-fidelity visual prototype. The wireframes, user flows, functionality, and design requirements were defined by the team. AI was used primarily to assist with the visual implementation and refinement of these designs. The resulting prototype was reviewed and adjusted by the team to ensure that it remained consistent with our intended user experience and design decisions.
+
 ## 2.5 Navigational Patterns
 
 ### 2.5.1 Flat navigation for the main sections
