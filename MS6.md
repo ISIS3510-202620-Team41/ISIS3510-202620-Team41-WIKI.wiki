@@ -15,6 +15,8 @@ We chose these colors for our app because each one represents something we want 
 * **Black (#000000):** We mainly use it for text, since it provides good contrast with the white background and makes the content easier to read.
 
 ### 2.2 Fonts
+<img width="438" height="150" alt="Captura de pantalla 2026-09-11 214050" src="https://github.com/user-attachments/assets/c04858ba-0e8a-49c2-a6d2-4b8f334a19b4" />
+
 The main font used in the application is ABeeZee, because it's rounded and friendly style fits the social and casual nature of the app. It makes the interface feel approachable and fun, while remaining easy to read on a mobile screen. This is especially important for students who need to quickly check activities and places during short breaks between classes.
 
 ## 3 Iconography & Imagery
