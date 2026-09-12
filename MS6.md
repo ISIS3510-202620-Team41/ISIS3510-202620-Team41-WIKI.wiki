@@ -80,15 +80,17 @@ AI tools were used during the prototyping process to transform our initial low-f
 
 ## 2.5 Navigational Patterns
 
+We use these patterns to keep navigations within the application simple and reduce the number of interactions needed to find or organize an activity, since users normally interact with the app during limited time windows (their gaps).
+
 ### 2.5.1 Flat navigation for the main sections
 
 The app uses a flat/lateral navigation for its primary destinations (Home, Amigos, Actividades and Perfil) since they are peer sections that the user will need to  access more frequently. 
 
 <img width="426" height="110" alt="image" src="https://github.com/user-attachments/assets/dbf2b8ac-9bf0-4512-86dc-460e5883f717" />
 
-### 2.5.2 Flat Hierarchical navigation inside each section
+### 2.5.2 Hierarchical navigation inside each section
 
-Once the user is in of the main areas of the app, the app becomes hierarchical, for example it goes from Actividades to Activity card to Activity details
+Once the user is in of the main areas of the app, the app becomes hierarchical. For example, from Home the user can select a recommended activity and acccess its detailed view.
 
 <img width="966" height="844" alt="image" src="https://github.com/user-attachments/assets/45ba4f82-72c0-4803-b591-7b794f8684a4" />
 
@@ -100,6 +102,6 @@ The app has a forward navigation for creating an activity with clear and intuiti
 
 ### 2.5.4 Reverse/upward navigation
 
-The app contains reverse/upward navigation, it allowed the user to the previous level or previous step without forcing them to restart the task.
+The app uses reverse/upward navigation, it allows the user to the previous level or previous step without forcing them to restart the task.
 
 <img width="295" height="59" alt="image" src="https://github.com/user-attachments/assets/0d0d356a-0059-4463-8020-899b2866aa0c" />
