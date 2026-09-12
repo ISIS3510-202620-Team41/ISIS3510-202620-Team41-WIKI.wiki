@@ -68,4 +68,6 @@ Photos sit at the top of each card, with tags in the corners so they don't cover
 
 Everything is designed so users can decide quickly, because their free time is short. Real photos and a consistent design make the app feel reliable. And the rounded shapes combined with magenta give it a young, energetic ident that connect with all the young students that will use the app.
 
-## 2.4 UI prototype
+## 2.4 UI Prototype
+
+## 2.5 Navigational Patterns
