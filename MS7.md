@@ -5,6 +5,6 @@ The app helps students make better use of short gaps between classes by reducing
 
 | Feature | What the system does | Value created|
 | --- | --- | --- |
-| CAS | Uses the student's available time, location, distance, duration, etc. to adapt which activites are shown| Saves time and prevents unrealistic options |
+| CAS | Uses the student's available time, location, distance, aactivity duration, and available time. to adapt which activites are shown| Saves time and prevents unrealistic options |
 | Smart feature | Automatically prioritizes/recommends the best activity or meetup based on several data points. | Reduces decision-making and coordination effort. |
 
