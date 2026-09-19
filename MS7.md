@@ -12,7 +12,7 @@ The app helps students make better use of short gaps between classes by reducing
 
 ### Home
 
-The first view we made is the home view where the user can see there free time, recommended activities and a botton to add an activity.
+The Home view shows the user's current free-time window and recommended activities that fit within that time. It also gives quick access to creating a new activity and to the main sections thanks to the bottom navigation bar. The screen applies the defined color palette, typography, photography-based activity cards, informational incons, and flat navigation pattern.
 
 <img width="388" height="822" alt="image" src="https://github.com/user-attachments/assets/e549ed46-a962-4a51-bb59-8366ae1cf68f" />
 
