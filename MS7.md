@@ -66,6 +66,11 @@ This view lets the user choose the place where the activity will happen. It show
 </p>
 
 
+
+
+<img width="755" height="1600" alt="image" src="https://github.com/user-attachments/assets/f50ea4e8-0f7e-4a2d-8e5d-e34ee010b0d1" />
+
+
 ### 2.7 Friends
 
 The Friends page shows the friends of the user that are available showing if they are free, if they are not it shows in how much time, it also allows the user to search for other users so they can connect with others.
@@ -88,5 +93,13 @@ The Activity Detail page shows the information of a select activity, it shows ke
 
 <p align="center">
 <img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/9270c5e5-cbf6-4b81-b771-9b41ce67b9fc" />
+</p>
+
+### 2.10 Activity Confirmation
+
+The Activity Created view confirms that the activity was successfully created. It summarizes the selected place, estimated time, confirmed friends, and location. It also provides quick actions to edit the activity, view the route, share it, and confirms that the activity fits within the user’s available time.
+
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/5dc48785-2a40-4484-b33f-1ab894c2b02f" />
 </p>
 
