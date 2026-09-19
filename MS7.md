@@ -15,6 +15,7 @@ The app helps students make better use of short gaps between classes by reducing
 Kotlin : https://github.com/ISIS3510-202620-Team41/Kotlin-main.git
 
 Flutter : https://github.com/ISIS3510-202620-Team41/Flutter-main.git
+(Regarding the review of the views in this native model, please note that it should not be performed on the `main` branch but rather on the `View_Friends` branch, as that is where the five implemented views are located.)
 
 
 ### 2.1 Home
