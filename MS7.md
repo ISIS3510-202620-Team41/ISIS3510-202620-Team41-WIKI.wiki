@@ -10,6 +10,13 @@ The app helps students make better use of short gaps between classes by reducing
 
 ## 2. Views
 
+## Links to native applications
+
+Kotlin : https://github.com/ISIS3510-202620-Team41/Kotlin-main.git
+
+Flutter : https://github.com/ISIS3510-202620-Team41/Flutter-main.git
+
+
 ### 2.1 Home
 
 The Home view shows the user's current free-time window and recommended activities that fit within that time. It also gives quick access to creating a new activity and to the main sections thanks to the bottom navigation bar. The screen applies the defined color palette, typography, photography-based activity cards, informational incons, and flat navigation pattern.
@@ -58,12 +65,4 @@ This view lets the user choose the place where the activity will happen. It show
 <img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/827955ed-f4a6-4a2c-8441-53a51e12f87d" />
 </p>
 
-
-
-
-## Links to native applications
-
-Kotlin : https://github.com/ISIS3510-202620-Team41/Kotlin-main.git
-
-Flutter : https://github.com/ISIS3510-202620-Team41/Flutter-main.git
 
