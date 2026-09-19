@@ -68,10 +68,6 @@ This view lets the user choose the place where the activity will happen. It show
 
 
 
-
-<img width="755" height="1600" alt="image" src="https://github.com/user-attachments/assets/f50ea4e8-0f7e-4a2d-8e5d-e34ee010b0d1" />
-
-
 ### 2.7 Friends
 
 The Friends page shows the friends of the user that are available showing if they are free, if they are not it shows in how much time, it also allows the user to search for other users so they can connect with others.
