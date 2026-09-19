@@ -61,5 +61,9 @@ This view lets the user choose the place where the activity will happen. It show
 
 
 
+## Links to native applications
 
+Kotlin : https://github.com/ISIS3510-202620-Team41/Kotlin-main.git
+
+Flutter : https://github.com/ISIS3510-202620-Team41/Flutter-main.git
 
