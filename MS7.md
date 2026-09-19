@@ -14,25 +14,31 @@ The app helps students make better use of short gaps between classes by reducing
 
 The Home view shows the user's current free-time window and recommended activities that fit within that time. It also gives quick access to creating a new activity and to the main sections thanks to the bottom navigation bar. The screen applies the defined color palette, typography, photography-based activity cards, informational incons, and flat navigation pattern.
 
+<p align="center">
 <img width="388" height="822" alt="image" src="https://github.com/user-attachments/assets/e549ed46-a962-4a51-bb59-8366ae1cf68f" />
+</p>
 
 ### 2.2 Profile
 
-The Profile view shows the user's profile within the app. It shows key information about the user like a small description written by the user, the number of activities, number of friends, and hours of free time. It also gives them some information about their schedule, for example the have statistics at 8:00 am and they have some free time at 10:00.
+The Profile view presents key information about the user, including their description, number of activities, friends, and available free time. It also displays their weekly schedule and highlights the free-time windows that can be used to plan activities.
 
-<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/0ec546f7-d917-48bd-b292-aa3ecd05d15e" />
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/0ec546f7-d917-48bd-b292-aa3ecd05d15e" />
+</p>
 
 ### 2.3 Edit Profile
 
 In this view the user can edit their profile, they have the option to add a profile picture, change their name, and add/alter a description about themselves.
 
-<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/ea99ccaf-032c-4b9f-a59b-ba2277743b64" />
-
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/ea99ccaf-032c-4b9f-a59b-ba2277743b64" />
+</p>
 
 ### 2.4 Create Activity - Step 1
 
-In this view the user has the ability to choose who to invite to an activity, they can pick multiple people who appear in a list showing disponibility.
+This view represents the first step of the activity creation flow. The user can select multiple available friends to invite, while the progress indicator communicates their position within the sequential navigation flow.
 
-<img width="1187" height="2513" alt="image" src="https://github.com/user-attachments/assets/83354487-acad-4122-8642-81b5fd112818" />
-
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/83354487-acad-4122-8642-81b5fd112818" />
+</p>
 
