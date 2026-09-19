@@ -66,3 +66,27 @@ This view lets the user choose the place where the activity will happen. It show
 </p>
 
 
+### 2.7 Friends
+
+The Friends page shows the friends of the user that are available showing if they are free, if they are not it shows in how much time, it also allows the user to search for other users so they can connect with others.
+
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/58d48783-2b7e-433d-922f-d67a64c2bc4f" />
+</p>
+
+### 2.8 Activities
+
+The Activities page shows activities for the user, it allows the user to filter them and see what activites they have nearby. If they are interested in an activity they can select them to see the activity with greater detail.
+
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/f742c0f6-5d95-4a4d-852d-6baa4a149787" />
+</p>
+
+### 2.9 Activity Detail
+
+The Activity Detail page shows the information of a select activity, it shows key info like distance, estimated prices, time range, and a small descriptions of the place. If the user is interested in they can select the activity or share it with their friends.
+
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/9270c5e5-cbf6-4b81-b771-9b41ce67b9fc" />
+</p>
+
