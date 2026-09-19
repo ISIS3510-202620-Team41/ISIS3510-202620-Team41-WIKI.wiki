@@ -42,6 +42,13 @@ This view represents the first step of the activity creation flow. The user can 
 <img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/83354487-acad-4122-8642-81b5fd112818" />
 </p>
 
+### 2.5 Create Activity - Step 2
+
+This view allows the user to choose one or more activity categories for the plan. The selected category is highlighted using the primary magenta color, while the progress indicator shows the user’s position in the sequential activity-creation flow.
+
+<p align="center">
+<img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/dcb530b4-e532-41ed-b154-1f2113c28835" />
+</p>
 
 ### 2.6 Create Activity - Step 3
 
@@ -50,4 +57,9 @@ This view lets the user choose the place where the activity will happen. It show
 <p align="center">
 <img width="388" height="900" alt="image" src="https://github.com/user-attachments/assets/827955ed-f4a6-4a2c-8441-53a51e12f87d" />
 </p>
+
+
+
+
+
 
