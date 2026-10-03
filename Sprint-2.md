@@ -1,5 +1,9 @@
 # Sprint 2 - Weeks 20/09/2026 - 03/10/2026
 
+## BQ Questions
+
+
+
 ## Analytics Pipeline
 
 <img width="1200" height="600" alt="Analytics_pipeline" src="https://github.com/user-attachments/assets/ed0bc688-76dc-42bc-a609-674f090664b1" />
