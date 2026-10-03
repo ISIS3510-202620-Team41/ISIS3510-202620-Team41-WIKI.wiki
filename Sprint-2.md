@@ -12,10 +12,6 @@ Which of the recommended categories is most frequently selected during the diffe
 What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3
 
 
-</body></html><!--EndFragment-->
-</body>
-</html>
-
 
 ## Analytics Pipeline
 
