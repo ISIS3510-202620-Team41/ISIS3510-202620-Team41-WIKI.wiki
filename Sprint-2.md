@@ -57,17 +57,17 @@ To keep the diagrams easy to read, we grouped several internal components into a
 
 Each diagram includes a brief explanation of the design decisions made and the reasoning behind them.
 
-<img width="1200" height="1000" alt="sequence-diagrams-A - Signing in drawio" src="https://github.com/user-attachments/assets/72636dff-4193-4ce1-b72a-7bdb64e7e0de" />
+<img width="1200" height="850" alt="sequence-diagrams-A - Signing in drawio" src="https://github.com/user-attachments/assets/72636dff-4193-4ce1-b72a-7bdb64e7e0de" />
 
 [sequence-diagrams-A-Signing in.html](https://github.com/user-attachments/files/32998578/sequence-diagrams-A.-.Signing.in.drawio.html)
 
 
-<img width="1200" height="1000" alt="sequence-diagrams-B - Suggesting activities drawio" src="https://github.com/user-attachments/assets/eda38cfe-05b9-4631-b4df-06991cb370b5" />
+<img width="1200" height="850" alt="sequence-diagrams-B - Suggesting activities drawio" src="https://github.com/user-attachments/assets/eda38cfe-05b9-4631-b4df-06991cb370b5" />
 
 [sequence-diagrams-B - Suggesting activities.html](https://github.com/user-attachments/files/32998585/sequence-diagrams-B.-.Suggesting.activities.drawio.html)
 
 
-<img width="1200" height="1000" alt="sequence-diagrams-C - Profile picture drawio" src="https://github.com/user-attachments/assets/36877791-5276-4034-bc1b-d5b0ef12e3ab" />
+<img width="1200" height="850" alt="sequence-diagrams-C - Profile picture drawio" src="https://github.com/user-attachments/assets/36877791-5276-4034-bc1b-d5b0ef12e3ab" />
 
 [sequence-diagrams-C - Profile picture.html](https://github.com/user-attachments/files/32998588/sequence-diagrams-C.-.Profile.picture.drawio.html)
 
