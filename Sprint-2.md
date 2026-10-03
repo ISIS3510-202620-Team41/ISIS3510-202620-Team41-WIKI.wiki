@@ -30,13 +30,48 @@ The information is split if the backend arleady knows the information such as re
 
 [AnalyticsPipeline.html](https://github.com/user-attachments/files/32991050/Analytics.Engine.html)
 
-## Architectural design
+## Architectural
 
 The diagram shows the parts of the system and how they communicate with each other. To build it, we first identified the three parts that run separately in the application, the Android application, the backend and the analytics engine, each represented in a container of a different color. Within each one, its components were drawn. In the application they were organized by layers, following the MVVM pattern, the UI, ViewModel, repository and network. In the backend they were organized by functionality like the authentication, users, activities, schedules, storage and analytics. Separately, we added the external services the system depends on but that the team does not develop, such as Google Identity, Google Calendar, the database and the image storage.
 
 <img width="1200" height="700" alt="component-diagram drawio" src="https://github.com/user-attachments/assets/ce126b84-0f5e-46d4-9523-eb2bd02420d8" />
 
 [ComponentsDiagram.html](https://github.com/user-attachments/files/32993881/component-diagram.drawio.html)
+
+
+## Architectural design
+
+The previous section showed what the system is made of. This section explains how those parts work together over time.
+
+To do this, we use sequence diagrams. While a component diagram is a static map that simply shows the parts, a sequence diagram is a timeline, read from top to bottom, it shows exactly who sends what message to whom, in what order, and what reply comes back. It is the ideal tool for answering questions about order, interaction, and handling errors.
+
+We chose to show three main flows instead of a diagram for every single feature:
+
+Diagram A — Signing in and staying signed in (Feature #15): Included because authentication is the foundation for everything else in the system. It also shows what happens when a token expires during normal use.
+
+Diagram B — From the user's calendar to a suggested activity (Features #16, #13, #14, and #12): Groups these four features because they form a single chain: without the calendar, there are no free gaps, and without free gaps, there is nothing to suggest.
+
+Diagram C — Taking a profile picture (Feature #11): Chosen because it is the only process where a single action saves data to two different places at once, making the exact order of steps crucial.
+
+To keep the diagrams easy to read, we grouped several internal components into a single participant (for example, drawing the entire backend as one line). The detailed structure was already documented in the previous map.
+
+Each diagram includes a brief explanation of the design decisions made and the reasoning behind them.
+
+<img width="1200" height="1000" alt="sequence-diagrams-A - Signing in drawio" src="https://github.com/user-attachments/assets/72636dff-4193-4ce1-b72a-7bdb64e7e0de" />
+
+[sequence-diagrams-A-Signing in.html](https://github.com/user-attachments/files/32998578/sequence-diagrams-A.-.Signing.in.drawio.html)
+
+
+<img width="1200" height="1000" alt="sequence-diagrams-B - Suggesting activities drawio" src="https://github.com/user-attachments/assets/eda38cfe-05b9-4631-b4df-06991cb370b5" />
+
+[sequence-diagrams-B - Suggesting activities.html](https://github.com/user-attachments/files/32998585/sequence-diagrams-B.-.Suggesting.activities.drawio.html)
+
+
+<img width="1200" height="1000" alt="sequence-diagrams-C - Profile picture drawio" src="https://github.com/user-attachments/assets/36877791-5276-4034-bc1b-d5b0ef12e3ab" />
+
+[sequence-diagrams-C - Profile picture.html](https://github.com/user-attachments/files/32998588/sequence-diagrams-C.-.Profile.picture.drawio.html)
+
+
 
 ## Architectural styles
 
