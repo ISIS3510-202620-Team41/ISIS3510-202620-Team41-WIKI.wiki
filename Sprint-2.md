@@ -3,13 +3,13 @@
 ## BQ Questions
 
 
-BQ | Type | Analytics Engine Owner |
--- | -- | -- |
-Is the average loading time of the app less than 1 second? | Type 1 | Tomas |
-Which screen or app component has the highest crash rate? | Type 1 | Juan Sebastian |
-What is the proportion of recommended activities that are selected by students during their available free time windows? | Type 2 | Martin |
-Which of the recommended categories is most frequently selected during the different free time durations? | Type 2 | Sebastian |
-What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3 | Alejandra |
+BQ | Type | Analytics Engine Owner | Rationales
+-- | -- | -- | -- |
+Is the average loading time of the app less than 1 second? | Type 1 | Tomas | Implemented to provide instant access during brief class breaks, ensuring students can check friend availability and recommendations without friction. |
+Which screen or app component has the highest crash rate? | Type 1 | Juan Sebastian | Implemented to maintain high app stability by identifying and fixing broken components before they impact core user features. |
+What is the proportion of recommended activities that are selected by students during their available free time windows? | Type 2 | Martin | Implemented to validate that suggested places and activities resonate with users during their free gaps, ensuring high click-through and adoption rates. |
+Which of the recommended categories is most frequently selected during the different free time durations? | Type 2 | Sebastian | Implemented to uncover preference patterns across different time slots, enabling the app to tailor categories based on whether students have quick breaks or longer gaps. |
+What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3 | Alejandra | Implemented to evaluate feature adoption and utility, determining if social availability tools effectively motivate users to create and join group plans. |
 
 ## Implemented Features
 | Issue | Feature | Kotlin owner | Flutter owner | Backend owner |
