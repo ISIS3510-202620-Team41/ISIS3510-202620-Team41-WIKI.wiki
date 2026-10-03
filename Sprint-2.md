@@ -2,11 +2,20 @@
 
 ## BQ Questions
 
+Is the average loading time of the app less than 1 second?
+
+Which screen or app component has the highest crash rate?
+
+What is the proportion of recommended activities that are selected by the students during their available free time windows?
+
+Which of the recomended categories is most frequently selected during the different free time durations?
+
+What percentage of active users use the Friend Availability feature to create or join a plan?
 
 
 ## Analytics Pipeline
 
-<img width="1200" height="600" alt="Analytics_pipeline" src="https://github.com/user-attachments/assets/ed0bc688-76dc-42bc-a609-674f090664b1" />
+<img width="1200" height="500" alt="Analytics_pipeline" src="https://github.com/user-attachments/assets/ed0bc688-76dc-42bc-a609-674f090664b1" />
 
 [AnalyticsPipeline.html](https://github.com/user-attachments/files/32991050/Analytics.Engine.html)
 
