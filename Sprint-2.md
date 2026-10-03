@@ -57,15 +57,21 @@ To keep the diagrams easy to read, we grouped several internal components into a
 
 Each diagram includes a brief explanation of the design decisions made and the reasoning behind them.
 
+When a user signs in, the server hands out two keys: a short one that travels with every request and expires in 15 minutes, and a long one that lasts 30 days and is only used to ask for a new short key. Two keys were chosen instead of one because a single long-lived key would be dangerous if stolen, while a single short-lived one would force the user to sign in again every 15 minutes. The diagram also shows the decision that matters most in day-to-day use: when the short key expires, the network client gets a new one and repeats the request by itself, so the user is never thrown back to the login screen in the middle of something. Each time the long key is used it is replaced and the previous one is cancelled, so a stolen key stops working as soon as the real user comes back.
+
 <img width="1200" height="850" alt="sequence-diagrams-A - Signing in drawio" src="https://github.com/user-attachments/assets/72636dff-4193-4ce1-b72a-7bdb64e7e0de" />
 
 [sequence-diagrams-A-Signing in.html](https://github.com/user-attachments/files/32998578/sequence-diagrams-A.-.Signing.in.drawio.html)
 
 
+This flow groups four features because they form a single chain and would be misleading apart. The main decision shown is that the keys granting access to someone's Google calendar are scrambled before being stored: if the database ever leaked, plain keys would expose every user's schedule. The second decision is that statistics never make the user wait. When an activity is chosen, the backend leaves a note in a queue and answers immediately, and the note travels later on its own; the queue has a limit, so if the statistics service is down the notes are discarded instead of slowing the app. Losing a statistic is acceptable, making someone wait is not. The app also reports directly to the statistics service, so its figures keep arriving even if the backend is down.
+
 <img width="1200" height="850" alt="sequence-diagrams-B - Suggesting activities drawio" src="https://github.com/user-attachments/assets/eda38cfe-05b9-4631-b4df-06991cb370b5" />
 
 [sequence-diagrams-B - Suggesting activities.html](https://github.com/user-attachments/files/32998585/sequence-diagrams-B.-.Suggesting.activities.drawio.html)
 
+
+A single action writes to two different places, the image storage and the database, which is why the order of the steps is the point of this diagram. Photos taken with a phone carry invisible extra data, including the exact spot where they were taken, so the server rebuilds the image instead of saving the file as it arrives; publishing it untouched would mean publishing where the user lives. The picture is shrunk twice, once on the phone to avoid spending mobile data and once on the server, because a modified app cannot be trusted to have done it. Finally, the old file is deleted only after the new one is safely stored: in the opposite order, a failure halfway through would leave the user with no picture at all.
 
 <img width="1200" height="850" alt="sequence-diagrams-C - Profile picture drawio" src="https://github.com/user-attachments/assets/36877791-5276-4034-bc1b-d5b0ef12e3ab" />
 
