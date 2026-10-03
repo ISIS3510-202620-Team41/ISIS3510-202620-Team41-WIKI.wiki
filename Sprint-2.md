@@ -86,8 +86,8 @@ A single action writes to two different places, the image storage and the databa
 | Layered architecture | Each layer has one job, so the code is easier to read, change and test. | Tomas |
 | Stateless REST | The server keeps no session. Each request proves who it is by itself, which fits a mobile app and is easy to scale. | Sebastian |
 | Modular monolith | There is one app to deploy, but each feature lives in its own package, so a change stays in one place. | Tomas |
-| MVVM | Compose screens handle presentation, ViewModels coordinate UI logic/state, and repositories handle data access. | Martin|
-| Client-Server | The Kotlin app acts as the client and communicates with the backend through REST endpoints. | Martin|
+| MVVM | Compose screens handle presentation, ViewModels coordinate UI logic/state, and repositories handle data access. | Martin, Tomas, Juan Sebastian, Alejandra, Sebastian|
+| Client-Server | The Kotlin app acts as the client and communicates with the backend through REST endpoints. | Martin, Tomas, Juan Sebastian, Alejandra, Sebastian|
 
 ## Architectural tactics
 
