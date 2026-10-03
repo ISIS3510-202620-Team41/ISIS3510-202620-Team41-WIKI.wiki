@@ -13,7 +13,7 @@ What percentage of active users use the Friend Availability feature to create or
 
 ### Implemented Features
 | Issue | Feature | Kotlin owner | Flutter owner | Backend owner |
-|------|---------|--------------|---------------|--------|-----|
+|------|---------|--------------|---------------|--------|
 | #11 | Add Profile Picture Camera | Sebastian | Alejandra | Tomas |
 | #12 | Track Recommended Activities Selected During Free Time | Martin | Juan Sebastian | Tomas |
 | #13 | Recommend Activities by Nearby Meeting Point | Martin | Alejandra | Tomas |
