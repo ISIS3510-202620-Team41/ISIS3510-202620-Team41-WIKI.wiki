@@ -32,6 +32,7 @@ The information is split if the backend arleady knows the information such as re
 
 ## Architectural design
 
+The diagram shows the parts of the system and how they communicate with each other. To build it, we first identified the three parts that run separately in the application, the Android application, the backend and the analytics engine, each represented in a container of a different color. Within each one, its components were drawn. In the application they were organized by layers, following the MVVM pattern, the UI, ViewModel, repository and network. In the backend they were organized by functionality like the authentication, users, activities, schedules, storage and analytics. Separately, we added the external services the system depends on but that the team does not develop, such as Google Identity, Google Calendar, the database and the image storage.
 
 <img width="1200" height="700" alt="component-diagram drawio" src="https://github.com/user-attachments/assets/ce126b84-0f5e-46d4-9523-eb2bd02420d8" />
 
