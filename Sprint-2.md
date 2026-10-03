@@ -31,9 +31,7 @@ The information is split if the backend arleady knows the information such as re
 [AnalyticsPipeline.html](https://github.com/user-attachments/files/32991050/Analytics.Engine.html)
 
 ## Architectural design
-We built the analytics engine as a separated services in order to measures the app without slowing down the app or breaking it. The different event comes from small events, where then they are stored and proccessed in order to answer the five business questions selected.
 
-The information is split if the backend arleady knows the information such as recommendations and joins and the rest is sent by the phones such as loading time, screens and crashes. Then after some verifications its stored in a SQLite database (in this case it was chosen because it need no setup and its size its enough for our case. It is important to note that every evento has a unique id, so a retry never counts twice, and also every evento carries a user id so we can count real users instead of raw clicks/taps. Each metric lives in its own small file, so we can add or change one. Finally the results are read by the dashboard and showed in the different charts for the team to see in one place.
 
 <img width="1200" height="700" alt="component-diagram drawio" src="https://github.com/user-attachments/assets/ce126b84-0f5e-46d4-9523-eb2bd02420d8" />
 
