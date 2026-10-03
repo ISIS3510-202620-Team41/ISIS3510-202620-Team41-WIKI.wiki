@@ -3,13 +3,13 @@
 ## BQ Questions
 
 
-BQ | Type
--- | --
-Is the average loading time of the app less than 1 second? | Type 1
-Which screen or app component has the highest crash rate? | Type 1
-What is the proportion of recommended activities that are selected by students during their available free time windows? | Type 2
-Which of the recommended categories is most frequently selected during the different free time durations? | Type 2
-What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3
+BQ | Type | Analytics Engine Owner |
+-- | -- | -- |
+Is the average loading time of the app less than 1 second? | Type 1 | Tomas |
+Which screen or app component has the highest crash rate? | Type 1 | Juan Sebastian |
+What is the proportion of recommended activities that are selected by students during their available free time windows? | Type 2 | Martin |
+Which of the recommended categories is most frequently selected during the different free time durations? | Type 2 | Sebastian |
+What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3 | Alejandra |
 
 ## Implemented Features
 | Issue | Feature | Kotlin owner | Flutter owner | Backend owner |
