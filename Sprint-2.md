@@ -38,6 +38,41 @@ The diagram shows the parts of the system and how they communicate with each oth
 
 [ComponentsDiagram.html](https://github.com/user-attachments/files/32993881/component-diagram.drawio.html)
 
+## Architectural styles
+
+| Style | Implementation rationale | Responsible |
+|---|---|---|
+| Layered architecture | Each layer has one job, so the code is easier to read, change and test. | Tomas |
+| Stateless REST | The server keeps no session. Each request proves who it is by itself, which fits a mobile app and is easy to scale. | Sebastian |
+| Modular monolith | There is one app to deploy, but each feature lives in its own package, so a change stays in one place. | Tomas |
+
+## Architectural tactics
+
+| Tactic | Implementation rationale | Responsible |
+|---|---|---|
+| Authenticate actors | We check who is calling on every request. | Sebastian, Juan Sebastian |
+| Authorize actors | The user comes from the token, never from an id sent by the client, so nobody can act as someone else. | Sebastian |
+| Encrypt data | If the database leaks, passwords and tokens are still useless to an attacker. | Sebastian, Tomas |
+| Limit access | Repeated failed logins get blocked, which stops brute-force attacks. | Sebastian |
+| Validate input | Bad data is rejected early: wrong fields, fake images, huge search ranges. | Tomas |
+| Graceful degradation | A broken optional part must not break the rest. Without Google credentials or with the engine down, the API still works. | Tomas |
+| Increase resource efficiency | The cheap filter runs in SQL first, and the expensive distance math runs only on the few results left. | Tomas |
+| Use an intermediary | A change in Google, the database or the JSON format affects only one place. | Tomas |
+| Abstract data sources | Tests run without network or credentials because external parts are replaced with mocks. | Tomas |
+
+## Design patterns
+
+| Pattern | Implementation rationale | Responsible |
+|---|---|---|
+| Service Layer | One place coordinates the business steps, so controllers stay small and simple. | Tomas |
+| Repository | The database is hidden behind an interface, so we can change it without touching business code. | Tomas |
+| DTO | The API never returns database entities, so secrets like the password hash cannot leak by mistake. | Tomas |
+| Dependency Injection | Classes get what they need through the constructor, so tests can swap real parts for fake ones. | Tomas |
+| Chain of Responsibility | Every request goes through filters before the controller. If the token is bad, the chain stops with a 401. | Sebastian |
+| Strategy | The password hashing algorithm can be changed without touching the login code. | Sebastian |
+| Adapter | Outside services sit behind our own interface, so the rest of the code does not depend on Google or on the disk. | Juan Sebastian, Tomas |
+| Producer–Consumer | Metrics are sent from a background thread, so users never wait for the analytics engine. | Tomas |
+
 ## Ethics Video
 As GitHub has a strict policy when uploading files larger than 10mb to a wiki page, we decided to upload the video to YouTube to allow the examinators to review the video easily. However, we will also provide a download link to prove this video wasn't modified after the deadline of the Sprint 2 deliverable.
 
