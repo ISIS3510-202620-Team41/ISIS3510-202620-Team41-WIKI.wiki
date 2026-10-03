@@ -12,14 +12,14 @@ Which of the recommended categories is most frequently selected during the diffe
 What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3
 
 ### Implemented Features
-| Issue | Feature | Kotlin owner | Flutter owner | Status |
-|------|---------|--------------|---------------|--------|
-| #11 | Add Profile Picture Camera | ... | ... | Implemented |
-| #12 | Track Recommended Activities Selected During Free Time | Martin | ... | Implemented |
-| #13 | Recommend Activities by Nearby Meeting Point | Martin | ... | In progress |
-| #14 | Recommend Activities Based on User Preferences | Martin / ... | ... | Implemented |
-| #15 | Add Login Authentication | Sebas | ... | Pending PR |
-| #16 | Sync with External Calendars | ... | ... | ... |
+| Issue | Feature | Kotlin owner | Flutter owner | Backend owner |
+|------|---------|--------------|---------------|--------|-----|
+| #11 | Add Profile Picture Camera | Sebastian | Alejandra | Tomas |
+| #12 | Track Recommended Activities Selected During Free Time | Martin | Juan Sebastian | Tomas |
+| #13 | Recommend Activities by Nearby Meeting Point | Martin | Alejandra | Tomas |
+| #14 | Recommend Activities Based on User Preferences | Martin | Alejandra | Tomas |
+| #15 | Add Login Authentication | Sebastian | Juan Sebastian | Tomas |
+| #16 | Sync with External Calendars | Martin | Juan Sebastian | Tomas |
 
 
 
