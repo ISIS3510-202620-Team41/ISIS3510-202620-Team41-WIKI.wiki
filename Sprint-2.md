@@ -97,27 +97,29 @@ A single action writes to two different places, the image storage and the databa
 | Authorize actors | The user comes from the token, never from an id sent by the client, so nobody can act as someone else. | Sebastian |
 | Encrypt data | If the database leaks, passwords and tokens are still useless to an attacker. | Sebastian, Tomas |
 | Limit access | Repeated failed logins get blocked, which stops brute-force attacks. | Sebastian |
-| Validate input | Bad data is rejected early: wrong fields, fake images, huge search ranges. | Tomas |
-| Graceful degradation | A broken optional part must not break the rest. Without Google credentials or with the engine down, the API still works. | Tomas, Martin |
+| Validate input | Bad data is rejected early: wrong fields, fake images, huge search ranges. | Tomas, Juan Sebastián|
+| Graceful degradation | A broken optional part must not break the rest. Without Google credentials or with the engine down, the API still works. | Tomas, Juan Sebastian, Martin|
 | Increase resource efficiency | The cheap filter runs in SQL first, and the expensive distance math runs only on the few results left. | Tomas |
 | Use an intermediary | A change in Google, the database or the JSON format affects only one place. | Tomas, Martin |
 | Abstract data sources | Tests run without network or credentials because external parts are replaced with mocks. | Tomas |
+| Persistent session state | Allows a rapid way for the application to restore an existing authentication session after restart. | Juan Sebastián |
 
 
 ## Design patterns
 
 | Pattern | Implementation rationale | Responsible |
 |---|---|---|
-| Service Layer | One place coordinates the business steps, so controllers stay small and simple. | Tomas |
+| Service Layer | One place coordinates the business steps, so controllers stay small and simple. | Tomas, Juan Sebastian |
 | Repository | The database is hidden behind an interface, so we can change it without touching business code. | Tomas, Martin |
 | DTO | The API never returns database entities, so secrets like the password hash cannot leak by mistake. | Tomas |
-| Dependency Injection | Classes get what they need through the constructor, so tests can swap real parts for fake ones. | Tomas |
+| Dependency Injection | Classes get what they need through the constructor, so tests can swap real parts for fake ones. | Tomas, Juan Sebastian |
 | Chain of Responsibility | Every request goes through filters before the controller. If the token is bad, the chain stops with a 401. | Sebastian |
 | Strategy | The password hashing algorithm can be changed without touching the login code. | Sebastian |
 | Adapter | Outside services sit behind our own interface, so the rest of the code does not depend on Google or on the disk. | Juan Sebastian, Tomas, Martin |
 | Producer–Consumer | Metrics are sent from a background thread, so users never wait for the analytics engine. | Tomas |
-| Observer | Compose state changes cause the UI to react automatically, such as recommendations loading or Unirme → Unido ✓. | Martin|
-| Singleton| A shared ApiClient instance centralizes Retrofit/network configuration. | Martin|
+| Observer | Compose state changes cause the UI to react automatically, such as recommendations loading or Unirme → Unido ✓. | Martin, Juan Sebastian, Alejandra|
+| Singleton| A shared ApiClient instance centralizes Retrofit/network configuration. | Martin, Juan Sebastian|
+| Facade | For a simpler use in hiding the authentication, tokens, http headers and json processing for the application in updating information | Juan Sebastian |
 
 
 ## Ethics Video
