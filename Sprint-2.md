@@ -111,13 +111,13 @@ A single action writes to two different places, the image storage and the databa
 |---|---|---|
 | Service Layer | One place coordinates the business steps, so controllers stay small and simple. | Tomas, Juan Sebastian, Alejandra |
 | Repository | The database is hidden behind an interface, so we can change it without touching business code. | Tomas, Martin |
-| DTO | The API never returns database entities, so secrets like the password hash cannot leak by mistake. | Tomas |
+| DTO | The API never returns database entities, so secrets like the password hash cannot leak by mistake. | Tomas, Sebastian |
 | Dependency Injection | Classes get what they need through the constructor, so tests can swap real parts for fake ones. | Tomas, Juan Sebastian, Alejandra |
 | Chain of Responsibility | Every request goes through filters before the controller. If the token is bad, the chain stops with a 401. | Sebastian |
 | Strategy | The password hashing algorithm can be changed without touching the login code. | Sebastian |
 | Adapter | Outside services sit behind our own interface, so the rest of the code does not depend on Google or on the disk. | Juan Sebastian, Tomas, Martin |
 | Producer–Consumer | Metrics are sent from a background thread, so users never wait for the analytics engine. | Tomas |
-| Observer | Compose state changes cause the UI to react automatically, such as recommendations loading or Unirme → Unido ✓. | Martin, Juan Sebastian, Alejandra|
+| Observer | Compose state changes cause the UI to react automatically, such as recommendations loading or Unirme → Unido ✓. | Martin, Juan Sebastian, Alejandra, Sebastian|
 | Singleton| A shared ApiClient instance centralizes Retrofit/network configuration. | Martin, Juan Sebastian|
 | Facade | For a simpler use in hiding the authentication, tokens, http headers and json processing for the application in updating information | Juan Sebastian, Alejandra |
 
