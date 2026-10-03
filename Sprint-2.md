@@ -11,7 +11,7 @@ What is the proportion of recommended activities that are selected by students d
 Which of the recommended categories is most frequently selected during the different free time durations? | Type 2
 What percentage of active users use the Friend Availability feature to create or join a plan? | Type 3
 
-### Implemented Features
+## Implemented Features
 | Issue | Feature | Kotlin owner | Flutter owner | Backend owner |
 |------|---------|--------------|---------------|--------|
 | #11 | Add Profile Picture Camera | Sebastian | Alejandra | Tomas |
@@ -20,8 +20,6 @@ What percentage of active users use the Friend Availability feature to create or
 | #14 | Recommend Activities Based on User Preferences | Martin | Alejandra | Tomas |
 | #15 | Add Login Authentication | Sebastian | Juan Sebastian | Tomas |
 | #16 | Sync with External Calendars | Martin | Juan Sebastian | Tomas |
-
-
 
 ## Analytics Pipeline
 
