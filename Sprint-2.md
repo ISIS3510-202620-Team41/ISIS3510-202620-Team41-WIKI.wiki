@@ -3,6 +3,7 @@
 ## Analytics Pipeline
 
 <img width="1200" height="600" alt="Analytics_pipeline" src="https://github.com/user-attachments/assets/ed0bc688-76dc-42bc-a609-674f090664b1" />
+
 [AnalyticsPipeline.html](https://github.com/user-attachments/files/32991050/Analytics.Engine.html)
 
 ## Ethics Video
