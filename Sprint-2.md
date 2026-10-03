@@ -22,6 +22,9 @@ What percentage of active users use the Friend Availability feature to create or
 | #16 | Sync with External Calendars | Martin | Juan Sebastian | Tomas |
 
 ## Analytics Pipeline
+We built the analytics engine as a separated services in order to measures the app without slowing down the app or breaking it. The different event comes from small events, where then they are stored and proccessed in order to answer the five business questions selected.
+
+The information is split if the backend arleady knows the information such as recommendations and joins and the rest is sent by the phones such as loading time, screens and crashes. Then after some verifications its stored in a SQLite database (in this case it was chosen because it need no setup and its size its enough for our case. It is important to note that every evento has a unique id, so a retry never counts twice, and also every evento carries a user id so we can count real users instead of raw clicks/taps. Each metric lives in its own small file, so we can add or change one. Finally the results are read by the dashboard and showed in the different charts for the team to see in one place.
 
 <img width="1200" height="500" alt="Analytics_pipeline" src="https://github.com/user-attachments/assets/ed0bc688-76dc-42bc-a609-674f090664b1" />
 
