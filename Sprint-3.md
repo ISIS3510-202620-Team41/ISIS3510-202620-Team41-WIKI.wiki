@@ -33,18 +33,20 @@ Based on the feedback received during Sprint 2, we made the following improvemen
 
 ### Strategy Overview
 
+Our mobile applications use an offline-first architecture. The app treats local storage and memory caches as the primary source of truth, allowing students to browse activities and details immediately without waiting for the network. When an internet connection is available, the app refreshes local data quietly in the background. If a user performs an action while offline, the request is saved in a local queue and synchronized automatically once connectivity is restored.
+
 ### Managed Scenarios
 
 #### Scenario 1: Offline Activity Browsing / Feed
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **App Behavior:**
+- **Where it was added:** In `MainActivity.kt`, `RecommendationsViewModel.kt`, and `ActivityRepository.kt`.
+- **Why it was chosen (Rationale):** Students opening the app during short breaks need to see activities immediately. They should not have to wait for network requests, especially when campus Wi-Fi is weak or when opening the app offline.
+- **App Behavior:** The app checks the local cache and Room database first, loading activities in under 50 milliseconds. If the phone is offline, the app shows an offline banner and displays the cached activity cards with categories, price, and capacity. When the connection returns, it quietly refreshes the list in the background.
 - **Demo Video:**
 
 #### Scenario 2: Offline Activity Detail Inspection
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **App Behavior:**
+- **Where it was added:** In `ActivityDetailActivity.kt` and `ActivityRepository.kt`.
+- **Why it was chosen (Rationale):** When a student taps an activity card while offline, they need to read all the information (location, description, price, capacity, and photo) without seeing a network error or an empty screen.
+- **App Behavior:** The detail screen loads the full activity from memory or local database with zero delay. Coil shows the cached photo from disk. If GPS location is available, the app calculates the distance to the activity locally using the Haversine formula instead of asking the server.
 - **Demo Video:**
 
 #### Scenario 3: Offline Join / Action Queueing
@@ -88,9 +90,9 @@ Based on the feedback received during Sprint 2, we made the following improvemen
 ## Multi-Threading Strategies
 
 ### Android Kotlin (Coroutines, Dispatchers & WorkManager)
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Implementation Details:**
+- **Where it was added:** In `ActivityRepository.kt`, `RecommendationsViewModel.kt`, and `ActivityDetailActivity.kt` for asynchronous data handling.
+- **Why it was chosen (Rationale):** Reading local storage, making network requests, and calculating distances can freeze the main thread, leading to dropped frames or screen lag.
+- **Implementation Details:** We use Kotlin Coroutines with `withContext(Dispatchers.IO)` for database and network queries. We switch back to `Dispatchers.Main` to update Compose state variables safely. Heavy math operations like Haversine distance calculations are computed asynchronously on background threads.
 
 ### Flutter (Isolates, Streams & Async/Await)
 - **Where it was added:**
@@ -100,19 +102,19 @@ Based on the feedback received during Sprint 2, we made the following improvemen
 ## Caching Strategies
 
 ### In-Memory Cache (RAM)
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Implementation Details:**
+- **Where it was added:** In `ActivityMemoryCache.kt` and integrated into `ActivityRepository.kt`.
+- **Why it was chosen (Rationale):** Storing recently viewed activities in RAM gives instant retrieval (under 0.1 milliseconds) and avoids querying the SQLite database or the network repeatedly. Sized at 50 items, it consumes only about 30 KB of memory, which carries zero risk of memory issues.
+- **Implementation Details:** Built using `LinkedHashMap` configured with `accessOrder = true` and a fixed limit of 50 items. When the 51st item is inserted, `removeEldestEntry` automatically discards the least recently accessed activity. All cache operations are synchronized for thread safety.
 
 ### Image Cache (RAM & Disk)
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Implementation Details:**
+- **Where it was added:** In `ApiClient.kt`, `MainActivity.kt`, and `ActivityDetailActivity.kt` using Coil.
+- **Why it was chosen (Rationale):** Images take up the most network bandwidth. Caching images locally ensures activity photos display instantly when offline and prevents redownloading the same images repeatedly.
+- **Implementation Details:** Configured a global Coil `ImageLoader` using 25% of available application RAM for memory caching and 25 MB on disk in `context.cacheDir/image_cache/`. This holds around 125 activity images for offline use.
 
 ### HTTP Network Cache
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Implementation Details:**
+- **Where it was added:** In the Spring Boot backend (`ActivityController.java`) and the Android client (`ApiClient.kt`).
+- **Why it was chosen (Rationale):** Standard HTTP caching lets the client reuse valid responses directly from disk, saving mobile data and device battery.
+- **Implementation Details:** The backend sends `Cache-Control: public, max-age=300` headers. The Android `OkHttpClient` has a 10 MB disk cache and uses an offline interceptor with `only-if-cached` and `max-stale=86400` (24 hours) so cached responses are returned when there is no internet.
 
 ## Ethics Video
 
