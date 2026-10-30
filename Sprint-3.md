@@ -8,22 +8,16 @@ Based on the feedback received during Sprint 2, we made the following improvemen
 
 ## Implemented Features
 
-| Feature | Kotlin Owner | Flutter Owner | Backend Owner | Status |
-|---|---|---|---|---|
-| Add Profile Picture Camera | Sebastian | Alejandra | Tomas | Delivered in Sprint 2 |
-| Track Recommended Activities Selected During Free Time | Martin | Juan Sebastian | Tomas | Delivered in Sprint 2 |
-| Recommend Activities by Nearby Meeting Point | Martin | Alejandra | Tomas | Delivered in Sprint 2 |
-| Recommend Activities Based on User Preferences | Martin | Alejandra | Tomas | Delivered in Sprint 2 |
-| Add Login Authentication | Sebastian | Juan Sebastian | Tomas | Delivered in Sprint 2 |
-| Sync with External Calendars | Martin | Juan Sebastian | Tomas | Delivered in Sprint 2 |
-| Setup Local Relational Database (Room / SQLite sqflite) | Martin | Juan Sebastian | Tomas | Delivered in Sprint 3 |
-| Eventual Connectivity: Cache-First Activity Browsing & Haversine Distance | Tomas | Juan Sebastian | Tomas | Delivered in Sprint 3 |
-| In-Memory LRU Cache (50 entries) & Image Caching (Coil / CachedNetworkImage) | Tomas | Alejandra | Tomas | Delivered in Sprint 3 |
-| Eventual Connectivity: Offline Activity Creation Flow & Category Preferences | Martin | Alejandra | Tomas | Delivered in Sprint 3 |
-| Local Storage: Camera Photo Disk Files & Key-Value Preferences (DataStore / SharedPreferences) | Martin | Alejandra | Tomas | Delivered in Sprint 3 |
-| Eventual Connectivity: Offline Join Queue, Network Monitoring & Background Sync (WorkManager) | Sebastian | Juan Sebastian | Tomas | Delivered in Sprint 3 |
-| Hardware Sensors: Real GPS Location & Concurrent Multi-Threaded Distance Calculation | Sebastian | Juan Sebastian | Tomas | Delivered in Sprint 3 |
-| UI Alignment with Figma Prototype (Cards, Chips, Capacity 12/20, Price & Multi-Step Flow) | Tomas / Martin | Alejandra | Tomas | Delivered in Sprint 3 |
+| Feature | Kotlin Owner | Flutter Owner | Backend Owner |
+|---|---|---|---|
+| Setup Local Relational Database (Room / SQLite sqflite) | Martin | Juan Sebastian | Tomas |
+| Eventual Connectivity: Cache-First Activity Browsing & Haversine Distance | Tomas | Juan Sebastian | Tomas |
+| In-Memory LRU Cache (50 entries) & Image Caching (Coil / CachedNetworkImage) | Tomas | Alejandra | Tomas |
+| Eventual Connectivity: Offline Activity Creation Flow & Category Preferences | Martin | Alejandra | Tomas |
+| Local Storage: Camera Photo Disk Files & Key-Value Preferences (DataStore / SharedPreferences) | Martin | Alejandra | Tomas |
+| Eventual Connectivity: Offline Join Queue, Network Monitoring & Background Sync (WorkManager) | Sebastian | Juan Sebastian | Tomas |
+| Hardware Sensors: Real GPS Location & Concurrent Multi-Threaded Distance Calculation | Sebastian | Juan Sebastian | Tomas |
+| UI Alignment with Figma Prototype (Cards, Chips, Capacity 12/20, Price & Multi-Step Flow) | Tomas / Martin | Alejandra | Tomas |
 
 ## BQ Questions
 
