@@ -99,7 +99,7 @@ https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
 ### Key-Value & Preferences
 - **Where it was added:** In user authentication, session persistence, activity preferences, and synchronization management.
 - **Why it was chosen (Rationale):** Key-value storage is suitable for small pieces of user-specific information that do not require a relational structure. It allows settings and session information to persist across application restarts without requiring access to the backend.
-- **Kotlin Implementation:**
+- **Kotlin Implementation:** Three different key-value stores are used, each for a different kind of small data. AppPreferences.kt uses Jetpack DataStore to keep the signed-in user’s id and the timestamp of the last successful synchronization, exposed as flows so screens react when they change. TokenStore.kt keeps the session tokens in SharedPreferences, encrypted by TokenCipher.kt with AES-GCM and a key held in the Android Keystore, so the tokens are unreadable even if the file is extracted from the device. Analytics.kt uses its own SharedPreferences file to hold the pending event queue and the user id, which is what lets events survive the app being closed before they could be sent. All of it persists across restarts and is cleared on logout.
 - **Flutter Implementation:**
 
 ### Local Files
