@@ -58,10 +58,14 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 
 
 #### Scenario 3: Offline Join / Action Queueing
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **App Behavior:**
+- **Where it was added:** In ActivityRepository.kt, PendingActionRepository.kt, PendingAction.kt, PendingActionEntity.kt, PendingActionDao.kt, SyncWorker.kt, SyncScheduler.kt, ConnectivityObserver.kt, ActivityDetailActivity.kt and MainActivity.kt.
+- **Why it was chosen (Rationale):** Students join activities on campus, where connectivity drops constantly. Losing a join because the network blinked would make the app unreliable exactly when it matters, so the action is stored locally and the phone takes responsibility for delivering it.
+- **App Behavior:** Tapping “Unirme” offline responds instantly: Room marks the activity as joined with a pendingSync flag and the button reads “Inscrito (pendiente de sincronizar)”. The request is queued in the pending_actions table, so it survives closing the app. WorkManager then waits on a NetworkType.CONNECTED constraint and sends the join as soon as a network appears, clearing the flag and the queued row. A 4xx is dropped since resending would get the same answer; a 5xx or dropped connection retries with exponential backoff up to five attempts.
 - **Demo Video:**
+
+https://github.com/user-attachments/assets/a38bf2d4-e914-4a92-98f8-d7cbd355bef4
+
+
 
 #### Scenario 4: Offline Activity Creation & Photo Storage
 - **Where it was added:** In CreateActivityStep1Activity.kt, CreateActivityStep3Activity.kt, ActivityPhotoStorage.kt, PendingActionRepository.kt, SyncWorker.kt, and ApiService.kt.
