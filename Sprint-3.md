@@ -78,20 +78,20 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 ## Local Storage Strategies
 
 ### Relational Database
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Kotlin Implementation:**
+- **Where it was added:** In activity recommendations and browsing, activity details, offline activity creation, and activity joining.
+- **Why it was chosen (Rationale):**A relational database allows the application to store structured activity information and pending operations persistently. This ensures users can continue accessing information and performing certain actions even when their internet connection is unavailable.
+- **Kotlin Implementation:** Room on SQLite, AppDatabase.kt, entities, DAOs, repositories, and the activities, pending_actions, and user_preferences tables.
 - **Flutter Implementation:**
 
 ### Key-Value & Preferences
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
+- **Where it was added:** In user authentication, session persistence, activity preferences, and synchronization management.
+- **Why it was chosen (Rationale):** Key-value storage is suitable for small pieces of user-specific information that do not require a relational structure. It allows settings and session information to persist across application restarts without requiring access to the backend.
 - **Kotlin Implementation:**
 - **Flutter Implementation:**
 
 ### Local Files
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
+- **Where it was added:** In activity creation, particularly when capturing photographs and preparing activities for offline synchronization.
+- **Why it was chosen (Rationale):** Local file storage allows photographs to be preserved directly on the device while internet connectivity is unavailable. This prevents captured images from being lost before they can be uploaded to the backend.
 - **Kotlin Implementation:**
 - **Flutter Implementation:**
 
