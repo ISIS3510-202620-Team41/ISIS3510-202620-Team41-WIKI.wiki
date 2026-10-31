@@ -128,5 +128,5 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 
 As GitHub has a strict policy when uploading files larger than 10 MB to a wiki page, we decided to upload the video to YouTube to allow the evaluators to review the video easily. However, we also provide a download link to prove this video was not modified after the deadline:
 
-- See Ethics Video on YouTube:
-- Download Video:
+- [See Ethics Video in YouTube](https://youtu.be/Jbh4nErn6Mw)
+- [Download Video](https://raw.githubusercontent.com/ISIS3510-202620-Team41/ISIS3510-202620-Team41-WIKI/main/EthicsVideo3-Team41%20Compressed.mp4)
