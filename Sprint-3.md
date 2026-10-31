@@ -64,9 +64,9 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 - **Demo Video:**
 
 #### Scenario 4: Offline Activity Creation & Photo Storage
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **App Behavior:**
+- **Where it was added:** In CreateActivityStep1Activity.kt, CreateActivityStep3Activity.kt, ActivityPhotoStorage.kt, PendingActionRepository.kt, SyncWorker.kt, and ApiService.kt.
+- **Why it was chosen (Rationale):** Students might lose connectivity while creating an activity. Saving the activity details and its photograph locally prevents the work from being lost and allows synchronization afterward.
+- **App Behavior:** The camera saves a UUID-named JPEG under files/activities/. If the user creates the activity offline, Room queues its details and photo path. Once connectivity returns, WorkManager creates the activity, uploads its photograph separately, and removes the local file after successful upload.
 - **Demo Video:**
 
 #### Scenario 5: Offline Proximity / GPS Location
