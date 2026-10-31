@@ -63,8 +63,7 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 - **App Behavior:** Tapping “Unirme” offline responds instantly: Room marks the activity as joined with a pendingSync flag and the button reads “Inscrito (pendiente de sincronizar)”. The request is queued in the pending_actions table, so it survives closing the app. WorkManager then waits on a NetworkType.CONNECTED constraint and sends the join as soon as a network appears, clearing the flag and the queued row. A 4xx is dropped since resending would get the same answer; a 5xx or dropped connection retries with exponential backoff up to five attempts.
 - **Demo Video:**
 
-https://github.com/user-attachments/assets/a38bf2d4-e914-4a92-98f8-d7cbd355bef4
-
+https://github.com/user-attachments/assets/04b913a5-8a40-4ecf-b651-e101c2fe353c
 
 
 #### Scenario 4: Offline Activity Creation & Photo Storage
@@ -80,10 +79,14 @@ https://github.com/user-attachments/assets/42639e92-c41c-436b-af72-c0dcaff09c6d
 
 
 #### Scenario 5: Offline Proximity / GPS Location
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **App Behavior:**
+- **Where it was added:** In LocationProvider.kt, NearbyActivitiesViewModel.kt, NearbyMeetingPointScreen.kt, and ActivityRepository.kt.
+- **Why it was chosen (Rationale):** Finding something to do nearby is the one thing a student needs precisely when connectivity is worst walking between buildings or off campus. The phone already knows where it is and already has activities stored, so the search should not depend on the server at all.
+- **App Behavior:** Comes from the device sensor through FusedLocationProviderClient, and only the radius is left to choose. The permission is requested when the user taps Search, and coarse location is accepted since a few hundred metres of error is irrelevant for a kilometre-wide radius. Without connection, the activities stored in Room are filtered against the current position: the database is read on Dispatchers.IO and the Haversine distances are recomputed on Dispatchers.Default, so the UI thread never blocks. Results are sorted nearest first, an amber note reports that they came from local data.
 - **Demo Video:**
+
+https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
+
+
 
 ## Local Storage Strategies
 
