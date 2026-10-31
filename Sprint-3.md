@@ -79,7 +79,7 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 
 ### Relational Database
 - **Where it was added:** In activity recommendations and browsing, activity details, offline activity creation, and activity joining.
-- **Why it was chosen (Rationale):**A relational database allows the application to store structured activity information and pending operations persistently. This ensures users can continue accessing information and performing certain actions even when their internet connection is unavailable.
+- **Why it was chosen (Rationale):** A relational database allows the application to store structured activity information and pending operations persistently. This ensures users can continue accessing information and performing certain actions even when their internet connection is unavailable.
 - **Kotlin Implementation:** Room on SQLite, AppDatabase.kt, entities, DAOs, repositories, and the activities, pending_actions, and user_preferences tables.
 - **Flutter Implementation:**
 
