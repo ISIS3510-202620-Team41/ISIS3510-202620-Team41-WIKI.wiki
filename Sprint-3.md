@@ -127,19 +127,21 @@ https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
 ## Caching Strategies
 
 ### In-Memory Cache (RAM)
-- **Where it was added:** In `ActivityMemoryCache.kt` and integrated into `ActivityRepository.kt`.
+- **Where it was added:** In `ActivityMemoryCache.kt` and integrated into `ActivityRepository.kt` in Kotlin. In `activity_image_cache_service.dart`, `activity_service.dart`, and `activity_record.dart` in Flutter.
 - **Why it was chosen (Rationale):** Storing recently viewed activities in RAM gives instant retrieval (under 0.1 milliseconds) and avoids querying the SQLite database or the network repeatedly. Sized at 50 items, it consumes only about 30 KB of memory, which carries zero risk of memory issues.
-- **Implementation Details:** Built using `LinkedHashMap` configured with `accessOrder = true` and a fixed limit of 50 items. When the 51st item is inserted, `removeEldestEntry` automatically discards the least recently accessed activity. All cache operations are synchronized for thread safety.
+- **Implementation Details (Kotlin):** Built using `LinkedHashMap` configured with `accessOrder = true` and a fixed limit of 50 items. When the 51st item is inserted, `removeEldestEntry` automatically discards the least recently accessed activity. All cache operations are synchronized for thread safety.
 
 ### Image Cache (RAM & Disk)
-- **Where it was added:** In `ApiClient.kt`, `MainActivity.kt`, and `ActivityDetailActivity.kt` using Coil.
+- **Where it was added:** In `ApiClient.kt`, `MainActivity.kt`, and `ActivityDetailActivity.kt` using Coil in Kotlin.
 - **Why it was chosen (Rationale):** Images take up the most network bandwidth. Caching images locally ensures activity photos display instantly when offline and prevents redownloading the same images repeatedly.
-- **Implementation Details:** Configured a global Coil `ImageLoader` using 25% of available application RAM for memory caching and 25 MB on disk in `context.cacheDir/image_cache/`. This holds around 125 activity images for offline use.
+- **Implementation Details (Kotlin):** Configured a global Coil `ImageLoader` using 25% of available application RAM for memory caching and 25 MB on disk in `context.cacheDir/image_cache/`. This holds around 125 activity images for offline use.
+- **Implementation Details (Flutter):** Implemented `ActivityImageCacheService` to download and store activity images in the application's private support directory, inside an `activity_images/` folder. Each image is saved using a filename based on its activity ID. Its local path is stored in SQLite through the `local_image_path` field. Before reusing an image, the service checks whether the file exists and contains valid data. Unlike the Kotlin implementation, this Flutter implementation focuses on persistent disk caching and does not configure a dedicated RAM LRU image cache.
 
 ### HTTP Network Cache
-- **Where it was added:** In the Spring Boot backend (`ActivityController.java`) and the Android client (`ApiClient.kt`).
+- **Where it was added:** In the Spring Boot backend (`ActivityController.java`) and the Android client (`ApiClient.kt`) in Kotlin. In `http_cache_service.dart` and `auth_service.dart` in Flutter.
 - **Why it was chosen (Rationale):** Standard HTTP caching lets the client reuse valid responses directly from disk, saving mobile data and device battery.
-- **Implementation Details:** The backend sends `Cache-Control: public, max-age=300` headers. The Android `OkHttpClient` has a 10 MB disk cache and uses an offline interceptor with `only-if-cached` and `max-stale=86400` (24 hours) so cached responses are returned when there is no internet.
+- **Implementation Details (Kotlin):** The backend sends `Cache-Control: public, max-age=300` headers. The Android `OkHttpClient` has a 10 MB disk cache and uses an offline interceptor with `only-if-cached` and `max-stale=86400` (24 hours) so cached responses are returned when there is no internet.
+- **Implementation Details (Flutter):** Configured Dio with `dio_cache_interceptor` and `FileCacheStore` to persist HTTP responses in the application's local storage. The cache uses `CachePolicy.request` and `hitCacheOnNetworkFailure: true`, allowing cached responses to be returned when network requests fail. A user-specific cache key separates personalized responses between accounts. The cache is cleared when the user logs out. Authenticated GET requests use this mechanism, while other request types do not use this HTTP cache configuration.
 
 ## Ethics Video
 
