@@ -43,11 +43,19 @@ Our mobile applications use an offline-first architecture. The app treats local 
 - **App Behavior:** The app checks the local cache and Room database first, loading activities in under 50 milliseconds. If the phone is offline, the app shows an offline banner and displays the cached activity cards with categories, price, and capacity. When the connection returns, it quietly refreshes the list in the background.
 - **Demo Video:**
 
+https://github.com/user-attachments/assets/b3ea3207-efda-4c3b-a84e-98ced7dbe838
+
+
+
 #### Scenario 2: Offline Activity Detail Inspection
 - **Where it was added:** In `ActivityDetailActivity.kt` and `ActivityRepository.kt`.
 - **Why it was chosen (Rationale):** When a student taps an activity card while offline, they need to read all the information (location, description, price, capacity, and photo) without seeing a network error or an empty screen.
 - **App Behavior:** The detail screen loads the full activity from memory or local database with zero delay. Coil shows the cached photo from disk. If GPS location is available, the app calculates the distance to the activity locally using the Haversine formula instead of asking the server.
 - **Demo Video:**
+
+https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
+
+
 
 #### Scenario 3: Offline Join / Action Queueing
 - **Where it was added:**
