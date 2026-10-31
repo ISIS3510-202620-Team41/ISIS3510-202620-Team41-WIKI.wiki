@@ -36,11 +36,11 @@ Based on the feedback received during Sprint 2, we made the following improvemen
 Our mobile applications use an offline-first architecture. The app treats local storage and memory caches as the primary source of truth, allowing students to browse activities and details immediately without waiting for the network. When an internet connection is available, the app refreshes local data quietly in the background. If a user performs an action while offline, the request is saved in a local queue and synchronized automatically once connectivity is restored.
 
 ### Managed Scenarios
-
 #### Scenario 1: Offline Activity Browsing / Feed
-- **Where it was added:** In `MainActivity.kt`, `RecommendationsViewModel.kt`, and `ActivityRepository.kt`.
+- **Where it was added:** In `MainActivity.kt`, `RecommendationsViewModel.kt`, and `ActivityRepository.kt` in Kotlin. In `activity_service.dart`, `activity_local_repository.dart`, and `app_database.dart` in Flutter
 - **Why it was chosen (Rationale):** Students opening the app during short breaks need to see activities immediately. They should not have to wait for network requests, especially when campus Wi-Fi is weak or when opening the app offline.
 - **App Behavior:** The app checks the local cache and Room database first, loading activities in under 50 milliseconds. If the phone is offline, the app shows an offline banner and displays the cached activity cards with categories, price, and capacity. When the connection returns, it quietly refreshes the list in the background.
+- **App Behavior (Flutter):** The app saves downloaded activities in SQLite through ActivityLocalRepository. When offline, it retrieves these records through ActivityService and displays the available cached activities. If location coordinates are available, it can also filter and sort them by distance.
 - **Demo Video:**
 
 https://github.com/user-attachments/assets/b3ea3207-efda-4c3b-a84e-98ced7dbe838
@@ -48,9 +48,10 @@ https://github.com/user-attachments/assets/b3ea3207-efda-4c3b-a84e-98ced7dbe838
 
 
 #### Scenario 2: Offline Activity Detail Inspection
-- **Where it was added:** In `ActivityDetailActivity.kt` and `ActivityRepository.kt`.
+- **Where it was added:** In `ActivityDetailActivity.kt` and `ActivityRepository.kt` in Kotlin. In `activity_service.dart`, `activity_local_repository.dart`, and `activity_image_cache_service.dart` in Flutter.
 - **Why it was chosen (Rationale):** When a student taps an activity card while offline, they need to read all the information (location, description, price, capacity, and photo) without seeing a network error or an empty screen.
-- **App Behavior:** The detail screen loads the full activity from memory or local database with zero delay. Coil shows the cached photo from disk. If GPS location is available, the app calculates the distance to the activity locally using the Haversine formula instead of asking the server.
+- **App Behavior:** The detail screen loads the full activity from memory or local database with zero delay. Coil shows the cached photo from disk. If GPS location is available, the app calculates the distance to the activity locally using the Haversine formula instead of asking the server. 
+- **App Behavior (Flutter):** When opening an activity previously downloaded, the app retrieves its information from the local SQLite database using its activity ID. It also reuses the locally stored image when available, allowing users to inspect cached activity details without requesting them again from the server.
 - **Demo Video:**
 
 https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
@@ -58,9 +59,10 @@ https://github.com/user-attachments/assets/520fe82b-5d63-4afd-ac3d-180a729380f7
 
 
 #### Scenario 3: Offline Join / Action Queueing
-- **Where it was added:** In ActivityRepository.kt, PendingActionRepository.kt, PendingAction.kt, PendingActionEntity.kt, PendingActionDao.kt, SyncWorker.kt, SyncScheduler.kt, ConnectivityObserver.kt, ActivityDetailActivity.kt and MainActivity.kt.
+- **Where it was added:** In ActivityRepository.kt, PendingActionRepository.kt, PendingAction.kt, PendingActionEntity.kt, PendingActionDao.kt, SyncWorker.kt, SyncScheduler.kt, ConnectivityObserver.kt, ActivityDetailActivity.kt and MainActivity.kt in Kotlin. In home_view_model.dart, pending_actions_repository.dart, and pending_actions_sync_service.dart in Flutter.
 - **Why it was chosen (Rationale):** Students join activities on campus, where connectivity drops constantly. Losing a join because the network blinked would make the app unreliable exactly when it matters, so the action is stored locally and the phone takes responsibility for delivering it.
-- **App Behavior:** Tapping “Unirme” offline responds instantly: Room marks the activity as joined with a pendingSync flag and the button reads “Inscrito (pendiente de sincronizar)”. The request is queued in the pending_actions table, so it survives closing the app. WorkManager then waits on a NetworkType.CONNECTED constraint and sends the join as soon as a network appears, clearing the flag and the queued row. A 4xx is dropped since resending would get the same answer; a 5xx or dropped connection retries with exponential backoff up to five attempts.
+- **App Behavior (Kotlin):** Tapping “Unirme” offline responds instantly: Room marks the activity as joined with a pendingSync flag and the button reads “Inscrito (pendiente de sincronizar)”. The request is queued in the pending_actions table, so it survives closing the app. WorkManager then waits on a NetworkType.CONNECTED constraint and sends the join as soon as a network appears, clearing the flag and the queued row. A 4xx is dropped since resending would get the same answer; a 5xx or dropped connection retries with exponential backoff up to five attempts.
+- **App Behavior (Flutter):** When a join request fails due to a temporary network problem, the app saves it in SQLite with the user ID, activity ID, and request data. When connectivity returns, PendingActionsSyncService checks authentication and retries pending actions. Successful requests are removed from the queue, while retryable failures remain stored for the next synchronization attempt.
 - **Demo Video:**
 
 https://github.com/user-attachments/assets/04b913a5-8a40-4ecf-b651-e101c2fe353c
@@ -70,6 +72,7 @@ https://github.com/user-attachments/assets/04b913a5-8a40-4ecf-b651-e101c2fe353c
 - **Where it was added:** In CreateActivityStep1Activity.kt, CreateActivityStep3Activity.kt, ActivityPhotoStorage.kt, PendingActionRepository.kt, SyncWorker.kt, and ApiService.kt.
 - **Why it was chosen (Rationale):** Students might lose connectivity while creating an activity. Saving the activity details and its photograph locally prevents the work from being lost and allows synchronization afterward.
 - **App Behavior:** The camera saves a UUID-named JPEG under files/activities/. If the user creates the activity offline, Room queues its details and photo path. Once connectivity returns, WorkManager creates the activity, uploads its photograph separately, and removes the local file after successful upload.
+- **App Behavior (Flutter):**
 - **Demo Video:** 
 
 https://github.com/user-attachments/assets/42639e92-c41c-436b-af72-c0dcaff09c6d
@@ -79,13 +82,13 @@ https://github.com/user-attachments/assets/42639e92-c41c-436b-af72-c0dcaff09c6d
 
 
 #### Scenario 5: Offline Proximity / GPS Location
-- **Where it was added:** In LocationProvider.kt, NearbyActivitiesViewModel.kt, NearbyMeetingPointScreen.kt, and ActivityRepository.kt.
+- **Where it was added:** In LocationProvider.kt, NearbyActivitiesViewModel.kt, NearbyMeetingPointScreen.kt, and ActivityRepository.kt in Kotlin. In location_service.dart, distance_calculator.dart, and haversine.dart in Flutter.
 - **Why it was chosen (Rationale):** Finding something to do nearby is the one thing a student needs precisely when connectivity is worst walking between buildings or off campus. The phone already knows where it is and already has activities stored, so the search should not depend on the server at all.
-- **App Behavior:** Comes from the device sensor through FusedLocationProviderClient, and only the radius is left to choose. The permission is requested when the user taps Search, and coarse location is accepted since a few hundred metres of error is irrelevant for a kilometre-wide radius. Without connection, the activities stored in Room are filtered against the current position: the database is read on Dispatchers.IO and the Haversine distances are recomputed on Dispatchers.Default, so the UI thread never blocks. Results are sorted nearest first, an amber note reports that they came from local data.
+- **App Behavior (Kotlin):** Comes from the device sensor through FusedLocationProviderClient, and only the radius is left to choose. The permission is requested when the user taps Search, and coarse location is accepted since a few hundred metres of error is irrelevant for a kilometre-wide radius. Without connection, the activities stored in Room are filtered against the current position: the database is read on Dispatchers.IO and the Haversine distances are recomputed on Dispatchers.Default, so the UI thread never blocks. Results are sorted nearest first, an amber note reports that they came from local data.
+- **App Behavior (Flutter):** The app first requests the current GPS position. If unavailable, it tries the last known position and then a location saved in SharedPreferences. Cached locations older than 24 hours are rejected. The app uses the available coordinates to calculate activity distances in a background isolate, avoiding unnecessary work on the UI thread.
 - **Demo Video:**
 
 https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
-
 
 
 ## Local Storage Strategies
