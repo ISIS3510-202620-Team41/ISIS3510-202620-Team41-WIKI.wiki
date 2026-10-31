@@ -71,8 +71,9 @@ https://github.com/user-attachments/assets/04b913a5-8a40-4ecf-b651-e101c2fe353c
 #### Scenario 4: Offline Activity Creation & Photo Storage
 - **Where it was added:** In `CreateActivityStep1Activity.kt`, `CreateActivityStep3Activity.kt`, `ActivityPhotoStorage.kt`, `PendingActionRepository.kt`, `SyncWorker.kt`, and `ApiService.kt`.
 - **Why it was chosen (Rationale):** Students might lose connectivity while creating an activity. Saving the activity details and its photograph locally prevents the work from being lost and allows synchronization afterward.
-- **App Behavior:** The camera saves a UUID-named JPEG under files/activities/. If the user creates the activity offline, Room queues its details and photo path. Once connectivity returns, WorkManager creates the activity, uploads its photograph separately, and removes the local file after successful upload.
-- **App Behavior (Flutter):**
+- **App Behavior (Kotlin):** The camera saves a UUID-named JPEG under files/activities/. If the user creates the activity offline, Room queues its details and photo path. Once connectivity returns, WorkManager creates the activity, uploads its photograph separately, and removes the local file after successful upload.
+- **App Behavior (Flutter):** Uses PhotoStorageService to save camera photos in the application's private documents directory. Each image receives a unique UUID-based filename, allowing it to remain available after the application closes, the project also includes SQLite storage and a pending actions repository for offline operations. However, the complete offline activity creation and automatic synchronization flow in Flutter is still pending.
+
 - **Demo Video:** 
 
 https://github.com/user-attachments/assets/42639e92-c41c-436b-af72-c0dcaff09c6d
@@ -130,7 +131,8 @@ https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
 - **Where it was added:** In `ActivityMemoryCache.kt` and integrated into `ActivityRepository.kt` in Kotlin. In `activity_image_cache_service.dart`, `activity_service.dart`, and `activity_record.dart` in Flutter.
 - **Why it was chosen (Rationale):** Storing recently viewed activities in RAM gives instant retrieval (under 0.1 milliseconds) and avoids querying the SQLite database or the network repeatedly. Sized at 50 items, it consumes only about 30 KB of memory, which carries zero risk of memory issues.
 - **Implementation Details (Kotlin):** Built using `LinkedHashMap` configured with `accessOrder = true` and a fixed limit of 50 items. When the 51st item is inserted, `removeEldestEntry` automatically discards the least recently accessed activity. All cache operations are synchronized for thread safety.
-- **Implementation Details (Flutter):** Implemented an explicit ActivityMemoryCache using a LinkedHashMap to store recently accessed activity records in memory, the cache has a maximum capacity of 50 entries and follows the Least Recently Used (LRU) eviction policy. Whenever an activity is accessed, its position is updated to reflect its recent use. When the capacity is exceeded, the least recently accessed activity is removed.The cache is integrated into ActivityLocalRepository, which checks memory before querying SQLite. This reduces repeated database queries and improves activity retrieval performance.
+- **Implementation Details (Flutter):** Implemented an explicit ActivityMemoryCache using a LinkedHashMap to store recently accessed activity records in memory,the cache has a maximum capacity of 50 entries and follows the Least Recently Used (LRU) eviction strategy.
+Whenever an activity is accessed, its position is updated to reflect its most recent use. When the cache exceeds its maximum capacity, the least recently accessed activity is automatically removed, the cache is integrated into ActivityLocalRepository, which checks the in-memory cache before querying SQLite. This reduces repeated database queries and improves activity retrieval performance.
 
 ### Image Cache (RAM & Disk)
 - **Where it was added:** In `ApiClient.kt`, `MainActivity.kt`, and `ActivityDetailActivity.kt` using Coil in Kotlin.
