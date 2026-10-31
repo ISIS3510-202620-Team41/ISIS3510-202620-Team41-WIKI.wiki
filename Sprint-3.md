@@ -110,6 +110,7 @@ https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
 - **Why it was chosen (Rationale):** Local file storage allows photographs to be preserved directly on the device while internet connectivity is unavailable. This prevents captured images from being lost before they can be uploaded to the backend.
 - **Kotlin Implementation:** Files are used for the things too large to keep in a database. ActivityPhotoStorage.kt creates UUID-named JPEGs under files/activities/, and AvatarImage.kt does the same for the profile picture, resizing it to 1024 px and re-encoding it before saving so a modern camera photo does not waste storage or upload time. FileProvider is what lets the system camera write into the app’s private folder without exposing it to other apps. Room keeps only the path while the item is pending, since photos do not belong inside a database row. ApiClient.kt also configures two disk caches  for HTTP responses and for images through Coil which is what makes previously seen activities and their photos render offline. Once WorkManager confirms an upload, the local copy is deleted.
 - **Flutter Implementation:** The application uses `path_provider` to access its private application support directory and store downloaded activity images locally. `ActivityImageCacheService` downloads images, validates the HTTP response and image content type, and saves them using filenames associated with activity IDs. The resulting file paths are stored in the `local_image_path` column of the activities table, allowing `ActivityService` to reuse previously downloaded images instead of requesting them again. The service also checks whether cached files still exist before reusing them. Additionally, `HttpCacheService` uses `dio_cache_interceptor` and `FileCacheStore` to persist HTTP responses on disk. This allows cached responses to be returned when network requests fail, reducing repeated downloads and improving access to previously retrieved information.
+
 ## Multi-Threading Strategies
 
 ### Android Kotlin (Coroutines, Dispatchers & WorkManager)
@@ -118,9 +119,10 @@ https://github.com/user-attachments/assets/e74ca5d9-0905-4a18-ae4f-8eef54d24c4f
 - **Implementation Details:** We use Kotlin Coroutines with `withContext(Dispatchers.IO)` for database and network queries. We switch back to `Dispatchers.Main` to update Compose state variables safely. Heavy math operations like Haversine distance calculations are computed asynchronously on background threads.
 
 ### Flutter (Isolates, Streams & Async/Await)
-- **Where it was added:**
-- **Why it was chosen (Rationale):**
-- **Implementation Details:**
+
+- **Where it was added:** In `distance_calculator.dart`, `haversine.dart`, `activity_service.dart`, and `activity_local_repository.dart`.
+- **Why it was chosen (Rationale):** Distance calculations and asynchronous operations should not block the main UI thread, especially when processing multiple activities or accessing local and remote data.
+- **Implementation Details:** Flutter uses `compute()` to execute activity distance calculations in a background isolate, including radius filtering and sorting. Network, database, location, and file operations use `async/await` and `Future`. Additionally, `ActivityLocalRepository` exposes a `Stream` through `watchAll()` to notify the UI when local activity records change.
 
 ## Caching Strategies
 
