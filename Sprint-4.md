@@ -1,0 +1,259 @@
+# Sprint 4 - Weeks 01/11/2026 - 28/11/2026
+
+## Changes from Sprint 3 Feedback
+
+Based on the feedback received during Sprint 3, we introduced a structured bottom navigation bar (`Home`, `Activities`, `Deals`, `Profile`) in Kotlin alongside direct shortcuts from the home screen to `Nearby` and `Amigos` (`FriendScheduleMatrixScreen`), allowing users and evaluators to reach every feature in a single tap without traversing prerequisite screens.
+
+We also expanded our analytics instrumentation and local storage reliability. The app now emits `matrix_viewed` and `create_plan` events from the friend availability flow (`BQ-13`), enrollment confirmation and cancellation transitions (`BQ-12`), plan creation attempt and outcome context (`BQ-14`), and commercial deal interaction events, while hardening Room schema migrations (`Migrations.kt` / `MigrationTest.kt`) and adding disk capacity checks.
+
+## Value Proposition Justification
+
+### Original Proposal (Sprint 1)
+In Sprint 1, our value proposition centered on helping university students make the most of every gap between classes by automatically cross-referencing schedules with friends, discovering nearby activities and dining options filtered by remaining break duration and preferences, and avoiding restaurant lines through pre-orders and exclusive campus offers. Our proposed revenue model focused on a 5%–10% commission on to-go orders and deal redemptions, priority placement for local campus businesses, and institutional university partnerships.
+
+### Comparison with Final Implementation
+Comparing that initial vision to our final Sprint 4 product, the core schedule coordination loop is fully realized through Google Calendar and `.ics` import (`Sprint 2`), real-time free-gap detection, and the multi-threaded `FriendScheduleMatrixScreen` (`Sprint 4`), eliminating manual coordination over messaging apps. Activity discovery, creation, and retention are supported by preference-ranked recommendations, GPS proximity filtering, multi-step activity creation with photos (`Sprint 3`), `MyActivities` / `PersonalAgenda` (`Sprint 4`), and the `CampusDeals` catalog (`Sprint 4`).
+
+Our analytics pipeline confirms how both user value and monetization goals are validated in a single SQLite database (`analytics.db`): engagement and conversion BQs (`BQ-3`, `BQ-6`, `BQ-7`, `BQ-12`, `BQ-13`, `BQ-14`) measure whether students actually find and complete plans during their breaks, while commercial BQs (`BQ-9`, `BQ-11`) reveal peak campus demand by time slot and commercial voucher redemption behavior.
+
+**Collected Data Summary:**
+
+## Micro-Optimization Strategies
+
+### Kotlin — Primitive Time Arithmetic & Compose Recomposition Control (Tomás)
+**Where it was added:** In `FriendScheduleModels.kt` (`TimeInterval`, `ScheduleConcurrencyEngine`) and `FriendScheduleMatrixScreen.kt`.
+
+**Why it was chosen (Rationale):** Intersecting schedules across multiple friends in nested loops using `ZonedDateTime` or `OffsetDateTime` creates hundreds of short-lived heap allocations that trigger frequent Garbage Collection pauses, while filtering lists directly in the Compose body without `derivedStateOf` or `LazyColumn` keys causes redundant recompositions.
+
+**Implementation Details:** To eliminate heap churn, `TimeInterval.parseIsoToMinutes` slices ISO-8601 strings directly into primitive `Int` minutes from midnight (`0..1440`) inside the $N$-way intersection loops. In Compose, `FriendScheduleMatrixScreen` caches gap duration filtering with `derivedStateOf` and assigns deterministic keys (`"${it.interval.startMinutes}_${it.interval.endMinutes}"`) to `LazyColumn` items.
+
+**Supporting Code:**
+
+```kotlin
+// FriendScheduleModels.kt
+data class TimeInterval(val startMinutes: Int, val endMinutes: Int) {
+    companion object {
+        fun parseIsoToMinutes(isoString: String): Int {
+            val tIndex = isoString.indexOf('T')
+            if (tIndex == -1 || isoString.length < tIndex + 6) return 0
+            val hour = isoString.substring(tIndex + 1, tIndex + 3).toIntOrNull() ?: 0
+            val minute = isoString.substring(tIndex + 4, tIndex + 6).toIntOrNull() ?: 0
+            return (hour * 60 + minute).coerceIn(0, 1440)
+        }
+    }
+}
+```
+```kotlin
+// FriendScheduleMatrixScreen.kt
+val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
+    derivedStateOf {
+        state.matrixResult?.fullOverlapGaps?.filter {
+            it.durationMinutes >= state.filterMinMinutes
+        } ?: emptyList()
+    }
+}
+```
+
+**Profiling Evidence (Before):**
+
+**Profiling Evidence (After):**
+
+### Kotlin — Other Micro-Optimizations
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Implementation Details:**
+
+**Supporting Code:**
+
+**Profiling Evidence (Before):**
+
+**Profiling Evidence (After):**
+
+### Flutter — Micro-Optimizations
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Implementation Details:**
+
+**Supporting Code:**
+
+**Profiling Evidence (Before):**
+
+**Profiling Evidence (After):**
+
+## New Views (Sprint 4)
+
+| Teammate | Platform | View | Description |
+|---|---|---|---|
+| Tomas | Kotlin | `FriendScheduleMatrixScreen` (`FriendScheduleMatrixActivity.kt`) | Interactive multi-friend schedule intersection matrix with date chips, friend multi-select chips, CPU performance badge, shared/partial gap cards, and daytime timeline matrix. |
+| Martin | Kotlin | `MyActivitiesScreen` / `PersonalAgendaScreen` | Enrollment history (`Upcoming`, `Past`, `Created`) with offline cancellation and personal monthly agenda with calendar export. |
+| Sebastian | Kotlin | `CampusDealsActivity` (`CampusDealsScreen`) | Commercial campus deals and discount vouchers catalog with break-aware filtering and redemption. |
+| Juan Sebastian | Flutter | | |
+| Alejandra | Flutter | | |
+
+## Implemented Features
+
+### Sprint 2 Features
+| Feature | Kotlin Owner | Flutter Owner | Backend Owner |
+|---|---|---|---|
+| Add Profile Picture Camera | Sebastian | Alejandra | Tomas |
+| Track Recommended Activities Selected During Free Time | Martin | Juan Sebastian | Tomas |
+| Recommend Activities by Nearby Meeting Point | Martin | Alejandra | Tomas |
+| Recommend Activities Based on User Preferences | Martin | Alejandra | Tomas |
+| Add Login Authentication | Sebastian | Juan Sebastian | Tomas |
+| Sync with External Calendars (Google Calendar & `.ics`) | Martin | Juan Sebastian | Tomas |
+
+### Sprint 3 Features
+| Feature | Kotlin Owner | Flutter Owner | Backend Owner |
+|---|---|---|---|
+| Setup Local Relational Database (`Room` / SQLite `sqflite`) | Martin | Juan Sebastian | Tomas |
+| Eventual Connectivity: Cache-First Activity Browsing & Haversine Distance | Tomas | Juan Sebastian | Tomas |
+| In-Memory LRU Cache (50 entries) & Image Caching (`Coil` / `CachedNetworkImage`) | Tomas | Alejandra | Tomas |
+| Eventual Connectivity: Offline Activity Creation Flow & Category Preferences | Martin | Alejandra | Tomas |
+| Local Storage: Camera Photo Disk Files & Key-Value Preferences (`DataStore` / `SharedPreferences`) | Martin | Alejandra | Tomas |
+| Eventual Connectivity: Offline Join Queue, Network Monitoring & Background Sync (`WorkManager`) | Sebastian | Juan Sebastian | Tomas |
+| Hardware Sensors: Real GPS Location & Concurrent Multi-Threaded Distance Calculation | Sebastian | Juan Sebastian | Tomas |
+| UI Alignment with Figma Prototype (Cards, Chips, Capacity `12/20`, Price & Multi-Step Flow) | Tomas / Martin | Alejandra | Tomas |
+
+### Sprint 4 Features
+| Feature | Kotlin Owner | Flutter Owner | Backend Owner |
+|---|---|---|---|
+| Shared Friend Schedule Matrix & Concurrent $N$-Way Gap Intersection Engine | Tomas | | Tomas (`/api/friends/schedules`) |
+| Enrollment History, Offline Cancellation Queue & Personal Agenda (`MyActivities` / `PersonalAgenda`) | Martin | | |
+| Commercial Campus Deals Catalog, Break Detection & Deal Caching (`CampusDeals` / `DealsMemoryCache`) | Sebastian | | |
+| Concurrent Offline Thumbnail Prefetching & Local Storage Capacity/Cleanup Checks | Martin | | |
+
+## BQ Questions
+
+| BQ | Type | Analytics Engine Owner | Rationale |
+|---|---|---|---|
+| **BQ-11:** | | Sebastian | |
+| **BQ-12:** What is the enrollment cancellation rate and average advance notice time before scheduled activities? (`cancellation_rate.py`) | Type 2 | Martin | Measures student enrollment reliability and how far in advance cancellations happen, enabling better reminder timing and capacity planning. |
+| **BQ-13:** How does consulting friend availability (`FriendScheduleMatrix`) impact group plan creation compared to direct browsing? (`friend_availability_impact.py`) | Type 3 | Tomas | Compares conversion rates and computes the Lift Factor between users who inspect shared friend schedules (`viewed` / `matrix_viewed`) and those who select plans directly. |
+| **BQ-14:** What multivariable combinations of free-time duration, location, and available friends drive successful plan creation? (`plan_creation_success.py`) | Type 5 | Juan Sebastian | Evaluates which contextual conditions lead to completed plan creation versus abandoned attempts (`plan_creation_attempted`). |
+| **BQ-15:** | | Alejandra | |
+
+## Eventual Connectivity Strategies and Scenarios
+
+### Strategy Overview
+
+In Sprint 4, every newly added feature extends our offline-first architecture. Read flows rely on bounded in-memory caches, local relational storage (`Room` / `sqflite`), and HTTP disk caches (`OkHttp` / `Dio`) so screens render immediately without blocking on network timeouts, while write operations are persisted locally and synchronized asynchronously when connectivity is restored.
+
+### Managed Scenarios
+
+#### Scenario 1: Offline Friend Schedule Availability Matrix
+**Where it was added:** In `FriendScheduleMatrixActivity.kt`, `FriendScheduleMatrixScreen.kt`, `FriendScheduleViewModel.kt`, `FriendScheduleRepository.kt`, and `FriendScheduleModels.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Students coordinate group breaks between classes where campus Wi-Fi frequently drops. They need to view friends' schedules and recompute shared free windows even without an active connection.
+
+**App Behavior (Kotlin):** `ApiFriendScheduleRepository` combines OkHttp's 10 MB disk cache (`only-if-cached, max-stale=86400` when offline) with a thread-safe in-memory `ConcurrentHashMap` fallback keyed by date. When `state.isOffline` is true, `FriendScheduleMatrixScreen` displays a `"Modo Offline"` badge and explanatory banner while `ScheduleConcurrencyEngine` keeps computing $N$-way intersections and duration filters locally on `Dispatchers.Default`. Analytics events (`matrix_viewed`, `create_plan`) are queued on disk by `Analytics.kt` and flushed later.
+
+**App Behavior (Flutter):**
+
+**Demo Video:**
+
+#### Scenario 2: Offline Enrollment History, Cancellation & Personal Agenda
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**App Behavior (Kotlin):**
+
+**App Behavior (Flutter):**
+
+**Demo Video:**
+
+#### Scenario 3: Offline Campus Deals & Deal Redemption
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**App Behavior (Kotlin):**
+
+**App Behavior (Flutter):**
+
+**Demo Video:**
+
+## Local Storage Strategies
+
+### Relational Database
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Kotlin Implementation:**
+
+**Flutter Implementation:**
+
+### Key-Value & Preferences
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Kotlin Implementation:**
+
+**Flutter Implementation:**
+
+### Local Files
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Kotlin Implementation:**
+
+**Flutter Implementation:**
+
+## Multi-Threading Strategies
+
+### Android Kotlin (Coroutines, Dispatchers & WorkManager)
+**Where it was added:** In `FriendScheduleModels.kt` (`ScheduleConcurrencyEngine`) and `FriendScheduleViewModel.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Computing $N$-way schedule intersections across multiple friends (including $N-1$ partial overlap subsets) involves iterative interval parsing, sorting, merging, and scanning that must stay off the `Main` thread to preserve 60 FPS scrolling.
+
+**Implementation Details:** `FriendScheduleViewModel` launches network fetches inside `viewModelScope.launch`, then `ScheduleConcurrencyEngine.computeMatrix` explicitly switches to the CPU worker pool via `withContext(Dispatchers.Default)`. Inside `coroutineScope`, participant interval parsing/merging and $N-1$ partial overlap evaluations run in parallel using `async` and `awaitAll`, reporting elapsed execution time (`executionTimeMs`) and available CPU cores (`activeThreads`).
+
+### Flutter (Isolates, Streams & Async/Await)
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Implementation Details:**
+
+## Caching Strategies
+
+### In-Memory Cache (RAM)
+**Where it was added:** In `FriendScheduleRepository.kt` (`ConcurrentHashMap` keyed by date and synchronized friend list) in Kotlin.
+
+**Why it was chosen (Rationale):** Toggling friend selection chips or switching back between previously loaded dates should recompute the shared matrix in under 1 millisecond without repeating network requests.
+
+**Implementation Details (Kotlin):** `ApiFriendScheduleRepository` stores fetched friend schedules and personal free slots inside thread-safe `ConcurrentHashMap<String, ...>` structures indexed by ISO date (`yyyy-MM-dd`), alongside a synchronized `cachedFriends` list.
+
+**Implementation Details (Flutter):**
+
+### Image Cache (RAM & Disk)
+**Where it was added:**
+
+**Why it was chosen (Rationale):**
+
+**Implementation Details (Kotlin):**
+
+**Implementation Details (Flutter):**
+
+### HTTP Network Cache
+**Where it was added:** In `ApiClient.kt` (OkHttp 10 MB disk cache and `cacheInterceptor`) for `/api/friends`, `/api/friends/schedules`, `/api/schedules/me/gaps`, and `/api/deals` (`DealController` `Cache-Control: public, max-age=300`) in Kotlin.
+
+**Why it was chosen (Rationale):** Persisting GET API payloads on disk saves mobile data during repeated queries and ensures previously fetched friend schedules, personal free slots, and campus deals remain accessible across connectivity drops (`only-if-cached, max-stale=86400`).
+
+**Implementation Details (Kotlin):** Reuses the centralized 10 MB OkHttp disk cache and offline interceptor in `ApiClient.kt` so previously fetched friend schedules, personal free slots, and campus deals remain accessible across connectivity drops.
+
+**Implementation Details (Flutter):**
+
+## Ethics Video
+
+As GitHub has a strict policy when uploading files larger than 10 MB to a wiki page, we decided to upload the video to YouTube to allow the evaluators to review the video easily. However, we also provide a download link to prove this video was not modified after the deadline:
+
+- See Ethics Video on YouTube:
+- Download Video:
