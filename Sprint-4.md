@@ -475,15 +475,13 @@ Persisting the selected image locally and maintaining a separate pending upload 
 
 **Flutter Implementation:**
 
-Where it was added:In lib/screens/calendar_screen.dart, through LocalDatabaseFacade and JoinedActivitiesViewModel. Activity information is stored in the local SQLite database through JoinedActivitiesRepository.
+Where it was added: In lib/screens/calendar_screen.dart, through LocalDatabaseFacade and JoinedActivitiesViewModel. Activity information is stored in the local SQLite database through JoinedActivitiesRepository.
 
 Why it was chosen:the calendar needs to preserve access to previously loaded activities so students can consult their schedules even when offline. SQLite provides persistent local storage, allowing activity information to remain available between application sessions.
 ActivityReminders
-Where it was added:
+Where it was added:In lib/screens/activity_reminders_screen.dart, using SharedPreferences to save reminder settings. The NotificationService also retrieves joined activities from the local SQLite database to schedule notifications.
 
-In lib/screens/activity_reminders_screen.dart, using SharedPreferences to save reminder settings. The NotificationService also retrieves joined activities from the local SQLite database to schedule notifications.
-
-Why it was chosen :Reminder settings should remain saved when users close or reopen the application. Local storage prevents users from having to configure their notification preferences every time they access the screen.
+Why it was chosen: Reminder settings should remain saved when users close or reopen the application. Local storage prevents users from having to configure their notification preferences every time they access the screen.
 
 ### Key-Value & Preferences
 
