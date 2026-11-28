@@ -298,6 +298,7 @@ Read operations prioritize locally available data so the interface can remain us
 **App Behavior (Kotlin):** `ApiFriendScheduleRepository` combines OkHttp's 10 MB disk cache (`only-if-cached, max-stale=86400` when offline) with a thread-safe in-memory `ConcurrentHashMap` fallback keyed by date. When `state.isOffline` is true, `FriendScheduleMatrixScreen` displays a `"Modo Offline"` badge and explanatory banner while `ScheduleConcurrencyEngine` keeps computing $N$-way intersections and duration filters locally on `Dispatchers.Default`. Analytics events (`matrix_viewed`, `create_plan`) are queued on disk by `Analytics.kt` and flushed later.
 
 **Demo Video:**
+https://github.com/user-attachments/assets/4f56a7d3-2a12-450d-9d9c-5991e96db8a2
 
 #### Scenario 2: Offline Enrollment History, Cancellation & Personal Agenda
 
@@ -593,5 +594,5 @@ The implementation was also verified through automated instrumentation tests in 
 
 As GitHub has a strict policy when uploading files larger than 10 MB to a wiki page, we decided to upload the video to YouTube to allow the evaluators to review the video easily. However, we also provide a download link to prove this video was not modified after the deadline:
 
-- See Ethics Video on YouTube:
-- Download Video:
+- [See Ethics Video in YouTube](https://youtu.be/xZyo4E4CTIU)
+- [Download Video](https://raw.githubusercontent.com/ISIS3510-202620-Team41/ISIS3510-202620-Team41-WIKI/main/EthicsVideo4-Team41%20Compressed.mp4)
