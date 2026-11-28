@@ -162,7 +162,7 @@ return ImageRequest.Builder(context)
 
 | BQ | Type | Analytics Engine Owner | Rationale |
 |---|---|---|---|
-| **BQ-11:** | | Sebastian | |
+| **BQ-11:** | 3 | Sebastian |Measures whether students engage with commercial deals more during the gaps between their classes than at other times. It is the question that prices advertising space: if a deal shown during a break is redeemed several times more often, the team can charge merchants more for that slot, and students receive offers when they can actually use them. |
 | **BQ-12:** What is the enrollment cancellation rate and average advance notice time before scheduled activities? (`cancellation_rate.py`) | Type 2 | Martin | Measures student enrollment reliability and how far in advance cancellations happen, enabling better reminder timing and capacity planning. |
 | **BQ-13:** How does consulting friend availability (`FriendScheduleMatrix`) impact group plan creation compared to direct browsing? (`friend_availability_impact.py`) | Type 3 | Tomas | Compares conversion rates and computes the Lift Factor between users who inspect shared friend schedules (`viewed` / `matrix_viewed`) and those who select plans directly. |
 | **BQ-14:** What multivariable combinations of free-time duration, location, and available friends drive successful plan creation? (`plan_creation_success.py`) | Type 5 | Juan Sebastian | Evaluates which contextual conditions lead to completed plan creation versus abandoned attempts (`plan_creation_attempted`). |
