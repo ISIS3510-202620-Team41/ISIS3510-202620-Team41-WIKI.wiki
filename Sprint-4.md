@@ -385,6 +385,10 @@ A local cache also avoids recalculating comparisons when the same activities and
 - Comparison calculations use compute() to execute the scoring workload separately from the UI thread.
 - Older asynchronous calculations are prevented from overwriting results belonging to a more recent selection.
 
+**Demo Video:**
+
+https://github.com/user-attachments/assets/a893f40f-bf29-49a0-9713-e2cb40289e4f
+
 #### Scenario 5: Offline My Joined Activities & Enrollment Synchronization
 **Where it was added:**
 - `lib/screens/my_joined_activities_screen.dart`
@@ -412,6 +416,10 @@ Local relational persistence keeps enrollment information available between appl
 - When connectivity returns, `PendingActionsSyncService` processes pending enrollment operations.
 - Once synchronization succeeds, the local enrollment state is updated to reflect the Backend response.
 - Recoverable synchronization failures preserve pending operations for subsequent retries.
+
+**Demo Video:**
+
+https://github.com/user-attachments/assets/85605485-4edb-4482-8b73-de58527fdcc4
 
 #### Scenario 6: Offline Profile Photo Storage & Avatar Synchronization
 **Where it was added:**
@@ -444,6 +452,9 @@ Persisting the selected image locally and maintaining a separate pending upload 
 - After a successful upload, the local avatar reference is updated with the remote URL and the completed pending operation is removed.
 - The application also supports exporting the locally available avatar to the device gallery.
 
+**Demo Video:**
+
+https://github.com/user-attachments/assets/0cefd37e-6cdc-4a20-8cf5-3edc244dc155
 
 ## Local Storage Strategies
 
