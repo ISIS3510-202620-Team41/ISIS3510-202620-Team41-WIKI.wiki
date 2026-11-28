@@ -302,7 +302,18 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 * **History Timestamps:** Records `enrolledAt` and `canceledAt` timestamps to preserve enrollment and cancellation history across application sessions.
 * **Safe Database Migrations:** Explicit schema migrations in `Migrations.kt` and `AppDatabase.kt` preserve existing user enrollments, cached activities, and queued actions across app updates.
 
+**Runtime Evidence — Enrollment Persistence:** Android Studio's Database Inspector shows the `user_enrollments` table storing confirmed enrollments, pending cancellations, and historical cancellations alongside their corresponding account identifiers and timestamps.
+
+<img width="1000" alt="Room enrollment states and cancellation history" src="https://github.com/user-attachments/assets/9a16be80-eeae-42a0-80f3-a1f69a5344a3" />
+
+
+**Runtime Evidence — Offline Action Queue:** The `pending_actions` table demonstrates how join, cancellation, and activity creation requests are persisted locally while awaiting synchronization with the backend.
+
+<img width="1000" alt="Room pending offline action queue" src="https://github.com/user-attachments/assets/e04ae4b6-73b6-4577-8936-47fc04de81dd" />
+
+
 **Related Issues:** [#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41), [#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42).
+
 
 **Flutter Implementation:**
 
