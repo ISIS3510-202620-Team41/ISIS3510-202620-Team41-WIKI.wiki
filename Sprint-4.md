@@ -89,9 +89,13 @@ return ImageRequest.Builder(context)
 
 **Runtime Verification:** Manual Logcat inspection confirmed that Step 1 initially loads the photograph from `DISK`, while Step 3 retrieves the decoded image from `MEMORY_CACHE`. This behavior was verified for both the original photograph and its replacement while the device was offline.
 
-**Profiling Evidence (Before):**
+**Profiling Evidence (Before):** Android Studio's Java/Kotlin Method Recording profiler recorded a total wall-clock time of 62.931 ms for `showActivityPhoto()`. The original implementation used synchronous `ImageView.setImageURI()`, with `decodeDrawable()` accounting for 59.307 ms of recorded execution time.
 
-**Profiling Evidence (After):**
+**Profiling Evidence (After):** Following the integration of Coil, the recorded total wall-clock time of `showActivityPhoto()` was 17.039 ms. Image loading is now delegated to Coil through asynchronous requests, reducing the synchronous workload on the main thread.
+
+The recordings show an observed reduction of 72.9% in aggregate method execution time. These measurements are not normalized per invocation and do not represent total asynchronous image-loading latency.
+
+Additional Logcat verification confirmed that previously decoded photographs are retrieved from `MEMORY_CACHE` when navigating between Steps 1 and 3, avoiding redundant image decoding on cache hits.
 
 **Related Issue:** [#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57).
 
