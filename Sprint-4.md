@@ -224,13 +224,108 @@ Supporting Code:
 **Profiling Evidence (After):**
 <img width="1600" height="546" alt="WhatsApp Image 2026-11-28 at 2 08 53 AM" src="https://github.com/user-attachments/assets/b21cca4a-7740-48b2-b03d-80fe2e9d2627" />
 
-**Where it was added:**
+### Reuse of Numeric Normalization Bounds (Juan Sebastián)
 
-**Why it was chosen (Rationale):**
+**Where it was added** 
+The micro-optimization was implemented in the activity comparison worker, which performs the numerical normalization of activities before calculating their final weighted scores. Which is located at `lib/services/activity_comparison_worker.dart`, where the optimization is located in the numerical normalization process, specifically in the handling of duration, price, distance and available capacity.
+
+**Why it was chosen (Rationale)**
+The original implementation recalculated the minimum and maximum values of each numerical criterion every time an activity was normalized.
+
+Since these values are shared by all activities in the same comparison, recalculating them for every activity introduces redundant operations.
+
+For a comparison involving 10 activities and 4 numerical criteria, the original implementation could perform up to 40 iterations to calculate minimum and maximum values, in addition to repeatedly creating temporary lists.
+
+The optimization calculates the minimum and maximum values only once per criterion and reuses them for every activity.
+
+This strategy was chosen because:
+
+- It reduces repeated iterations over the same numerical data.
+- It avoids repeatedly allocating temporary lists during normalization.
+- It preserves the existing normalization formula and scoring behavior.
+- It is isolated within the worker, without requiring changes to the UI, ViewModel or comparison service.
 
 **Implementation Details:**
+The optimization consists of three main changes.
+
+First, a private class was introduced to store the minimum and maximum values of a numerical criterion. Second, a helper function calculates these bounds in a single iteration over the available values. Finally, the worker calculates the bounds before iterating through the activities and reuses them during normalization.
+
+The optimization applies to the following criteria:
+
+- Duration: lower values are better.
+- Price: lower values are better.
+- Distance: lower values are better.
+- Available capacity: higher values are better.
+
+The normalization formula, weighted score calculation and final ranking remain unchanged.
 
 **Supporting Code:**
+
+**Before — recalculating bounds for every activity:**
+
+```dart
+// activity_comparison_worker.dart
+final available = values.whereType<double>().toList(growable: false);
+if (available.isEmpty) return null;
+
+final minimum = available.reduce(math.min);
+final maximum = available.reduce(math.max);
+```
+
+**After — calculate bounds once and reuse them**
+
+```dart
+// activity_comparison_worker.dart
+class _NumericBounds {
+  const _NumericBounds({
+    required this.minimum,
+    required this.maximum,
+  });
+
+  final double minimum;
+  final double maximum;
+}
+
+_NumericBounds? _calculateBounds(Iterable<double?> values) {
+  double? minimum;
+  double? maximum;
+
+  for (final value in values.whereType<double>()) {
+    minimum = minimum == null ? value : math.min(minimum, value);
+    maximum = maximum == null ? value : math.max(maximum, value);
+  }
+
+  if (minimum == null || maximum == null) return null;
+
+  return _NumericBounds(minimum: minimum, maximum: maximum);
+}
+
+// activity_comparison_worker.dart — calculate once per criterion
+final durationBounds = _calculateBounds(durations.values);
+final priceBounds = _calculateBounds(prices.values);
+final distanceBounds = _calculateBounds(distances.values);
+final capacityBounds = _calculateBounds(capacities.values);
+
+// activity_comparison_worker.dart — reuse precomputed bounds
+int? _normalizeNumeric(
+  _NumericBounds? bounds,
+  double? value, {
+  required bool lowerIsBetter,
+}) {
+  if (value == null || !value.isFinite || bounds == null) return null;
+
+  final minimum = bounds.minimum;
+  final maximum = bounds.maximum;
+
+  if (minimum == maximum) return 100;
+
+  final ratio = lowerIsBetter
+      ? (maximum - value) / (maximum - minimum)
+      : (value - minimum) / (maximum - minimum);
+
+  return (ratio.clamp(0.0, 1.0) * 100).round();
+}
+```
 
 **Profiling Evidence (Before):**
 
