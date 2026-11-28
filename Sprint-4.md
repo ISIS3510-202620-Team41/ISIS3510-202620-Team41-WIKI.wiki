@@ -219,8 +219,11 @@ Supporting Code:
 - AnimatedBuilder: Updates the grouped data when the ViewModel triggers a rebuild.
 
 **Profiling Evidence (Before):**
+<img width="1600" height="433" alt="WhatsApp Image 2026-11-28 at 1 59 13 AM" src="https://github.com/user-attachments/assets/1205afa8-c4bf-48a7-8179-c95e43ddae72" />
 
 **Profiling Evidence (After):**
+<img width="1600" height="546" alt="WhatsApp Image 2026-11-28 at 2 08 53 AM" src="https://github.com/user-attachments/assets/b21cca4a-7740-48b2-b03d-80fe2e9d2627" />
+
 **Where it was added:**
 
 **Why it was chosen (Rationale):**
