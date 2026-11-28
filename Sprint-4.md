@@ -131,7 +131,7 @@ Additional Logcat verification confirmed that previously decoded photographs are
 | Martin | Kotlin | Home / Recommendations (Enhanced) | Persistent enrollment states and offline enrollment actions, with pending synchronization indicators and account-scoped membership reconciliation. |
 | Sebastian | Kotlin | `CampusDealsActivity` (`CampusDealsScreen`) | Commercial campus deals and discount vouchers catalog with break-aware filtering and redemption. |
 | Juan Sebastian | Flutter | | |
-| Alejandra | Flutter | | |
+| Alejandra | Flutter |`CalendarScreen` `ActivityReminders`|Development of the CalendarScreen view, for viewing registered activities by date, and the ActivityRemindersScreen view, for configuring activity reminders and notifications. Both help users organize their plans. |
 
 ## Implemented Features
 
