@@ -102,6 +102,7 @@ The recordings show an observed reduction of 72.9% in aggregate method execution
 
 
 Additional Logcat verification confirmed that previously decoded photographs are retrieved from `MEMORY_CACHE` when navigating between Steps 1 and 3, avoiding redundant image decoding on cache hits.
+<img width="1917" height="600" alt="image" src="https://github.com/user-attachments/assets/50395e14-165e-4623-978f-807b945b56b3" />
 
 **Related Issue:** [#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57).
 
