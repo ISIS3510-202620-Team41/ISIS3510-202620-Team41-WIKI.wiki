@@ -156,11 +156,19 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 **Demo Video:**
 
 #### Scenario 2: Offline Enrollment History, Cancellation & Personal Agenda
-**Where it was added:**
 
-**Why it was chosen (Rationale):**
+**Where it was added:** In `MyActivitiesScreen.kt`, `PersonalAgendaScreen.kt`, `ActivityDetailActivity.kt`, `PendingActionRepository.kt`, `UserEnrollmentEntity.kt`, `UserEnrollmentDao.kt`, `AgendaViewModel.kt`, `AgendaCalendarExporter.kt`, `AgendaPreferencesStore.kt`, and `RecommendationsViewModel.kt` in Kotlin.
 
-**App Behavior (Kotlin):**
+**Why it was chosen (Rationale):** Students need to consult and manage their scheduled activities even when campus connectivity is unreliable. Losing internet access should not prevent them from checking their agenda, reviewing enrollment history, joining activities or cancelling existing enrollments.
+
+**App Behavior (Kotlin):** Enrollments are scoped per user account (`userId`) and persisted locally in Room across application restarts, with defensive response handling ensuring that missing or invalid membership payloads from the backend do not overwrite existing local enrollment history.
+
+* **Online:** Enrollment changes across Home/Recommendations, `ActivityDetailActivity` and `MyActivitiesScreen` synchronize with the backend and update the local Room database.
+* **Offline:** Users can consult stored enrollments, queue join or cancellation requests in the local `pending_actions` Room table via `PendingActionRepository`, and view pending synchronization indicators on affected activities.
+* **Reconnection:** WorkManager (`SyncWorker`) automatically processes queued operations once connectivity returns. Confirmed joins clear their pending status, while confirmed cancellations move into the enrollment history.
+* **Personal Agenda:** `PersonalAgendaScreen` runs offline against locally stored Room data, allowing users to navigate months, inspect scheduled activities, filter pending enrollments, restore their selected calendar date, and export confirmed enrollments as an `.ics` file without internet access. Agenda preferences are persisted per account using Preferences DataStore.
+
+**Related Issues:** [#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41), [#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42), [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 **App Behavior (Flutter):**
 
