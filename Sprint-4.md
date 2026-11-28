@@ -454,6 +454,16 @@ Persisting the selected image locally and maintaining a separate pending upload 
 
 **Flutter Implementation:**
 
+Where it was added:In lib/screens/calendar_screen.dart, through LocalDatabaseFacade and JoinedActivitiesViewModel. Activity information is stored in the local SQLite database through JoinedActivitiesRepository.
+
+Why it was chosen:the calendar needs to preserve access to previously loaded activities so students can consult their schedules even when offline. SQLite provides persistent local storage, allowing activity information to remain available between application sessions.
+ActivityReminders
+Where it was added:
+
+In lib/screens/activity_reminders_screen.dart, using SharedPreferences to save reminder settings. The NotificationService also retrieves joined activities from the local SQLite database to schedule notifications.
+
+Why it was chosen :Reminder settings should remain saved when users close or reopen the application. Local storage prevents users from having to configure their notification preferences every time they access the screen.
+
 ### Key-Value & Preferences
 
 **Where it was added:** In `AgendaPreferencesStore.kt`, `AgendaViewModel.kt`, and `PersonalAgendaScreen.kt` in Kotlin.
@@ -469,6 +479,16 @@ Persisting the selected image locally and maintaining a separate pending upload 
 **Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 **Flutter Implementation:**
+Where it was added:In lib/screens/calendar_screen.dart, using the SharedPreferences package to store the user's calendar preferences through the keys calendar_remember_selected_date and calendar_selected_date.
+
+Why it was chosen :Users may want to return to the same date they were previously consulting. Saving the selected date and the preference to remember it provides a more consistent experience when reopening the calendar.
+ActivityReminders
+Where it was added:In lib/screens/activity_reminders_screen.dart, using SharedPreferences to store the following Boolean preferences:
+- activity_reminders_enabled
+- reminder_one_day
+- reminder_one_hour
+- reminder_fifteen_minutes
+Why it was chosen :Users have different preferences regarding when they want to receive activity notifications. Key-value storage provides a simple way to save these settings locally and restore them when the application is reopened.
 
 ### Local Files — Calendar Export
 
