@@ -122,7 +122,7 @@ Additional Logcat verification confirmed that previously decoded photographs are
 
 ### Kotlin — Three-Level Catalog Reads & Allocation-Free Cache Sizing (Sebastián)
 
-**Where it was added:** In DealRepository.kt (catalogSnapshot), cache/DealsMemoryCache.kt, and CampusDealsActivity.kt (LazyColumn).
+**Where it was added:** In `DealRepository.kt (catalogSnapshot)`, `cache/DealsMemoryCache.kt`, and `CampusDealsActivity.kt` (LazyColumn).
 
 **Why it was chosen (Rationale):** Every entry into CampusDeals re-read the whole deals table from SQLite, even when the user had just left that same screen — a disk round trip on the critical path of a screen users open several times per session. Two secondary costs compounded it: a LinkedHashMap sized to its own entry cap rehashes at 75 % occupancy, exactly when the cache starts being useful; and a LazyColumn without stable keys rebuilds every card when the list is filtered by category.
 
@@ -172,9 +172,11 @@ Automated verification: DealRepositoryCacheTest instruments the DAO and counts d
 **View in the app:**
 
 Before:
+
 <img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/a5842986-cb1e-429a-829d-fa58c5885819" />
 
 After:
+
 <img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/058cb1a6-96b8-43b8-861f-d17f86eead2f" />
 
 
