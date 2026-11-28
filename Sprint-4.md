@@ -237,11 +237,34 @@ File generation executes asynchronously on `Dispatchers.IO` to avoid blocking th
 ## Multi-Threading Strategies
 
 ### Android Kotlin (Coroutines, Dispatchers & WorkManager)
+
+#### Schedule Intersection Engine (Tomás)
+
 **Where it was added:** In `FriendScheduleModels.kt` (`ScheduleConcurrencyEngine`) and `FriendScheduleViewModel.kt` in Kotlin.
 
 **Why it was chosen (Rationale):** Computing $N$-way schedule intersections across multiple friends (including $N-1$ partial overlap subsets) involves iterative interval parsing, sorting, merging, and scanning that must stay off the `Main` thread to preserve 60 FPS scrolling.
 
 **Implementation Details:** `FriendScheduleViewModel` launches network fetches inside `viewModelScope.launch`, then `ScheduleConcurrencyEngine.computeMatrix` explicitly switches to the CPU worker pool via `withContext(Dispatchers.Default)`. Inside `coroutineScope`, participant interval parsing/merging and $N-1$ partial overlap evaluations run in parallel using `async` and `awaitAll`, reporting elapsed execution time (`executionTimeMs`) and available CPU cores (`activeThreads`).
+
+#### Concurrent Thumbnail Prefetching (Martin)
+
+**Where it was added:** In `ActivityThumbnailPrefetcher.kt`, `App.kt`, and `MainActivity.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Activity cards display remote thumbnails that should be prefetched for smooth scrolling and offline availability without blocking the `Main` thread or creating unbounded simultaneous downloads.
+
+**Implementation Details:** `ActivityThumbnailPrefetcher` uses Kotlin coroutines with bounded concurrency, limiting execution to three simultaneous image requests. This allows thumbnails to download concurrently while limiting network and resource pressure. Prefetching is lifecycle-aware, allowing outstanding requests to be canceled when the associated scope is canceled. Downloaded images populate Coil's shared disk cache, allowing cached thumbnails to be reused without additional network requests, including while offline.
+
+**Related Issue:** [#48](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/48).
+
+#### Background Calendar File Generation (Martin)
+
+**Where it was added:** In `AgendaCalendarExporter.kt`, `MainActivity.kt`, and `PersonalAgendaScreen.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Serializing scheduled enrollments and writing `.ics` files involves disk I/O that should execute off the `Main` thread to maintain UI responsiveness.
+
+**Implementation Details:** Unlike the concurrent multi-request execution used for thumbnail prefetching, calendar export relies on sequential background execution. `AgendaCalendarExporter` switches to `Dispatchers.IO` via `withContext(Dispatchers.IO)` to perform file serialization and private-storage writes off the UI thread before returning control to launch Android's native share sheet.
+
+**Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 ### Flutter (Isolates, Streams & Async/Await)
 **Where it was added:**
