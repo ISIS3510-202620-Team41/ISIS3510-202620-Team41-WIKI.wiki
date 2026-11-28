@@ -276,29 +276,79 @@ File generation executes asynchronously on `Dispatchers.IO` to avoid blocking th
 ## Caching Strategies
 
 ### In-Memory Cache (RAM)
+
+#### Friend Schedule Cache (Tomás)
+
 **Where it was added:** In `FriendScheduleRepository.kt` (`ConcurrentHashMap` keyed by date and synchronized friend list) in Kotlin.
 
-**Why it was chosen (Rationale):** Toggling friend selection chips or switching back between previously loaded dates should recompute the shared matrix in under 1 millisecond without repeating network requests.
+**Why it was chosen (Rationale):** Toggling friend selection chips or switching back between previously loaded dates should allow the shared matrix to be recomputed without repeating network requests.
 
-**Implementation Details (Kotlin):** `ApiFriendScheduleRepository` stores fetched friend schedules and personal free slots inside thread-safe `ConcurrentHashMap<String, ...>` structures indexed by ISO date (`yyyy-MM-dd`), alongside a synchronized `cachedFriends` list.
+**Implementation Details (Kotlin):** `ApiFriendScheduleRepository` stores fetched friend schedules and personal free slots inside thread-safe `ConcurrentHashMap` structures indexed by ISO date (`yyyy-MM-dd`), alongside a synchronized `cachedFriends` list.
+
+#### Personal Agenda LRU Cache (Martin)
+
+**Where it was added:** In `AgendaMemoryCache.kt`, `AgendaViewModel.kt`, and `PersonalAgendaScreen.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Navigating between calendar months repeatedly requires filtering, grouping, and sorting enrollment records. Caching previously processed months avoids redundant computations while maintaining bounded memory consumption.
+
+**Implementation Details (Kotlin):** `AgendaMemoryCache` implements a bounded Least Recently Used (LRU) cache that stores up to three processed calendar months.
+
+* **Cache Hit:** Previously processed monthly data is reused, updating its access recency.
+* **Cache Miss:** Monthly data is processed from locally available enrollment records and inserted into the cache.
+* **Eviction:** When capacity is exceeded, the least recently accessed month is removed.
+* **Invalidation:** Changes to enrollments, the active account, pending-enrollment visibility, or the device's time zone invalidate affected cached data to prevent stale information.
+
+Room remains the persistent source of truth, while the LRU cache provides temporary access to processed calendar data in RAM.
+
+Cache hits, misses, evictions, and invalidations were verified through automated tests and manual Logcat inspection.
+
+**Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 **Implementation Details (Flutter):**
 
 ### Image Cache (RAM & Disk)
-**Where it was added:**
 
-**Why it was chosen (Rationale):**
+#### Offline Activity Thumbnail Caching (Martin)
 
-**Implementation Details (Kotlin):**
+**Where it was added:** In `ActivityThumbnailPrefetcher.kt`, `App.kt`, `MainActivity.kt`, and `MyActivitiesScreen.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** Students should be able to recognize previously loaded activities through their photographs even when internet connectivity is unavailable. Caching thumbnails also reduces redundant network requests and improves loading responsiveness.
+
+**Implementation Details (Kotlin):** `ActivityThumbnailPrefetcher` proactively loads remote activity thumbnails using Coil and bounded coroutine concurrency, allowing up to three simultaneous image requests.
+
+The prefetcher and `MyActivitiesScreen` reuse Coil's shared image cache. Previously downloaded thumbnails can therefore be retrieved from disk without requiring an active internet connection, provided they remain cached. Missing images degrade gracefully to placeholders.
+
+**Related Issue:** [#48](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/48).
+
+#### Activity Creation Photo Preview Cache (Martin)
+
+**Where it was added:** In `ActivityPhotoPreview.kt`, `CreateActivityStep1Activity.kt`, and `CreateActivityStep3Activity.kt` in Kotlin.
+
+**Why it was chosen (Rationale):** During activity creation, the same photograph is displayed across multiple steps. Repeatedly decoding the original image introduces unnecessary CPU work and memory allocations.
+
+**Implementation Details (Kotlin):** `ActivityPhotoPreview` centralizes photo preview loading through Coil, using consistent preview dimensions and cache keys across Steps 1 and 3 of the activity creation flow.
+
+* **Initial Load:** The photograph is loaded from local disk and its decoded preview is stored in Coil's memory cache.
+* **Cache Reuse:** Step 3 retrieves the previously decoded preview from memory instead of decoding the original file again.
+* **Photo Replacement:** Replacing the photograph displays the new image without reusing stale cached content.
+* **Offline Availability:** Photographs are stored locally, allowing previews to function without network connectivity.
+
+Manual verification in Logcat confirmed `DISK` as the initial image source in Step 1 and `MEMORY_CACHE` as the image source in Step 3, for both the original and replacement photographs.
+
+The implementation was also verified through automated instrumentation tests in `ActivityPhotoPreviewTest.kt`.
+
+**Related Issue:** [#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57).
 
 **Implementation Details (Flutter):**
 
+
 ### HTTP Network Cache
-**Where it was added:** In `ApiClient.kt` (OkHttp 10 MB disk cache and `cacheInterceptor`) for `/api/friends`, `/api/friends/schedules`, `/api/schedules/me/gaps`, and `/api/deals` (`DealController` `Cache-Control: public, max-age=300`) in Kotlin.
 
-**Why it was chosen (Rationale):** Persisting GET API payloads on disk saves mobile data during repeated queries and ensures previously fetched friend schedules, personal free slots, and campus deals remain accessible across connectivity drops (`only-if-cached, max-stale=86400`).
+**Where it was added:** In `ApiClient.kt` (OkHttp 10 MB disk cache and `cacheInterceptor`) for `/api/friends`, `/api/friends/schedules`, `/api/schedules/me/gaps`, and `/api/deals` (`DealController`, `Cache-Control: public, max-age=300`) in Kotlin.
 
-**Implementation Details (Kotlin):** Reuses the centralized 10 MB OkHttp disk cache and offline interceptor in `ApiClient.kt` so previously fetched friend schedules, personal free slots, and campus deals remain accessible across connectivity drops.
+**Why it was chosen (Rationale):** Persisting GET API payloads on disk saves mobile data during repeated queries and allows previously fetched friend schedules, personal free slots, and campus deals to remain accessible across connectivity drops (`only-if-cached, max-stale=86400`), provided valid cached responses are available.
+
+**Implementation Details (Kotlin):** Reuses the centralized 10 MB OkHttp disk cache and offline interceptor in `ApiClient.kt` so previously fetched friend schedules, personal free slots, and campus deals can remain accessible across connectivity drops.
 
 **Implementation Details (Flutter):**
 
