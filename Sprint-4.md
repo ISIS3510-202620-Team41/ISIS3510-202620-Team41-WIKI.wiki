@@ -177,7 +177,8 @@ Profiling Evidence (After):
 | Martin | Kotlin | `ActivityDetailActivity` (Enhanced) | Extended activity details with offline enrollment cancellation, persistent enrollment states, and synchronization upon reconnection. |
 | Martin | Kotlin | Home / Recommendations (Enhanced) | Persistent enrollment states and offline enrollment actions, with pending synchronization indicators and account-scoped membership reconciliation. |
 | Sebastian | Kotlin | `CampusDealsActivity` (`CampusDealsScreen`) | Commercial campus deals and discount vouchers catalog with break-aware filtering and redemption. |
-| Juan Sebastian | Flutter | | |
+| Juan Sebastian | Flutter | `ActivityComparisonScreen` | Activity comparison workspace supporting 2–10 activities, six configurable comparison criteria, weighted scoring, explainable rankings, concurrent computation, cached results, and offline comparison using locally available activity data. |
+| Juan Sebastian | Flutter | `MyJoinedActivitiesScreen` | Account-scoped joined activities management with locally persisted enrollment records, confirmed and pending enrollment states, offline JOIN/LEAVE actions, synchronization indicators, and reconciliation with the backend. |
 | Alejandra | Flutter |`CalendarScreen` `ActivityReminders`|Development of the CalendarScreen view, for viewing registered activities by date, and the ActivityRemindersScreen view, for configuring activity reminders and notifications. Both help users organize their plans. |
 
 ## Implemented Features
