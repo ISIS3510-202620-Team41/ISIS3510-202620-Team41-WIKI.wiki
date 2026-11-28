@@ -356,6 +356,8 @@ The screen always reads from Room, never from the network, so it renders instant
 
 **Demo Video:**
 
+
+
 #### Scenario 4: Offline Activity Comparison Workspace
 **Where it was added:**
 - `lib/screens/activity_comparison_screen.dart`
