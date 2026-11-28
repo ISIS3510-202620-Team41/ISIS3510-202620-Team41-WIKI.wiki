@@ -298,6 +298,7 @@ Read operations prioritize locally available data so the interface can remain us
 **App Behavior (Kotlin):** `ApiFriendScheduleRepository` combines OkHttp's 10 MB disk cache (`only-if-cached, max-stale=86400` when offline) with a thread-safe in-memory `ConcurrentHashMap` fallback keyed by date. When `state.isOffline` is true, `FriendScheduleMatrixScreen` displays a `"Modo Offline"` badge and explanatory banner while `ScheduleConcurrencyEngine` keeps computing $N$-way intersections and duration filters locally on `Dispatchers.Default`. Analytics events (`matrix_viewed`, `create_plan`) are queued on disk by `Analytics.kt` and flushed later.
 
 **Demo Video:**
+
 https://github.com/user-attachments/assets/4f56a7d3-2a12-450d-9d9c-5991e96db8a2
 
 #### Scenario 2: Offline Enrollment History, Cancellation & Personal Agenda
