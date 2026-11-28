@@ -89,7 +89,10 @@ val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
 | Teammate | Platform | View | Description |
 |---|---|---|---|
 | Tomas | Kotlin | `FriendScheduleMatrixScreen` (`FriendScheduleMatrixActivity.kt`) | Interactive multi-friend schedule intersection matrix with date chips, friend multi-select chips, CPU performance badge, shared/partial gap cards, and daytime timeline matrix. |
-| Martin | Kotlin | `MyActivitiesScreen` / `PersonalAgendaScreen` | Enrollment history (`Upcoming`, `Past`, `Created`) with offline cancellation and personal monthly agenda with calendar export. |
+| Martin | Kotlin | `MyActivitiesScreen` | Account-scoped enrollment management with confirmed and pending enrollments, offline cancellation, cancellation history, and cached activity thumbnails. |
+| Martin | Kotlin | `PersonalAgendaScreen` | Offline monthly calendar with daily activity listings, enrollment status indicators, persistent preferences, LRU caching, and `.ics` calendar export. |
+| Martin | Kotlin | `ActivityDetailActivity` (Enhanced) | Extended activity details with offline enrollment cancellation, persistent enrollment states, and synchronization upon reconnection. |
+| Martin | Kotlin | Home / Recommendations (Enhanced) | Persistent enrollment states and offline enrollment actions, with pending synchronization indicators and account-scoped membership reconciliation. |
 | Sebastian | Kotlin | `CampusDealsActivity` (`CampusDealsScreen`) | Commercial campus deals and discount vouchers catalog with break-aware filtering and redemption. |
 | Juan Sebastian | Flutter | | |
 | Alejandra | Flutter | | |
@@ -122,9 +125,12 @@ val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
 | Feature | Kotlin Owner | Flutter Owner | Backend Owner |
 |---|---|---|---|
 | Shared Friend Schedule Matrix & Concurrent $N$-Way Gap Intersection Engine | Tomas | | Tomas (`/api/friends/schedules`) |
-| Enrollment History, Offline Cancellation Queue & Personal Agenda (`MyActivities` / `PersonalAgenda`) | Martin | | |
+| Account-Scoped Room Enrollment Persistence & Offline Enrollment Action Queue ([#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41)) | Martin | | |
+| My Activities, Enrollment History & Offline Cancellation ([#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42)) | Martin | | |
+| Concurrent Thumbnail Prefetching & Offline Coil Disk Caching ([#48](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/48)) | Martin | | |
+| Personal Offline Agenda, Preferences DataStore, Calendar File Export & Bounded LRU Cache ([#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51)) | Martin | | |
+| Coil Memory Caching for Activity Creation Photo Previews ([#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57)) | Martin | | |
 | Commercial Campus Deals Catalog, Break Detection & Deal Caching (`CampusDeals` / `DealsMemoryCache`) | Sebastian | | |
-| Concurrent Offline Thumbnail Prefetching & Local Storage Capacity/Cleanup Checks | Martin | | |
 
 ## BQ Questions
 
