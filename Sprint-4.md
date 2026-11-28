@@ -486,13 +486,9 @@ https://github.com/user-attachments/assets/0cefd37e-6cdc-4a20-8cf5-3edc244dc155
 
 **Flutter Implementation:**
 
-Where it was added: In lib/screens/calendar_screen.dart, through LocalDatabaseFacade and JoinedActivitiesViewModel. Activity information is stored in the local SQLite database through JoinedActivitiesRepository.
+Where it was added: In lib/screens/calendar_screen.dart, using LocalDatabaseFacade, JoinedActivitiesViewModel, and JoinedActivitiesRepository to retrieve activity and enrollment information from the local SQLite database. Additionally, lib/screens/activity_reminders_screen.dart uses SharedPreferences to persist reminder settings, while NotificationService retrieves joined activities from SQLite to schedule notifications.
 
-Why it was chosen:the calendar needs to preserve access to previously loaded activities so students can consult their schedules even when offline. SQLite provides persistent local storage, allowing activity information to remain available between application sessions.
-ActivityReminders
-Where it was added:In lib/screens/activity_reminders_screen.dart, using SharedPreferences to save reminder settings. The NotificationService also retrieves joined activities from the local SQLite database to schedule notifications.
-
-Why it was chosen: Reminder settings should remain saved when users close or reopen the application. Local storage prevents users from having to configure their notification preferences every time they access the screen.
+Why it was chosen (Rationale): SQLite provides persistent local storage for joined activities, allowing students to access their previously loaded schedules even when offline. This also enables the notification service to retrieve locally stored activities when scheduling reminders. SharedPreferences is used separately to preserve reminder settings across application sessions.
 
 ### Key-Value & Preferences
 
