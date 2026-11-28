@@ -18,6 +18,10 @@ Our analytics pipeline confirms how both user value and monetization goals are v
 
 **Collected Data Summary:**
 
+Production telemetry collected from the deployed Analytics Engine (`GET /metrics/summary` on `2026-11-28`, UTC-5 Bogotá) validates both core user demand and monetization hypotheses while pinpointing clear optimization targets. Across `67` recorded activity selections, overall demand is led by `DEPORTES` and concentrates in the morning window (`06:00–12:00`, `35` selections with `16` in `DEPORTES` and `14` in `CULTURA`), while afternoon gaps (`14:00–18:00`, `14` selections) shift toward `CULTURA` (`64.3%`). Segmenting by free gap duration (`categoryByFreeTime`), longer breaks of `120+` minutes generate the majority of selections (`43` of `57` timed selections, led by `DEPORTES` at `48.8%` and `CULTURA` at `34.9%`), whereas `0–30` minute breaks lean toward `CULTURA` (`60.0%`), giving local campus partners actionable time-slot and duration targeting. Regarding recommendation relevance, `50.7%` (`34/67`) of selections fit strictly inside the user's available gap (`ENTRETENIMIENTO` at `85.7%`, `CULTURA` at `51.9%`, while `DEPORTES` overflows in `59.4%` of selections), achieving a `13.9%` selection rate across `410` shown recommendations (`timeToSelect` median `p50 = 4.32 s`, `average = 26.7 s`, with `61.8%` decided in `0–10 s`).
+
+On runtime quality and adoption, `cold_start` loading times (`174` samples) reach a median of `487 ms` (well under the `1,000 ms` target) despite tail outliers pulling the mean to `2,510.6 ms` (`p95 = 9,065 ms`), and recommendation latency stays close to `1 s` across network tiers (`940.4 ms` on `good`, `1,204.8 ms` on `fair`, and `1,219.3 ms` on `poor`). Overall app reliability stands at `6.59%` crash rate across `956` views (`63` crashes), heavily skewed by legacy Flutter errors in `Profile` (`20.26%`, `46/227`) and `ActivityPlace` (`13.79%`, `4/29`) while `Home` (`2.26%`), `Activities` (`0.61%`), `ActivityDetail` (`0.0%`), `Login` (`0.0%`), and `Register` (`0.0%`) remain stable and `FriendAvailability` records `4.72%` (`6/127`). Finally, over the trailing 7-day window (`6` active users), `50.0%` (`3/6`) opened `FriendAvailability`, though newly instrumented end-to-end conversion funnels (`friendAvailabilityImpact`: `0` plans after consulting availability vs `13` direct plans, `cancellationRate`: `0/0`, `dealBreakFunnel`: `0` break voucher events) and `14` screens/features below the `40%` `featureAdoption` threshold still reflect the fresh rollout of Sprint 4 tracking endpoints rather than mature steady-state usage.
+
 ## Micro-Optimization Strategies
 
 ### Kotlin — Primitive Time Arithmetic & Compose Recomposition Control (Tomás)
@@ -54,9 +58,13 @@ val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
 }
 ```
 
-**Profiling Evidence (Before):**
+**Profiling Evidence (Before):** Running an unoptimized build (`OffsetDateTime` / `ZonedDateTime` parsing and intersection inside nested loops, direct list filtering in Compose without `derivedStateOf`, and `LazyColumn` items without `key`) across ~40 seconds of switching dates, toggling friends, and filtering gaps in `FriendScheduleMatrixActivity` produced heavy JVM heap churn and redundant UI work. Android Studio's Memory Profiler (`Track Memory Consumption`) recorded **`1,159,055` heap allocations**, **`663,762` deallocations**, **`378 MB` total memory (`25.8 MB` Java heap)**, and **7 Garbage Collector sweeps**, while `Layout Inspector` counted **`55` recompositions** on `FriendScheduleMatrixScreen`, **`55` recompositions** on `LazyColumn`, and **`17` recompositions** on `ConcurrencyMetricBadge`.
 
-**Profiling Evidence (After):**
+<!-- Insertar aqui las 2 imagenes Before: Memory Profiler y Layout Inspector -->
+
+**Profiling Evidence (After):** With primitive minute arithmetic (`TimeInterval.parseIsoToMinutes`), `remember` + `derivedStateOf`, and deterministic `LazyColumn` keys enabled under the exact same interaction flow, heap allocations dropped by **60.9%** to **`453,719`**, deallocations fell by **98.3%** to **`10,953`**, Java heap footprint decreased by **19.8%** (`314.6 MB` total / **`20.7 MB` Java heap**), and GC events dropped from **7 to 3** (**-57.1%**). In `Layout Inspector`, recompositions decreased by **56.4%** on `FriendScheduleMatrixScreen` (**`55 -> 24`**), **67.3%** on `LazyColumn` (**`55 -> 18`**, with `6` skipped), and **76.5%** on `ConcurrencyMetricBadge` (**`17 -> 4`**, with `20` skipped).
+
+<!-- Insertar aqui las 2 imagenes After: Memory Profiler y Layout Inspector -->
 
 ### Kotlin — Image Decoding Optimization through Coil (Martin)
 
