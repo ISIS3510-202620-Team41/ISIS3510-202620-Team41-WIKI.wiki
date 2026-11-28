@@ -152,10 +152,13 @@ items(state.deals, key = { it.id }) { deal ->
 Automated verification: DealRepositoryCacheTest instruments the DAO and counts disk reads — two consecutive queries cost one read, ten queries still cost one. Disabling the cache lookup turns three tests red, which is what proves the test measures the optimisation and not something else.
 
 **Profiling Evidence (Before):**
-**Profiling Evidence (After): **
 
-**Issue: ** 43
-**PR:** 55
+**Profiling Evidence (After):**
+
+**Related Issue:** #43
+
+**Pull Request:** #55
+
 ### Flutter — Micro-Optimizations
 **Where it was added:**
 
