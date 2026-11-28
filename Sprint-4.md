@@ -346,10 +346,13 @@ https://github.com/user-attachments/assets/a434d076-5eae-4833-b2b0-88f3300d5009
 
 #### Scenario 3: Offline Campus Deals & Deal Redemption
 **Where it was added:**
+In `CampusDealsActivity.kt`, `DealsViewModel.kt`, `DealRepository.kt`, `DealEntity.kt`, `DealDao.kt`, `Migrations.kt` (MIGRATION_5_6), `PendingAction.kt` (REDEEM_DEAL, RedeemDealPayload), `PendingActionRepository.kt`, and `SyncWorker.kt` in Kotlin.
 
 **Why it was chosen (Rationale):**
+A coupon is redeemed standing at a merchant's counter, phone in hand and often with no signal inside the building. That is precisely the moment the network fails and precisely the moment the data has to be there. A catalogue that only exists while online is useless for what the user actually needs it for.
 
 **App Behavior (Kotlin):**
+The screen always reads from Room, never from the network, so it renders instantly and works the same with or without connectivity; the repository refreshes that table separately when there is a connection. Offline, the catalogue still shows with an amber banner, and redeeming is queued in pending_actions before the screen updates — the other way round, a crash in between would leave a "redeemed" badge with nothing to send. The queued action's id is built from the user and the deal, so repeated taps never produce two redemptions, and the backend returns the same code if one arrives twice. When connectivity returns, SyncWorker delivers it and turns the badge green; the context of the student's free time travels inside the saved action instead of being recalculated on arrival, since a redemption made between classes may be delivered hours later and would otherwise record the wrong moment.
 
 **Demo Video:**
 
