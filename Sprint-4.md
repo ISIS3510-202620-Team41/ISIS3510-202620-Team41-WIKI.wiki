@@ -58,18 +58,44 @@ val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
 
 **Profiling Evidence (After):**
 
-### Kotlin — Other Micro-Optimizations
-**Where it was added:**
+### Kotlin — Image Decoding Optimization through Coil (Martin)
 
-**Why it was chosen (Rationale):**
+**Where it was added:** In `ActivityPhotoPreview.kt`, `CreateActivityStep1Activity.kt`, and `CreateActivityStep3Activity.kt` in Kotlin.
 
-**Implementation Details:**
+**Why it was chosen (Rationale):** During the activity creation flow, the same photograph is displayed across multiple steps. Repeatedly decoding the original image consumes unnecessary CPU resources and generates redundant bitmap allocations. Reusing previously decoded images reduces processing overhead and improves responsiveness when navigating between screens.
+
+**Implementation Details:** `ActivityPhotoPreview` centralizes image loading through Coil's shared image loader. Steps 1 and 3 use consistent preview dimensions and memory cache keys, allowing Coil to reuse the previously decoded bitmap instead of decoding the original photograph again.
+
+Each photograph is stored with a unique UUID-based file path, ensuring that replacing a photograph generates a different cache key and prevents stale previews. Coil's disk and network caching are explicitly disabled for these requests because the original photograph is already persisted in local storage.
+
+This optimization reduces redundant image decoding while preserving the offline functionality of the activity creation flow.
 
 **Supporting Code:**
+
+```kotlin
+// ActivityPhotoPreview.kt
+return ImageRequest.Builder(context)
+    .data(photo)
+    // Each capture has a new UUID path, so retakes never reuse the previous bitmap.
+    .memoryCacheKey("activity-photo-preview:${photo.absolutePath}")
+    .memoryCachePolicy(CachePolicy.ENABLED)
+    // The original is already stored locally for the upload queue.
+    .diskCachePolicy(CachePolicy.DISABLED)
+    .networkCachePolicy(CachePolicy.DISABLED)
+    .size(width, height)
+    .scale(Scale.FILL)
+}
+```
+
+**Runtime Verification:** Manual Logcat inspection confirmed that Step 1 initially loads the photograph from `DISK`, while Step 3 retrieves the decoded image from `MEMORY_CACHE`. This behavior was verified for both the original photograph and its replacement while the device was offline.
 
 **Profiling Evidence (Before):**
 
 **Profiling Evidence (After):**
+
+**Related Issue:** [#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57).
+
+**Pull Request:** [#59](https://github.com/ISIS3510-202620-Team41/Kotlin-main/pull/59).
 
 ### Flutter — Micro-Optimizations
 **Where it was added:**
