@@ -167,6 +167,31 @@ Automated verification: DealRepositoryCacheTest instruments the DAO and counts d
 **Pull Request:** #55
 
 ### Flutter — Micro-Optimizations
+Where it was added:
+
+In calendar_screen.dart, within the _CalendarScreenState class, specifically in the activity filtering and calendar rendering logic.
+
+Why it was chosen (Rationale):
+
+The calendar repeatedly searched through the complete activity list to identify which activities belonged to the selected date and which days should display activity indicators. This caused unnecessary iterations and repeated date parsing whenever the screen was rebuilt. The optimization was introduced to reduce redundant processing and improve calendar rendering performance.
+
+Implementation Details:
+
+A date-based grouping strategy was implemented using a Map<DateTime, List<JoinedActivityRecord>>. Activities are now grouped by their local calendar date, allowing the application to retrieve activities for a selected day and check whether a date contains activities through direct map lookups.
+
+The grouped structure is recalculated only when the activity list changes or the pending-enrollment filter is modified. Activities are also sorted within each date group.
+
+This replaces repeated full-list filtering and searching with a single grouping operation followed by efficient date lookups.
+
+Supporting Code:
+- _rebuildActivitiesByDay(): Groups activities by date and applies the enrollment filters.
+- _activitiesForSelectedDay(): Retrieves activities for the selected date using the map.
+- _hasActivity(): Checks whether a date contains activities using containsKey().
+- AnimatedBuilder: Updates the grouped data when the ViewModel triggers a rebuild.
+
+**Profiling Evidence (Before):**
+
+**Profiling Evidence (After):**
 **Where it was added:**
 
 **Why it was chosen (Rationale):**
