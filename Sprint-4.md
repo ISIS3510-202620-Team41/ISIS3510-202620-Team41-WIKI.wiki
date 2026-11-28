@@ -286,7 +286,7 @@ Supporting Code:
 | Commercial Campus Deals Catalog, Break Detection & Deal Caching (`CampusDeals` / `DealsMemoryCache`) | Sebastian | | Sebastian (`/api/deals`)|
 | Activity Comparison Workspace & Concurrent Comparison Processing | | Juan Sebastián | |
 | Joined Activities Bounded LRU Memory Cache (Flutter)| | Juan Sebastián | |
-| Profile Photo Local Persistence, Offline Upload Queue & Avatar Synchronization | | Juan Sebastián | |
+| Profile Photo Local Persistence, Offline Upload Queue & Avatar Synchronization | Sebastian| Juan Sebastián | |
 | Activity Comparison Workspace & Concurrent Comparison Processing | | Juan Sebastián | Juan Sebastian (GET /api/activities/nearby) |
 
 ## BQ Questions
