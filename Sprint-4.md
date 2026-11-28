@@ -329,7 +329,19 @@ int? _normalizeNumeric(
 
 **Profiling Evidence (Before):**
 
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/c7a42377-1de3-4508-84d2-95668a3f7980" />
+<img width="1000" height="287" alt="image" src="https://github.com/user-attachments/assets/22d29a09-ab8a-4c52-a929-ac8c69b4a8ab" />
+<img width="1000" height="294" alt="image" src="https://github.com/user-attachments/assets/b6d8da2f-b7b5-43c0-83b6-540377268e7a" />
+<img width="1000" height="305" alt="image" src="https://github.com/user-attachments/assets/eacb1ee8-fd17-42b2-b854-f90ecae5efe0" />
+
+
 **Profiling Evidence (After):**
+
+<img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/c8201309-ba85-4a1e-b8e7-80ad0c113551" />
+<img width="1000" height="245" alt="image" src="https://github.com/user-attachments/assets/b4f18812-cbe5-4e98-ade7-bb49b4313a62" />
+<img width="1000" height="266" alt="image" src="https://github.com/user-attachments/assets/67b51213-02ba-4c31-a4eb-8d8b478af0c6" />
+<img width="1000" height="240" alt="image" src="https://github.com/user-attachments/assets/f709666e-148a-48a7-8b0d-c2b9a8980dda" />
+
 
 ## New Views (Sprint 4)
 
