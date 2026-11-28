@@ -169,15 +169,25 @@ items(state.deals, key = { it.id }) { deal ->
 ```
 Automated verification: DealRepositoryCacheTest instruments the DAO and counts disk reads — two consecutive queries cost one read, ten queries still cost one. Disabling the cache lookup turns three tests red, which is what proves the test measures the optimisation and not something else.
 
+**View in the app:**
+
+Before:
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/a5842986-cb1e-429a-829d-fa58c5885819" />
+
+After:
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/058cb1a6-96b8-43b8-861f-d17f86eead2f" />
+
+
 **Profiling Evidence (Before):**
 Android Studio Profiler, Track Memory Consumption (Java/Kotlin Allocations). Time range of the first catalogue load, filtered by DealEntity: 21 allocations, 11 live instances — the entities are built from SQLite on every entry.
 
 <img width="921" height="308" alt="image" src="https://github.com/user-attachments/assets/0b5c12a2-9bda-43c2-9edf-3fa0936d514b" />
 
 **Profiling Evidence (After):**
+Same filter over the second load's time range: 0 allocations, with Total Count still at 11. The objects are still alive in memory and were not rebuilt — DealsMemoryCache served the list without touching the database.
+
 <img width="921" height="309" alt="image" src="https://github.com/user-attachments/assets/030cc51f-5236-419e-a7c1-f56d5fc350c0" />
 
-Same filter over the second load's time range: 0 allocations, with Total Count still at 11. The objects are still alive in memory and were not rebuilt — DealsMemoryCache served the list without touching the database.
 
 **Related Issue:** #43
 
