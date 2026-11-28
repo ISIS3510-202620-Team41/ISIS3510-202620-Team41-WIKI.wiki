@@ -473,17 +473,6 @@ File generation executes asynchronously on `Dispatchers.IO` to avoid blocking th
 **Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 ### Flutter (Isolates, Streams & Async/Await)
-**Where it was added:** In `CalendarScreen.dart` (Flutter), using `JoinedActivitiesViewModel`, `LocalDatabaseFacade`, and `SharedPreferences`.
-
-**Why it was chosen (Rationale):** Students can consult their scheduled activities through a personal calendar and preserve their selected date. The feature also allows them to export their schedule for use in external calendar applications, even when offline.
-
-**Flutter Implementation:** The calendar retrieves activities from the locally stored data through `JoinedActivitiesViewModel`, allowing users to consult their agenda without depending entirely on an internet connection. Activities are grouped by date using a `Map<DateTime, List<JoinedActivityRecord>>`, avoiding repeated filtering and iteration over the complete activity list whenever the calendar is rebuilt. The calendar also supports filtering pending enrollments and remembering the selected date through `SharedPreferences`.
-
-For calendar export, the screen generates event information in the standard iCalendar (`.ics`) format, including activity titles, start and end times, and locations. Currently, the generated content is copied to the clipboard, allowing users to paste it into a `.ics` file and import it into compatible calendar applications.
-
-**Performance Optimization:** Activity grouping reduces repeated list traversals when displaying calendar markers and the activities scheduled for a selected day. The grouped data is recalculated only when the activity list or pending-enrollment filter changes.
-
-**Current limitation:** Export currently copies the `.ics` content to the clipboard; it does not yet generate and share a file directly through Android's native sharing interface.
 
 ## Caching Strategies
 
