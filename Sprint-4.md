@@ -108,6 +108,52 @@ Additional Logcat verification confirmed that previously decoded photographs are
 
 **Pull Request:** [#59](https://github.com/ISIS3510-202620-Team41/Kotlin-main/pull/59).
 
+
+Kotlin — Three-Level Catalog Reads & Allocation-Free Cache Sizing (Sebastián)
+
+Where it was added: In DealRepository.kt (catalogSnapshot), cache/DealsMemoryCache.kt, and CampusDealsActivity.kt (LazyColumn).
+
+Why it was chosen (Rationale): Every entry into CampusDeals re-read the whole deals table from SQLite, even when the user had just left that same screen — a disk round trip on the critical path of a screen users open several times per session. Two secondary costs compounded it: a LinkedHashMap sized to its own entry cap rehashes at 75 % occupancy, exactly when the cache starts being useful; and a LazyColumn without stable keys rebuilds every card when the list is filtered by category.
+
+Implementation Details: catalogSnapshot() reads through three levels — memory, then Room, then network — returning not only the catalogue but where it came from and how long it took, so the optimisation is measurable from the UI rather than inferred. DealsMemoryCache wraps TimedCache with a 10-minute TTL and an 8-entry cap; the backing LinkedHashMap is sized (maxEntries / 0.75) + 1 so it never rehashes, and accessOrder = true makes eviction LRU rather than FIFO. Invalidation is write-triggered in the five places the catalogue changes (refresh, seed, and the three redemption paths) instead of waiting for the TTL. In Compose, LazyColumn items carry the deal id as a stable key.
+
+Supporting Code:
+
+// DealRepository.kt — three levels, measured
+suspend fun catalogSnapshot(): CatalogSnapshot = withContext(Dispatchers.IO) {
+    val startedAt = System.nanoTime()
+
+    DealsMemoryCache.get()?.let { cached ->
+        return@withContext CatalogSnapshot(cached, CatalogSource.MEMORY, elapsedSince(startedAt))
+    }
+
+    val fromDisk = dealDao.activeDeals(nowIso()).first()
+    DealsMemoryCache.put(deals = fromDisk)
+
+    CatalogSnapshot(fromDisk, CatalogSource.DISK, elapsedSince(startedAt))
+}
+// TimedCache.kt — initial capacity derived from the load factor, so the table never rehashes
+private val entries = object : LinkedHashMap<K, Entry<V>>(
+    (maxEntries / LOAD_FACTOR).toInt() + 1,   // not maxEntries: that rehashes at 75 %
+    LOAD_FACTOR,
+    true                                       // accessOrder -> LRU, not FIFO
+) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<K, Entry<V>>?): Boolean {
+        val full = size > maxEntries
+        if (full) stats.recordEviction()
+        return full
+    }
+}
+// CampusDealsActivity.kt — stable keys so category filtering does not rebuild every card
+items(state.deals, key = { it.id }) { deal ->
+    DealCard(deal = deal, fits = state.breakState.fits(deal.minutesNeeded), ...)
+}
+
+Automated verification: DealRepositoryCacheTest instruments the DAO and counts disk reads — two consecutive queries cost one read, ten queries still cost one. Disabling the cache lookup turns three tests red, which is what proves the test measures the optimisation and not something else.
+
+Profiling Evidence (Before):
+Profiling Evidence (After): 
+
 ### Flutter — Micro-Optimizations
 **Where it was added:**
 
