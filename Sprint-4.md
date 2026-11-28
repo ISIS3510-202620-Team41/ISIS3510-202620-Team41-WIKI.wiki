@@ -119,6 +119,7 @@ Additional Logcat verification confirmed that previously decoded photographs are
 
 **Supporting Code:**
 
+```kotlin
 // DealRepository.kt — three levels, measured
 suspend fun catalogSnapshot(): CatalogSnapshot = withContext(Dispatchers.IO) {
     val startedAt = System.nanoTime()
@@ -131,7 +132,10 @@ suspend fun catalogSnapshot(): CatalogSnapshot = withContext(Dispatchers.IO) {
     DealsMemoryCache.put(deals = fromDisk)
 
     CatalogSnapshot(fromDisk, CatalogSource.DISK, elapsedSince(startedAt))
-}
+} 
+```
+
+```kotlin
 // TimedCache.kt — initial capacity derived from the load factor, so the table never rehashes
 private val entries = object : LinkedHashMap<K, Entry<V>>(
     (maxEntries / LOAD_FACTOR).toInt() + 1,   // not maxEntries: that rehashes at 75 %
@@ -144,11 +148,14 @@ private val entries = object : LinkedHashMap<K, Entry<V>>(
         return full
     }
 }
+```
+
+```kotlin
 // CampusDealsActivity.kt — stable keys so category filtering does not rebuild every card
 items(state.deals, key = { it.id }) { deal ->
     DealCard(deal = deal, fits = state.breakState.fits(deal.minutesNeeded), ...)
 }
-
+```
 Automated verification: DealRepositoryCacheTest instruments the DAO and counts disk reads — two consecutive queries cost one read, ten queries still cost one. Disabling the cache lookup turns three tests red, which is what proves the test measures the optimisation and not something else.
 
 **Profiling Evidence (Before):**
@@ -225,7 +232,7 @@ Automated verification: DealRepositoryCacheTest instruments the DAO and counts d
 
 | BQ | Type | Analytics Engine Owner | Rationale |
 |---|---|---|---|
-| **BQ-11:** | Type 3 | Sebastian |Measures whether students engage with commercial deals more during the gaps between their classes than at other times. It is the question that prices advertising space: if a deal shown during a break is redeemed several times more often, the team can charge merchants more for that slot, and students receive offers when they can actually use them. |
+| **BQ-11:**   What is the interaction and redemption rate of commercial deals during student breaks between classes? (`deal_break_funnel.py`) | Type 3 | Sebastian |Measures whether students engage with commercial deals more during the gaps between their classes than at other times. It is the question that prices advertising space: if a deal shown during a break is redeemed several times more often, the team can charge merchants more for that slot, and students receive offers when they can actually use them. |
 | **BQ-12:** What is the enrollment cancellation rate and average advance notice time before scheduled activities? (`cancellation_rate.py`) | Type 2 | Martin | Measures student enrollment reliability and how far in advance cancellations happen, enabling better reminder timing and capacity planning. |
 | **BQ-13:** How does consulting friend availability (`FriendScheduleMatrix`) impact group plan creation compared to direct browsing? (`friend_availability_impact.py`) | Type 3 | Tomas | Compares conversion rates and computes the Lift Factor between users who inspect shared friend schedules (`viewed` / `matrix_viewed`) and those who select plans directly. |
 | **BQ-14:** What multivariable combinations of free-time duration, location, and available friends drive successful plan creation? (`plan_creation_success.py`) | Type 5 | Juan Sebastian | Evaluates which contextual conditions lead to completed plan creation versus abandoned attempts (`plan_creation_attempted`). |
