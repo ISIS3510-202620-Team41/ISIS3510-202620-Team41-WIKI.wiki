@@ -356,7 +356,7 @@ The screen always reads from Room, never from the network, so it renders instant
 
 **Demo Video:**
 
-https://github.com/user-attachments/assets/4a7c6244-7eff-4dc6-a67b-aba5f330f059
+https://github.com/user-attachments/assets/04f60948-adb3-4b68-bb2d-ff243ec5876f
 
 
 #### Scenario 4: Offline Activity Comparison Workspace
