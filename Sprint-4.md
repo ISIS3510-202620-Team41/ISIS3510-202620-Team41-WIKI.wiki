@@ -222,11 +222,15 @@ Automated verification: DealRepositoryCacheTest instruments the DAO and counts d
 |---|---|---|---|
 | Shared Friend Schedule Matrix & Concurrent $N$-Way Gap Intersection Engine | Tomas | | Tomas (`/api/friends/schedules`) |
 | Account-Scoped Room Enrollment Persistence & Offline Enrollment Action Queue ([#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41)) | Martin | | |
-| My Activities, Enrollment History & Offline Cancellation ([#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42)) | Martin | | |
+| My Activities, Enrollment History & Offline Cancellation ([#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42)) | Martin | Juan Sebastian | |
 | Concurrent Thumbnail Prefetching & Offline Coil Disk Caching ([#48](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/48)) | Martin | | |
 | Personal Offline Agenda, Preferences DataStore, Calendar File Export & Bounded LRU Cache ([#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51)) | Martin | Alejandra | |
 | Coil Memory Caching for Activity Creation Photo Previews ([#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57)) | Martin | | |
 | Commercial Campus Deals Catalog, Break Detection & Deal Caching (`CampusDeals` / `DealsMemoryCache`) | Sebastian | | Sebastian (`/api/deals`)|
+| Activity Comparison Workspace & Concurrent Comparison Processing | | Juan Sebastián | |
+| Joined Activities Bounded LRU Memory Cache (Flutter)| | Juan Sebastián | |
+| Profile Photo Local Persistence, Offline Upload Queue & Avatar Synchronization | | Juan Sebastián | |
+| Activity Comparison Workspace & Concurrent Comparison Processing | | Juan Sebastián | Juan Sebastian (GET /api/activities/nearby) |
 
 ## BQ Questions
 
@@ -244,6 +248,10 @@ Automated verification: DealRepositoryCacheTest instruments the DAO and counts d
 
 In Sprint 4, every newly added feature extends our offline-first architecture. Read flows rely on bounded in-memory caches, local relational storage (`Room` / `sqflite`), and HTTP disk caches (`OkHttp` / `Dio`) so screens render immediately without blocking on network timeouts, while write operations are persisted locally and synchronized asynchronously when connectivity is restored.
 
+Regarding Flutter, in the Sprint 4, the three Flutter features developed extend the app's offline-first behavior. Each feature uses a strategy suited to its data and operations: locally cached activities and comparison results, persistent enrollment records with pending synchronization, and locally stored profile photos with a persistent upload queue.
+
+Read operations prioritize locally available data so the interface can remain usable without waiting for network requests. When connectivity is restored, the application refreshes data or synchronizes pending operations. The UI distinguishes cached, stale, pending, and synchronized information where applicable.
+
 ### Managed Scenarios
 
 #### Scenario 1: Offline Friend Schedule Availability Matrix
@@ -252,8 +260,6 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 **Why it was chosen (Rationale):** Students coordinate group breaks between classes where campus Wi-Fi frequently drops. They need to view friends' schedules and recompute shared free windows even without an active connection.
 
 **App Behavior (Kotlin):** `ApiFriendScheduleRepository` combines OkHttp's 10 MB disk cache (`only-if-cached, max-stale=86400` when offline) with a thread-safe in-memory `ConcurrentHashMap` fallback keyed by date. When `state.isOffline` is true, `FriendScheduleMatrixScreen` displays a `"Modo Offline"` badge and explanatory banner while `ScheduleConcurrencyEngine` keeps computing $N$-way intersections and duration filters locally on `Dispatchers.Default`. Analytics events (`matrix_viewed`, `create_plan`) are queued on disk by `Analytics.kt` and flushed later.
-
-**App Behavior (Flutter):**
 
 **Demo Video:**
 
@@ -272,8 +278,6 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 
 **Related Issues:** [#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41), [#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42), [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
-**App Behavior (Flutter):**
-
 **Demo Video:**
 
 #### Scenario 3: Offline Campus Deals & Deal Redemption
@@ -283,9 +287,93 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 
 **App Behavior (Kotlin):**
 
-**App Behavior (Flutter):**
-
 **Demo Video:**
+
+#### Scenario 4: Offline Activity Comparison Workspace
+**Where it was added:**
+- lib/screens/activity_comparison_screen.dart
+- lib/viewmodels/activity_comparison_view_model.dart
+- lib/services/activity_comparison_service.dart
+- lib/services/activity_comparison_worker.dart
+- lib/cache/activity_comparison_cache.dart
+- Reuses the existing local activity repository.
+
+**Why it was chosen (Rationale):**
+
+Activity comparison should remain available even when the user has no internet connection. Requiring a network request every time the user opens the comparison screen or changes the comparison criteria would make the feature unreliable under intermittent connectivity.
+
+A local cache also avoids recalculating comparisons when the same activities and criteria are selected again. The comparison calculation is independent of the network once the required activity data is available.
+
+**App Behavior (Flutter):**
+- The screen loads previously downloaded activities from local persistence.
+- Users can select between 2 and 10 activities and compare them using configurable criteria and weights.
+- Comparison results are stored in ActivityComparisonCache, allowing valid previous calculations to be reused.
+- Cache keys consider the selected activities, criteria, weights, preferences, and reference location to avoid reusing incompatible results.
+- If the device is offline, cached comparison results can still be displayed, including potentially stale results.
+- The interface indicates when data is offline or outdated.
+- When connectivity returns, the ViewModel triggers a refresh of nearby activities and recalculates the comparison when necessary.
+- Comparison calculations use compute() to execute the scoring workload separately from the UI thread.
+- Older asynchronous calculations are prevented from overwriting results belonging to a more recent selection.
+
+#### Scenario 5: Offline My Joined Activities & Enrollment Synchronization
+**Where it was added:**
+- lib/screens/my_joined_activities_screen.dart
+- lib/viewmodels/joined_activities_view_model.dart
+- lib/repositories/joined_activities_repository.dart
+- lib/models/joined_activity_record.dart
+- lib/cache/joined_activity_lru_cache.dart
+- lib/database/app_database.dart
+- Reuses the existing PendingActionsSyncService and pending_actions infrastructure.
+
+**Why it was chosen (Rationale):**
+
+Users need to consult their enrolled activities even when connectivity is unavailable. Additionally, joining or leaving an activity should not require an immediate successful network request.
+
+Local relational persistence keeps enrollment information available between application sessions, while a pending action queue allows enrollment changes to be reconciled with the Backend once connectivity returns.
+
+**App Behavior (Flutter):**
+- The screen follows a cache-first strategy, loading locally stored enrollment information before relying on the network.
+- Enrollment relationships are persisted in SQLite, associated with both userId and activityId.
+- The repository isolates enrollment information by user, preventing cached records from different accounts from being mixed.
+- A bounded LRU cache (JoinedActivityLruCache) keeps recently accessed enrollment information available in memory and limits memory consumption.
+- Users can consult previously stored joined activities while offline.
+- JOIN and LEAVE operations performed offline are recorded in the existing pending_actions queue.
+- The interface distinguishes confirmed enrollments from operations pending synchronization.
+- When connectivity returns, PendingActionsSyncService processes pending enrollment operations.
+- Once synchronization succeeds, the local enrollment state is updated to reflect the Backend response.
+- Recoverable synchronization failures preserve pending operations for subsequent retries.
+
+#### Scenario 6: Offline Profile Photo Storage & Avatar Synchronization
+**Where it was added:**
+- lib/screens/profile_screen.dart
+- lib/screens/edit_profile_sheet.dart
+- lib/viewmodels/profile_view_model.dart
+- lib/services/photo_storage_service.dart
+- lib/services/avatar_sync_service.dart
+- lib/models/pending_avatar_upload.dart
+- lib/repositories/pending_avatar_uploads_repository.dart
+- lib/database/app_database.dart
+
+**Why it was chosen (Rationale):**
+
+Profile photos should remain accessible even when the device is offline. Updating a profile photo should also provide immediate feedback rather than forcing the user to wait for a successful upload.
+
+Persisting the selected image locally and maintaining a separate pending upload record allows the application to display the new photo immediately and synchronize it with the Backend later.
+
+**App Behavior (Flutter):**
+- The application stores profile photos locally using PhotoStorageService.
+- When the profile is loaded, the ViewModel retrieves the locally stored avatar before completing the remote profile request.
+- The interface can display the local avatar when the network is unavailable.
+- When a user selects a new photo, it is stored locally and immediately displayed as the current avatar.
+- The upload is registered in the pending_avatar_uploads SQLite table with its user association and synchronization status.
+- The avatar is marked as pending until the Backend confirms the upload.
+- AvatarSyncService listens for connectivity changes and starts synchronization when the device reconnects.
+- Uploads are processed for the authenticated user, avoiding synchronization under a different account.
+- Recoverable errors, such as timeouts and network failures, return the upload to a pending state for later retry.
+- Permanent failures are represented explicitly so the user can identify that the upload did not complete.
+- After a successful upload, the local avatar reference is updated with the remote URL and the completed pending operation is removed.
+- The application also supports exporting the locally available avatar to the device gallery.
+
 
 ## Local Storage Strategies
 
