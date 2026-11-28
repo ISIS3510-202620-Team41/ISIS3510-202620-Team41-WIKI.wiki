@@ -188,29 +188,49 @@ In Sprint 4, every newly added feature extends our offline-first architecture. R
 ## Local Storage Strategies
 
 ### Relational Database
-**Where it was added:**
 
-**Why it was chosen (Rationale):**
+**Where it was added:** In `UserEnrollmentEntity.kt`, `UserEnrollmentDao.kt`, `AppDatabase.kt`, `Migrations.kt`, and `PendingActionRepository.kt` in Kotlin.
 
-**Kotlin Implementation:**
+**Why it was chosen (Rationale):** Enrollments require persistent, structured, account-specific storage that remains accessible offline and integrates with cached activity records.
+
+**Kotlin Implementation:** Room serves as the local source of truth for both **My Activities** and **Personal Agenda** through the `user_enrollments` table (`UserEnrollmentEntity`):
+
+* **Composite Primary Key & Activity Relationship:** Uses a composite primary key consisting of `userId` and `activityId` to isolate records per account and join with cached activities via reactive `Flow` queries in `UserEnrollmentDao`.
+* **Enrollment States:** Tracks confirmed enrollments, pending enrollments, and pending cancellations locally so the UI accurately reflects queued offline actions before synchronization completes.
+* **History Timestamps:** Records `enrolledAt` and `canceledAt` timestamps to preserve enrollment and cancellation history across application sessions.
+* **Safe Database Migrations:** Explicit schema migrations in `Migrations.kt` and `AppDatabase.kt` preserve existing user enrollments, cached activities, and queued actions across app updates.
+
+**Related Issues:** [#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41), [#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42).
 
 **Flutter Implementation:**
 
 ### Key-Value & Preferences
-**Where it was added:**
 
-**Why it was chosen (Rationale):**
+**Where it was added:** In `AgendaPreferencesStore.kt`, `AgendaViewModel.kt`, and `PersonalAgendaScreen.kt` in Kotlin.
 
-**Kotlin Implementation:**
+**Why it was chosen (Rationale):** Small user preferences do not require an entire relational table and should persist across application restarts without connectivity.
+
+**Kotlin Implementation:** Uses an account-scoped **Preferences DataStore** (`AgendaPreferencesStore`) with reactive preference observation and persistent settings. Preferences are isolated per user account and updated purely on-device without requiring a backend request:
+
+* `showPending`: Controls whether pending enrollments and pending cancellations appear in the agenda.
+* `rememberDate`: Controls whether the agenda restores the previously selected date.
+* `selectedEpochDay`: Stores the selected calendar date independently of the device's time zone.
+
+**Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 **Flutter Implementation:**
 
-### Local Files
-**Where it was added:**
+### Local Files — Calendar Export
 
-**Why it was chosen (Rationale):**
+**Where it was added:** In `AgendaCalendarExporter.kt`, `MainActivity.kt`, and `PersonalAgendaScreen.kt` in Kotlin.
 
-**Kotlin Implementation:**
+**Why it was chosen (Rationale):** Students should be able to export their scheduled activities to external calendar applications without requiring internet access.
+
+**Kotlin Implementation:** Calendar export operates completely offline using locally stored Room data, enabling users to export their schedule without internet connectivity. `AgendaCalendarExporter` filters exclusively for confirmed enrollments, excluding pending joins and pending cancellations, and serializes the activity metadata into the standard iCalendar (`.ics`) format.
+
+File generation executes asynchronously on `Dispatchers.IO` to avoid blocking the main thread, writing the `.ics` file into application-private storage. Once created, the app generates a content URI with temporary read permissions via `FileProvider` and launches Android's native share sheet so the user can share or import the file into compatible calendar applications.
+
+**Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
 **Flutter Implementation:**
 
