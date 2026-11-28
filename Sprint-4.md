@@ -278,7 +278,11 @@ Read operations prioritize locally available data so the interface can remain us
 
 **Related Issues:** [#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41), [#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42), [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
-**Demo Video:**
+**Demo Video:** 
+
+https://github.com/user-attachments/assets/a4950982-268f-4fe6-abdb-82112045b1e1
+
+
 
 #### Scenario 3: Offline Campus Deals & Deal Redemption
 **Where it was added:**
