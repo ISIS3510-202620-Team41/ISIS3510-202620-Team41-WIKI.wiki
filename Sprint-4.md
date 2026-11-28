@@ -523,8 +523,6 @@ File generation executes asynchronously on `Dispatchers.IO` to avoid blocking th
 
 **Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
 
-**Flutter Implementation:**
-
 ## Multi-Threading Strategies
 
 ### Android Kotlin (Coroutines, Dispatchers & WorkManager)
@@ -559,6 +557,55 @@ File generation executes asynchronously on `Dispatchers.IO` to avoid blocking th
 
 ### Flutter (Isolates, Streams & Async/Await)
 
+**Where it was added:**
+
+The concurrency and asynchronous execution strategies were implemented primarily in the following files:
+- `lib/services/activity_comparison_worker.dart`
+- `lib/services/activity_comparison_service.dart`
+- `lib/viewmodels/activity_comparison_view_model.dart`
+- `lib/viewmodels/joined_activities_view_model.dart`
+- `lib/services/avatar_sync_service.dart`
+- `lib/viewmodels/profile_view_model.dart`
+
+**Why it was chosen (Rationale):**
+
+The Activity Comparison feature performs several computationally intensive operations, including data normalization, distance calculations, criterion scoring, weighted contributions, and ranking. Executing these calculations on the main UI isolate could affect interface responsiveness.
+
+Additionally, the new screens and profile synchronization depend on asynchronous operations such as database access, network requests, and connectivity monitoring. These operations should not block the UI while waiting for external resources or synchronization events.
+
+Implementation Details:
+
+1. Background Comparison Processing with Isolates
+
+ActivityComparisonService uses Flutter's compute() function to execute the comparison algorithm in a separate isolate through compareActivitiesInWorker().
+- Data Transfer: Activity records, comparison weights, preferences, and reference coordinates are serialized into a transferable payload.
+- Parallel Execution: The comparison worker runs independently of the main UI isolate.
+- Scoring: It calculates normalized values for six criteria: duration, category, price, location, distance, and capacity.
+- Ranking: Each activity receives a weighted score and criterion-level explanations. Results are sorted before being returned.
+- UI Responsiveness: The main isolate awaits the worker's result without performing the computational workload itself.
+This prevents the comparison calculation from directly blocking UI rendering.
+
+2. Reactive Connectivity and Synchronization with Streams
+
+The implementation uses Dart Streams to react to connectivity and synchronization events.
+- `ActivityComparisonViewModel` subscribes to connectivity changes and triggers an activity refresh when the device reconnects.
+- `JoinedActivitiesViewModel` listens to connectivity changes and synchronization events from `PendingActionsSyncService`, allowing the screen to update enrollment states after pending operations are processed.
+- `AvatarSyncService` listens to connectivity changes and starts pending profile photo uploads when the device becomes online.
+- `ProfileViewModel` subscribes to avatar synchronization updates to reflect upload progress and results in the profile interface.
+Stream subscriptions are managed by their respective components and canceled when no longer needed.
+
+3. Asynchronous I/O with `Async`/`Await`
+
+The new features use Future, async, and await for operations that involve waiting for network responses, local database access, file operations, and synchronization.
+
+Examples include:
+- Loading activities and calculating comparisons through `ActivityComparisonService`.
+- Reading and updating locally persisted enrollment records through `JoinedActivitiesRepository`.
+- Processing pending `JOIN`/`LEAVE` actions through `PendingActionsSyncService`.
+- Saving profile photos locally through `PhotoStorageService`.
+- Uploading pending profile photos through `AvatarSyncService`.
+These operations allow the application to continue handling UI interactions while asynchronous tasks are pending.
+
 ## Caching Strategies
 
 ### In-Memory Cache (RAM)
@@ -589,8 +636,6 @@ Room remains the persistent source of truth, while the LRU cache provides tempor
 Cache hits, misses, evictions, and invalidations were verified through automated tests and manual Logcat inspection.
 
 **Related Issue:** [#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51).
-
-**Implementation Details (Flutter):**
 
 ### Image Cache (RAM & Disk)
 
@@ -625,9 +670,6 @@ The implementation was also verified through automated instrumentation tests in 
 
 **Related Issue:** [#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57).
 
-**Implementation Details (Flutter):**
-
-
 ### HTTP Network Cache
 
 **Where it was added:** In `ApiClient.kt` (OkHttp 10 MB disk cache and `cacheInterceptor`) for `/api/friends`, `/api/friends/schedules`, `/api/schedules/me/gaps`, and `/api/deals` (`DealController`, `Cache-Control: public, max-age=300`) in Kotlin.
@@ -636,7 +678,122 @@ The implementation was also verified through automated instrumentation tests in 
 
 **Implementation Details (Kotlin):** Reuses the centralized 10 MB OkHttp disk cache and offline interceptor in `ApiClient.kt` so previously fetched friend schedules, personal free slots, and campus deals can remain accessible across connectivity drops.
 
+### Flutter Cache Implementation
+
+#### Activity Comparison Result Cache
+
+**Where it was added:** In `ActivityComparisonCache.dart`, integrated through `ActivityComparisonService.dart` and `ActivityComparisonViewModel.dart`.
+
+**Why it was chosen (Rationale):** Comparing multiple activities involves normalizing data, evaluating several criteria, calculating weighted scores, and generating rankings. Repeating these calculations for the same activities and comparison configuration would introduce unnecessary processing. Caching valid results improves responsiveness and allows previously calculated comparisons to remain available offline.
+
 **Implementation Details (Flutter):**
+
+`ActivityComparisonCache` stores comparison results using a bounded cache with the following policies:
+
+- **Cache Capacity:** Stores up to 20 comparison entries.
+- **Expiration:** Entries remain valid for 30 minutes.
+- **Maximum Stale Age:** Previously cached results can remain available for up to 7 days, allowing offline usage when fresh results are unavailable.
+- **Cache Keys:** Keys consider activity IDs, selected criteria, comparison weights, preferences, and reference location to prevent reusing results from incompatible configurations.
+- **Cache Reuse:** When a valid entry exists, the comparison service reuses its previously calculated result instead of repeating the scoring process.
+- **Offline Availability:** Previously calculated results can be displayed without an internet connection, with stale information identified when applicable.
+- **Refresh and Invalidation:** Changes in relevant data trigger the appropriate refresh instead of silently reusing incompatible results.
+
+The cache is integrated with `StorageCapacityService` so optional persistence can respect available storage.
+
+---
+
+#### Activity Memory Cache
+
+**Where it was added:** In `ActivityMemoryCache`, integrated with the activity data and storage management infrastructure.
+
+**Why it was chosen (Rationale):** Repeated access to recently retrieved activities should avoid unnecessary data retrieval and processing. However, keeping every activity in memory indefinitely could increase RAM consumption. A bounded cache provides faster access while controlling memory usage.
+
+**Implementation Details (Flutter):**
+
+`ActivityMemoryCache` maintains a bounded in-memory cache using a Least Recently Used (LRU) policy.
+
+- **Cache Hit:** Recently accessed activity data can be reused directly from memory.
+- **Cache Miss:** Activity data is obtained through the underlying data-access flow and can subsequently be cached.
+- **Eviction:** The LRU policy limits memory consumption by removing entries according to their access recency when capacity is exceeded.
+- **Storage Independence:** Since this cache resides in RAM, it does not require a physical storage capacity check. Its memory limit is managed independently.
+
+---
+
+#### Activity Image Cache
+
+**Where it was added:** In `ActivityImageCacheService` and `ActivityImageCache`, integrated with the storage capacity management infrastructure.
+
+**Why it was chosen (Rationale):** Activity images are optional resources that improve the visual experience but should not compromise the application's primary functionality when storage is insufficient. Managing image caching separately allows previously retrieved images to be reused while controlling disk consumption.
+
+**Implementation Details (Flutter):**
+
+The activity image cache provides local image storage and retrieval through `ActivityImageCacheService` and `ActivityImageCache`.
+
+- **Image Retrieval:** Previously stored activity images can be reused instead of downloading the same resources repeatedly.
+- **Local Storage:** Images are maintained in the local cache to support subsequent access.
+- **Capacity Awareness:** Before optional cache writes, the storage management infrastructure checks whether sufficient capacity is available.
+- **Optional Persistence:** When storage is insufficient, an optional image cache write can be skipped without preventing the primary application operation.
+- **Cleanup:** Image cache storage participates in the storage cleanup strategy, allowing optional cached resources to be managed without deleting essential application data.
+
+---
+
+#### HTTP Response Disk Cache
+
+**Where it was added:** In `HttpCacheService` and `CapacityAwareCacheStore`, integrated with the HTTP client and storage capacity management infrastructure.
+
+**Why it was chosen (Rationale):** Repeated GET requests can retrieve information that has already been downloaded. Persisting eligible HTTP responses locally reduces unnecessary network transfers and allows previously cached responses to remain useful when connectivity is unavailable, depending on the configured cache policy.
+
+**Implementation Details (Flutter):**
+
+`HttpCacheService` manages HTTP response caching, while `CapacityAwareCacheStore` applies storage-aware persistence rules.
+
+- **Response Reuse:** Eligible HTTP responses can be retrieved from the local disk cache rather than requiring another network request.
+- **Disk Persistence:** Cached responses are stored locally for subsequent requests.
+- **Capacity Checks:** Optional cache writes consider available storage before persisting response data.
+- **Write Failure Handling:** Errors during optional HTTP cache persistence are handled without interrupting the primary HTTP request.
+- **Cleanup:** The cache participates in the storage cleanup infrastructure so cached responses can be removed when necessary.
+- **Storage Safety:** Failures from the storage provider are handled and classified instead of being silently ignored.
+
+---
+
+### Storage-Aware Cache Eviction
+
+**Where it was added:** In `StorageCapacityService`, `StorageCleanupService`, and `StorageWriteError`, integrated with `LocalDatabaseFacade`, `LocalDatabaseService`, `ActivityLocalRepository`, `ActivityComparisonCache`, `ActivityImageCacheService`, and `HttpCacheService`.
+
+**Why it was chosen (Rationale):** Multiple caches and local persistence mechanisms share the device's available storage. Without coordinated capacity management, optional cache writes could fail unexpectedly or interfere with essential application data. A centralized strategy allows the application to manage storage pressure while preserving information required for normal operation.
+
+**Implementation Details (Flutter):**
+
+- **Capacity Monitoring:** `StorageCapacityService` checks available device storage using supported platform APIs.
+- **Safety Threshold:** A configurable minimum capacity and safety margin determine whether optional persistence should proceed.
+- **Controlled Cleanup:** `StorageCleanupService` executes cleanup operations and checks storage capacity again.
+- **Optional Cache Eviction:** Non-essential cached data can be removed or its persistence skipped when storage is insufficient.
+- **Essential Data Protection:** Pending actions, joined activity relationships, locally created activities, and other essential records are preserved during cleanup.
+- **Error Classification:** `StorageWriteError` makes persistence failures observable and distinguishes storage-related problems.
+- **Graceful Degradation:** A failed optional cache write must not prevent the primary application operation from completing.
+
+The activity SQLite cache cleanup also uses `clearOptionalCache`, ensuring that essential activities and pending operations are excluded from eviction.
+
+#### Profile Photo Local Cache & Offline Avatar Retrieval (Profile)
+
+**Where it was added:** In the Flutter profile implementation, using the profile photo storage and retrieval services integrated with `ProfileViewModel` and the profile screens.
+
+**Why it was chosen (Rationale):** Profile photos should remain accessible without requiring an active internet connection. Downloading the same avatar repeatedly also introduces unnecessary network requests and loading delays. Keeping a local copy allows the application to reuse previously downloaded images and display the profile immediately.
+
+**Implementation Details (Flutter):**
+
+The profile photo implementation maintains a local copy of the user's avatar and reuses it when loading the profile.
+
+- **Initial Retrieval:** When the profile photo is requested, the application checks whether a locally stored image is available.
+- **Cache Reuse:** If a local copy exists, it can be displayed without downloading the image again.
+- **Remote Download:** When a local copy is unavailable or needs updating, the application retrieves the image from its remote source.
+- **Local Persistence:** The downloaded image is stored locally so it remains available for subsequent profile sessions.
+- **Offline Availability:** Previously downloaded profile photos remain accessible when the device has no internet connection.
+- **Photo Updates:** When the user changes their profile photo, the local image is updated so the interface can display the new avatar without waiting for another download.
+- **Storage Management:** Local image persistence is handled separately from temporary activity image caching.
+
+This strategy reduces repeated network requests and provides a more reliable profile experience under intermittent connectivity.
+
 
 ## Ethics Video
 
