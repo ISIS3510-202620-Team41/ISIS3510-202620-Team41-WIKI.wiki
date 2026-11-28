@@ -165,7 +165,7 @@ Additional Logcat verification confirmed that previously decoded photographs are
 | Account-Scoped Room Enrollment Persistence & Offline Enrollment Action Queue ([#41](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/41)) | Martin | | |
 | My Activities, Enrollment History & Offline Cancellation ([#42](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/42)) | Martin | | |
 | Concurrent Thumbnail Prefetching & Offline Coil Disk Caching ([#48](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/48)) | Martin | | |
-| Personal Offline Agenda, Preferences DataStore, Calendar File Export & Bounded LRU Cache ([#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51)) | Martin | | |
+| Personal Offline Agenda, Preferences DataStore, Calendar File Export & Bounded LRU Cache ([#51](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/51)) | Martin | Alejandra | |
 | Coil Memory Caching for Activity Creation Photo Previews ([#57](https://github.com/ISIS3510-202620-Team41/Kotlin-main/issues/57)) | Martin | | |
 | Commercial Campus Deals Catalog, Break Detection & Deal Caching (`CampusDeals` / `DealsMemoryCache`) | Sebastian | | |
 
