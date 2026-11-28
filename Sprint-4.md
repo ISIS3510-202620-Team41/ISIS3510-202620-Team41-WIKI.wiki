@@ -296,11 +296,11 @@ https://github.com/user-attachments/assets/a434d076-5eae-4833-b2b0-88f3300d5009
 
 #### Scenario 4: Offline Activity Comparison Workspace
 **Where it was added:**
-- lib/screens/activity_comparison_screen.dart
-- lib/viewmodels/activity_comparison_view_model.dart
-- lib/services/activity_comparison_service.dart
-- lib/services/activity_comparison_worker.dart
-- lib/cache/activity_comparison_cache.dart
+- `lib/screens/activity_comparison_screen.dart`
+- `lib/viewmodels/activity_comparison_view_model.dart`
+- `lib/services/activity_comparison_service.dart`
+- `lib/services/activity_comparison_worker.dart`
+- `lib/cache/activity_comparison_cache.dart`
 - Reuses the existing local activity repository.
 
 **Why it was chosen (Rationale):**
@@ -312,7 +312,7 @@ A local cache also avoids recalculating comparisons when the same activities and
 **App Behavior (Flutter):**
 - The screen loads previously downloaded activities from local persistence.
 - Users can select between 2 and 10 activities and compare them using configurable criteria and weights.
-- Comparison results are stored in ActivityComparisonCache, allowing valid previous calculations to be reused.
+- Comparison results are stored in `ActivityComparisonCache`, allowing valid previous calculations to be reused.
 - Cache keys consider the selected activities, criteria, weights, preferences, and reference location to avoid reusing incompatible results.
 - If the device is offline, cached comparison results can still be displayed, including potentially stale results.
 - The interface indicates when data is offline or outdated.
@@ -322,13 +322,13 @@ A local cache also avoids recalculating comparisons when the same activities and
 
 #### Scenario 5: Offline My Joined Activities & Enrollment Synchronization
 **Where it was added:**
-- lib/screens/my_joined_activities_screen.dart
-- lib/viewmodels/joined_activities_view_model.dart
-- lib/repositories/joined_activities_repository.dart
-- lib/models/joined_activity_record.dart
-- lib/cache/joined_activity_lru_cache.dart
-- lib/database/app_database.dart
-- Reuses the existing PendingActionsSyncService and pending_actions infrastructure.
+- `lib/screens/my_joined_activities_screen.dart`
+- `lib/viewmodels/joined_activities_view_model.dart`
+- `lib/repositories/joined_activities_repository.dart`
+- `lib/models/joined_activity_record.dart`
+- `lib/cache/joined_activity_lru_cache.dart`
+- `lib/database/app_database.dart`
+- Reuses the existing `PendingActionsSyncService` and pending_actions infrastructure.
 
 **Why it was chosen (Rationale):**
 
@@ -338,26 +338,26 @@ Local relational persistence keeps enrollment information available between appl
 
 **App Behavior (Flutter):**
 - The screen follows a cache-first strategy, loading locally stored enrollment information before relying on the network.
-- Enrollment relationships are persisted in SQLite, associated with both userId and activityId.
+- Enrollment relationships are persisted in SQLite, associated with both `userId` and `activityId`.
 - The repository isolates enrollment information by user, preventing cached records from different accounts from being mixed.
-- A bounded LRU cache (JoinedActivityLruCache) keeps recently accessed enrollment information available in memory and limits memory consumption.
+- A bounded LRU cache (`JoinedActivityLruCache`) keeps recently accessed enrollment information available in memory and limits memory consumption.
 - Users can consult previously stored joined activities while offline.
-- JOIN and LEAVE operations performed offline are recorded in the existing pending_actions queue.
+- `JOIN` and `LEAVE` operations performed offline are recorded in the existing `pending_actions` queue.
 - The interface distinguishes confirmed enrollments from operations pending synchronization.
-- When connectivity returns, PendingActionsSyncService processes pending enrollment operations.
+- When connectivity returns, `PendingActionsSyncService` processes pending enrollment operations.
 - Once synchronization succeeds, the local enrollment state is updated to reflect the Backend response.
 - Recoverable synchronization failures preserve pending operations for subsequent retries.
 
 #### Scenario 6: Offline Profile Photo Storage & Avatar Synchronization
 **Where it was added:**
-- lib/screens/profile_screen.dart
-- lib/screens/edit_profile_sheet.dart
-- lib/viewmodels/profile_view_model.dart
-- lib/services/photo_storage_service.dart
-- lib/services/avatar_sync_service.dart
-- lib/models/pending_avatar_upload.dart
-- lib/repositories/pending_avatar_uploads_repository.dart
-- lib/database/app_database.dart
+- `lib/screens/profile_screen.dart`
+- `lib/screens/edit_profile_sheet.dart`
+- `lib/viewmodels/profile_view_model.dart`
+- `lib/services/photo_storage_service.dart`
+- `lib/services/avatar_sync_service.dart`
+- `lib/models/pending_avatar_upload.dart`
+- `lib/repositories/pending_avatar_uploads_repository.dart`
+- `lib/database/app_database.dart`
 
 **Why it was chosen (Rationale):**
 
@@ -366,13 +366,13 @@ Profile photos should remain accessible even when the device is offline. Updatin
 Persisting the selected image locally and maintaining a separate pending upload record allows the application to display the new photo immediately and synchronize it with the Backend later.
 
 **App Behavior (Flutter):**
-- The application stores profile photos locally using PhotoStorageService.
+- The application stores profile photos locally using `PhotoStorageService`.
 - When the profile is loaded, the ViewModel retrieves the locally stored avatar before completing the remote profile request.
 - The interface can display the local avatar when the network is unavailable.
 - When a user selects a new photo, it is stored locally and immediately displayed as the current avatar.
-- The upload is registered in the pending_avatar_uploads SQLite table with its user association and synchronization status.
+- The upload is registered in the `pending_avatar_uploads` SQLite table with its user association and synchronization status.
 - The avatar is marked as pending until the Backend confirms the upload.
-- AvatarSyncService listens for connectivity changes and starts synchronization when the device reconnects.
+- `AvatarSyncService` listens for connectivity changes and starts synchronization when the device reconnects.
 - Uploads are processed for the authenticated user, avoiding synchronization under a different account.
 - Recoverable errors, such as timeouts and network failures, return the upload to a pending state for later retry.
 - Permanent failures are represented explicitly so the user can identify that the upload did not complete.
