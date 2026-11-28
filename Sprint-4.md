@@ -67,7 +67,7 @@ val filteredGaps by remember(state.matrixResult, state.filterMinMinutes) {
 **Profiling Evidence (After):** With primitive minute arithmetic (`TimeInterval.parseIsoToMinutes`), `remember` + `derivedStateOf`, and deterministic `LazyColumn` keys enabled under the exact same interaction flow, heap allocations dropped by **60.9%** to **`453,719`**, deallocations fell by **98.3%** to **`10,953`**, Java heap footprint decreased by **19.8%** (`314.6 MB` total / **`20.7 MB` Java heap**), and GC events dropped from **7 to 3** (**-57.1%**). In `Layout Inspector`, recompositions decreased by **56.4%** on `FriendScheduleMatrixScreen` (**`55 -> 24`**), **67.3%** on `LazyColumn` (**`55 -> 18`**, with `6` skipped), and **76.5%** on `ConcurrencyMetricBadge` (**`17 -> 4`**, with `20` skipped).
 
 <img width="1405" height="406" alt="image" src="https://github.com/user-attachments/assets/227d22d3-b83e-468a-a7ff-88e34ca659b5" />
-<img width="701" height="771" alt="image" src="https://github.com/user-attachments/assets/af644816-f2b5-45de-9a82-3d6cf888b27b" />
+<img width="500" height="650" alt="image" src="https://github.com/user-attachments/assets/af644816-f2b5-45de-9a82-3d6cf888b27b" />
 
 ### Kotlin — Image Decoding Optimization through Coil (Martin)
 
